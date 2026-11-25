@@ -654,3 +654,6 @@ img[loading=lazy].loaded{opacity:1}
 @media(min-width:900px){.ck-wrap{grid-template-columns:minmax(0,1.5fr) minmax(310px,.9fr)}}
 .ck-tot b,.ck-ln span:last-child{white-space:nowrap}
 .ck-tot{gap:12px}
+
+/* Depois do fim do preço de lançamento: sem selo "Fundador" */
+.promo-off .price-founder,.promo-off .founder-bar{display:none!important}

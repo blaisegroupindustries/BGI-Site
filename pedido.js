@@ -1,34 +1,34 @@
 (function(){
-// Preços e componentes: edite aqui. t = 'once' (único) ou 'month' (mensal).
+// Componentes do pedido. Os PREÇOS ficam em promo.js (PROMO.PRECOS), com o mesmo id de cada item.
 var PLANS={
- start:{n:'Start',p:9500,d:'Site até 5 páginas, SEO básico e WhatsApp.',inc:['site5','seo','wa']},
- growth:{n:'Growth',p:20400,tag:'Mais popular',d:'Site até 10 páginas, SEO avançado e login de clientes.',inc:['site10','seoa','wab','login']},
+ start:{n:'Start',d:'Site até 5 páginas, SEO básico e WhatsApp.',inc:['site5','seo','wa']},
+ growth:{n:'Growth',tag:'Mais popular',d:'Site até 10 páginas, SEO avançado e login de clientes.',inc:['site10','seoa','wab','login']},
  solo:{n:'Só um serviço',p:0,d:'Escolha apenas o que precisa, sem pacote.',inc:[]},
  help:{n:'Ainda não sei',p:0,d:'Conversa gratuita para escolhermos juntos.',inc:[]}};
 var PK=['start','growth','solo','help'],ALL=['start','growth','solo'];
 var COMP=[
- {id:'site5',n:'Site até 5 páginas',d:'Rápido e pensado para telemóvel.',ic:'fas fa-globe',pl:['start','solo'],p:9500,g:'Website'},
+ {id:'site5',n:'Site até 5 páginas',d:'Rápido e pensado para telemóvel.',ic:'fas fa-globe',pl:['start','solo'],g:'Website'},
  {id:'site10',n:'Site até 10 páginas',d:'Mais espaço para serviços e conteúdo.',ic:'fas fa-globe',pl:['growth'],g:'Website'},
  {id:'seo',n:'SEO básico',d:'Para aparecer nas pesquisas locais.',ic:'fas fa-magnifying-glass',pl:['start'],g:'Website'},
- {id:'seoa',n:'SEO avançado',d:'Mais visibilidade no Google.',ic:'fas fa-chart-line',pl:ALL,p:3400,g:'Website',r:1},
+ {id:'seoa',n:'SEO avançado',d:'Mais visibilidade no Google.',ic:'fas fa-chart-line',pl:ALL,g:'Website',r:1},
  {id:'wa',n:'WhatsApp e Facebook Business',d:'Contacto direto a partir do site.',ic:'fab fa-whatsapp',pl:['start'],g:'Website'},
  {id:'wab',n:'WhatsApp Business configurado',d:'Contacto direto a partir do site.',ic:'fab fa-whatsapp',pl:['growth'],g:'Website'},
- {id:'login',n:'Login de clientes',d:'Área reservada com contas para os seus clientes.',ic:'fas fa-user-lock',pl:ALL,p:5100,g:'Website',r:1},
- {id:'pages',n:'+3 páginas',d:'Mais espaço para os seus serviços.',ic:'fas fa-file-circle-plus',pl:ALL,p:3400,g:'Website',r:1},
- {id:'cat',n:'Catálogo de produtos',d:'Mostre o que vende, com encomenda fácil.',ic:'fas fa-store',pl:ALL,p:6800,g:'Website',r:1},
- {id:'pay',n:'Pagamentos M-Pesa e E-Mola',d:'Receba do cliente no próprio site.',ic:'fas fa-mobile-screen',pl:ALL,p:6800,g:'Website',r:1},
- {id:'ia',n:'Assistente com IA',d:'Responde a clientes a qualquer hora.',ic:'fas fa-robot',pl:ALL,p:5100,g:'Website',r:1},
- {id:'book',n:'Reservas via WhatsApp',d:'Para hotéis, salões e serviços.',ic:'fas fa-calendar-check',pl:ALL,p:3400,g:'Website',r:1},
- {id:'dom',n:'Domínio e alojamento (1 ano)',d:'O seu endereço próprio no ar.',ic:'fas fa-globe-africa',pl:ALL,p:3400,g:'Website'},
- {id:'logo',n:'Logótipo e identidade visual',d:'Uma marca que transmite confiança.',ic:'fas fa-gem',pl:ALL,p:6800,g:'Branding'},
- {id:'posts',n:'12 posts prontos',d:'Conteúdo para as redes sociais.',ic:'fas fa-images',pl:ALL,p:4250,g:'Marketing'}
+ {id:'login',n:'Login de clientes',d:'Área reservada com contas para os seus clientes.',ic:'fas fa-user-lock',pl:ALL,g:'Website',r:1},
+ {id:'pages',n:'+3 páginas',d:'Mais espaço para os seus serviços.',ic:'fas fa-file-circle-plus',pl:ALL,g:'Website',r:1},
+ {id:'cat',n:'Catálogo de produtos',d:'Mostre o que vende, com encomenda fácil.',ic:'fas fa-store',pl:ALL,g:'Website',r:1},
+ {id:'pay',n:'Pagamentos M-Pesa e E-Mola',d:'Receba do cliente no próprio site.',ic:'fas fa-mobile-screen',pl:ALL,g:'Website',r:1},
+ {id:'ia',n:'Assistente com IA',d:'Responde a clientes a qualquer hora.',ic:'fas fa-robot',pl:ALL,g:'Website',r:1},
+ {id:'book',n:'Reservas via WhatsApp',d:'Para hotéis, salões e serviços.',ic:'fas fa-calendar-check',pl:ALL,g:'Website',r:1},
+ {id:'dom',n:'Domínio e alojamento (1 ano)',d:'O seu endereço próprio no ar.',ic:'fas fa-globe-africa',pl:ALL,g:'Website'},
+ {id:'logo',n:'Logótipo e identidade visual',d:'Uma marca que transmite confiança.',ic:'fas fa-gem',pl:ALL,g:'Branding'},
+ {id:'posts',n:'12 posts prontos',d:'Conteúdo para as redes sociais.',ic:'fas fa-images',pl:ALL,g:'Marketing'}
 ];
 var MON=[
- {id:'care',n:'Acompanhamento mensal',d:'Gestão do site, 12 a 16 posts por mês, relatório mensal e suporte prioritário.',ic:'fas fa-screwdriver-wrench',p:6800},
- {id:'ads',n:'Gestão de anúncios',d:'Google e Meta, com resultados medidos.',ic:'fas fa-bullhorn',p:3400,need:'care'},
- {id:'more',n:'+8 posts por mês',d:'Mais conteúdo para as redes.',ic:'fas fa-plus',p:2550,need:'care'}
+ {id:'care',n:'Acompanhamento mensal',d:'Gestão do site, 12 a 16 posts por mês, relatório mensal e suporte prioritário.',ic:'fas fa-screwdriver-wrench'},
+ {id:'ads',n:'Gestão de anúncios',d:'Google e Meta, com resultados medidos.',ic:'fas fa-bullhorn',need:'care'},
+ {id:'more',n:'+8 posts por mês',d:'Mais conteúdo para as redes.',ic:'fas fa-plus',need:'care'}
 ];
-(function(){function n(o){if(o.p){o.p0=o.p;o.p=PROMO.ep(o.p0);o.r=PROMO.reg(o.p0)}}for(var k in PLANS)n(PLANS[k]);COMP.forEach(n);MON.forEach(n)})();
+(function(){function n(o,k){if(PROMO.PRECOS[k]){o.p=PROMO.ep(k);o.r=PROMO.reg(k)}}for(var k in PLANS)n(PLANS[k],k);COMP.forEach(function(o){n(o,o.id)});MON.forEach(function(o){n(o,o.id)})})();
 var WA='258864400354',FORM='https://formspree.io/f/xojjvvjk';
 var st={plan:'',sel:{}};
 function $(i){return document.getElementById(i)}
