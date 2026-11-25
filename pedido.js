@@ -2,19 +2,19 @@
 // Componentes do pedido. Os PREÇOS ficam em promo.js (PROMO.PRECOS), com o mesmo id de cada item.
 var PLANS={
  start:{n:'Start',d:'Site até 5 páginas, SEO básico e WhatsApp.',inc:['site5','seo','wa']},
- growth:{n:'Growth',tag:'Mais popular',d:'Site até 10 páginas, SEO avançado e login de clientes.',inc:['site10','seoa','wab','login']},
+ growth:{n:'Growth',tag:'Mais popular',d:'Site com páginas ilimitadas, catálogo, reservas por WhatsApp, SEO avançado e login de clientes.',inc:['site10','seoa','wab','login','cat','book']},
  solo:{n:'Só um serviço',p:0,d:'Escolha apenas o que precisa, sem pacote.',inc:[]},
  help:{n:'Ainda não sei',p:0,d:'Conversa gratuita para escolhermos juntos.',inc:[]}};
 var PK=['start','growth','solo','help'],ALL=['start','growth','solo'];
 var COMP=[
  {id:'site5',n:'Site até 5 páginas',d:'Rápido e pensado para telemóvel.',ic:'fas fa-globe',pl:['start','solo'],g:'Website'},
- {id:'site10',n:'Site até 10 páginas',d:'Mais espaço para serviços e conteúdo.',ic:'fas fa-globe',pl:['growth'],g:'Website'},
+ {id:'site10',n:'Páginas ilimitadas',d:'Todas as páginas que o seu negócio precisar.',ic:'fas fa-globe',pl:['growth'],g:'Website'},
  {id:'seo',n:'SEO básico',d:'Para aparecer nas pesquisas locais.',ic:'fas fa-magnifying-glass',pl:['start'],g:'Website'},
  {id:'seoa',n:'SEO avançado',d:'Mais visibilidade no Google.',ic:'fas fa-chart-line',pl:ALL,g:'Website',r:1},
  {id:'wa',n:'WhatsApp e Facebook Business',d:'Contacto direto a partir do site.',ic:'fab fa-whatsapp',pl:['start'],g:'Website'},
  {id:'wab',n:'WhatsApp Business configurado',d:'Contacto direto a partir do site.',ic:'fab fa-whatsapp',pl:['growth'],g:'Website'},
  {id:'login',n:'Login de clientes',d:'Área reservada com contas para os seus clientes.',ic:'fas fa-user-lock',pl:ALL,g:'Website',r:1},
- {id:'pages',n:'+3 páginas',d:'Mais espaço para os seus serviços.',ic:'fas fa-file-circle-plus',pl:ALL,g:'Website',r:1},
+ {id:'pages',n:'+3 páginas',d:'Mais espaço para os seus serviços.',ic:'fas fa-file-circle-plus',pl:['start','solo'],g:'Website',r:1},
  {id:'cat',n:'Catálogo de produtos',d:'Mostre o que vende, com encomenda fácil.',ic:'fas fa-store',pl:ALL,g:'Website',r:1},
  {id:'pay',n:'Pagamentos M-Pesa e E-Mola',d:'Receba do cliente no próprio site.',ic:'fas fa-mobile-screen',pl:ALL,g:'Website',r:1},
  {id:'ia',n:'Assistente com IA',d:'Responde a clientes a qualquer hora.',ic:'fas fa-robot',pl:ALL,g:'Website',r:1},
@@ -84,7 +84,7 @@ function renderSum(){
  else{if(r.once)t+='<div class="ck-tot"><span>Valor único</span><b>'+mt(r.once)+'</b></div>';if(r.mon)t+='<div class="ck-tot"><span>Mensalidade</span><b>'+mt(r.mon)+'</b></div>'}
  if(PROMO.on()&&st.plan!=='help'&&(r.sv.o||r.sv.m))t+='<div class="ck-save">Promoção de fim de ano: poupa '+(r.sv.o?mt(r.sv.o):'')+(r.sv.o&&r.sv.m?' + ':'')+(r.sv.m?mt(r.sv.m)+'/mês':'')+'</div>';$('ck-tots').innerHTML=t;$('ck-bt').textContent=totTxt(r);
  var near=(st.plan==='start'||st.plan==='solo')&&r.once>=Math.round(PLANS.growth.p*.83),up=$('ck-up');
- up.hidden=!near;if(near)up.textContent='Está perto do pacote Growth ('+mt(PLANS.growth.p)+'), que inclui site até 10 páginas, SEO avançado e login de clientes. Vale a pena comparar.';
+ up.hidden=!near;if(near)up.textContent='Está perto do pacote Growth ('+mt(PLANS.growth.p)+'), que inclui páginas ilimitadas, catálogo, reservas por WhatsApp, SEO avançado e login de clientes. Vale a pena comparar.';
  $('ck-selerr').hidden=true}
 function render(){renderPlans();renderComps();renderSum()}
 $('ck-plans').addEventListener('change',function(e){

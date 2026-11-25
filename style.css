@@ -657,3 +657,34 @@ img[loading=lazy].loaded{opacity:1}
 
 /* Depois do fim do preço de lançamento: sem selo "Fundador" */
 .promo-off .price-founder,.promo-off .founder-bar{display:none!important}
+
+/* ===== Tablet (769–1100 px): correções de layout ===== */
+.logo{flex:none}
+@media(min-width:769px) and (max-width:1000px){
+ nav{padding:8px 4%}
+ .nav-links{gap:14px}
+ .nav-links a{font-size:.68rem;letter-spacing:.4px}
+ .btn-nav{padding:8px 14px}
+}
+@media(min-width:769px) and (max-width:900px){
+ #p-home .pricing-grid{grid-template-columns:repeat(2,1fr);max-width:720px}
+ .footer-grid{grid-template-columns:2fr 1fr 1fr;gap:30px}
+ #p-home .price-steps{grid-template-columns:repeat(3,1fr);max-width:720px;gap:14px}
+}
+@media(min-width:769px) and (max-width:1099px){
+ #p-home .sp{margin:26px auto 0}
+ #p-home .grid-services>:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 20px)}
+}
+@media(min-width:769px) and (max-width:1230px){
+ #p-home .portfolio-grid>:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 16px)}
+}
+@media(min-width:769px) and (max-width:900px){
+ #p-home .price-amount{font-size:1.9rem;white-space:nowrap}
+ #p-home .price-amount s,#p-home .price-amount .p-old{font-size:1.15rem}
+}
+
+/* Portfólio com 4 projetos: 2 × 2 em tablet e PC */
+@media(min-width:769px){
+ #p-home .portfolio-grid{grid-template-columns:repeat(2,1fr)}
+ #p-home .portfolio-img-wrap{height:auto;aspect-ratio:16/9}
+}
