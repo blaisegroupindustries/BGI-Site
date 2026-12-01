@@ -1,13 +1,13 @@
 {
-  "name": "BGI Serviços — Engenharia de Marcas",
+  "name": "BGI Serviços",
   "short_name": "BGI Serviços",
-  "description": "Sites, branding e marketing digital para negócios em Moçambique.",
+  "description": "Sites, logótipos e redes sociais para negócios em Moçambique.",
   "lang": "pt-MZ",
   "start_url": "/",
   "scope": "/",
   "display": "browser",
-  "background_color": "#ffffff",
-  "theme_color": "#225580",
+  "background_color": "#0E0E0E",
+  "theme_color": "#0E0E0E",
   "icons": [
     {"src": "/android-chrome-192x192.png", "sizes": "192x192", "type": "image/png"},
     {"src": "/android-chrome-512x512.png", "sizes": "512x512", "type": "image/png"},

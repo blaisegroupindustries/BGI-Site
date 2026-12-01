@@ -1,3 +1,22 @@
+// ---- Medição de visitas e cliques (WhatsApp, orçamento, telefone) ----
+// Para ligar o Google Analytics 4, escreva o ID (ex.: 'G-XXXXXXXXXX') em BGI_GA_ID. Sem ID, nada é enviado.
+var BGI_GA_ID='';
+(function(){
+ if(BGI_GA_ID){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+BGI_GA_ID;document.head.appendChild(s);
+  window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',BGI_GA_ID,{anonymize_ip:true})}
+ window.bgiTrack=function(name,extra){
+  try{var d=Object.assign({page:location.pathname},extra||{});
+   if(window.gtag)gtag('event',name,d);
+   if(window.plausible)plausible(name,{props:d});
+   window.dataLayer=window.dataLayer||[];if(!window.gtag)dataLayer.push(Object.assign({event:name},d))}catch(e){}};
+ document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+  var h=a.getAttribute('href')||'',n=a.getAttribute('data-track');
+  var tipo=h.indexOf('wa.me')>-1?'whatsapp_clique':h.indexOf('pedido.html')>-1?'orcamento_clique':h.indexOf('tel:')===0?'telefone_clique':'';
+  if(tipo)bgiTrack(tipo,{botao:n||'sem_nome'});
+ },true);
+})();
+
 // Comportamento comum a todas as páginas (menu, progresso, animações, carrosséis)
 
 // Endereços antigos do site de página única (#/pedido, #/portfolio...) -> páginas novas
@@ -64,19 +83,6 @@ function closeMenu(){
   [].forEach.call(rv,function(el){o.observe(el)});
  }else [].forEach.call(rv,function(el){el.classList.add('visible','active')});
 
- // pontos nos carrosséis
- [].forEach.call(document.querySelectorAll('.pricing-grid,.portfolio-grid'),function(g){
-  var d=document.createElement('div');d.className='cdots';
-  d.innerHTML=[].map.call(g.children,function(c,i){return '<button type="button" aria-label="Cartão '+(i+1)+'"></button>'}).join('');
-  g.parentNode.insertBefore(d,g.nextSibling);
-  function kids(){return [].slice.call(g.children).sort(function(a,b){return a.offsetLeft-b.offsetLeft})}
-  function upd(){var k=kids(),best=0,m=1e9;k.forEach(function(c,i){var x=Math.abs(c.offsetLeft-g.offsetLeft-g.scrollLeft-g.clientWidth*.07);if(x<m){m=x;best=i}});
-   [].forEach.call(d.children,function(b,i){b.classList.toggle('on',i===best)})}
-  g.addEventListener('scroll',function(){window.requestAnimationFrame(upd)},{passive:true});
-  d.addEventListener('click',function(e){var i=[].indexOf.call(d.children,e.target);if(i>-1){var c=kids()[i];g.scrollTo({left:c.offsetLeft-g.offsetLeft-g.clientWidth*.07,behavior:'smooth'})}});
-  upd();
- });
-
  // deslizar o pop-up com o dedo
  var sp=document.getElementById('sp');
  if(sp){var x0=null;
@@ -92,10 +98,4 @@ function closeMenu(){
   if(im.complete)ok();else{im.addEventListener('load',ok);im.addEventListener('error',ok)}
  });
 
- // botão voltar ao topo
- var bt=document.createElement('button');bt.type='button';bt.className='back-top';bt.setAttribute('aria-label','Voltar ao topo');bt.innerHTML='<i class="fa fa-arrow-up" aria-hidden="true"></i>';
- bt.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
- document.body.appendChild(bt);
- function tb(){bt.classList.toggle('show',(window.pageYOffset||document.documentElement.scrollTop)>700)}
- window.addEventListener('scroll',tb,{passive:true});tb();
 })();

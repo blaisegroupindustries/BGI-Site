@@ -1,10 +1,13 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-MZ">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Agendar Consultoria | BGI Serviços</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Agendar reunião | BGI Serviços</title>
+<meta name="description" content="Agende uma conversa de 15 minutos com a BGI Serviços sobre o seu site, logótipo ou redes sociais.">
 <meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://bgiservicos.com/agendar.html">
+<meta name="theme-color" content="#0E0E0E">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -13,188 +16,92 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <style>
-        :root { 
-            --bg: #ffffff; 
-            --text: #1a1a1a; 
-            --sec: #666; 
-            --brand-color: #225580; 
-            --soft-blue: #f4f7fa;
-            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Montserrat', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
-
-        nav { display: flex; justify-content: space-between; align-items: center; padding: 15px 8%; position: fixed; width: 100%; top: 0; background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(10px); z-index: 2000; border-bottom: 1px solid #f0f0f0; }
-        .logo img { height: 40px; }
-        .nav-links { display: flex; list-style: none; gap: 25px; }
-        .nav-links a { text-decoration: none; color: var(--sec); font-size: 0.75rem; text-transform: uppercase; font-weight: 600; letter-spacing: 1px; }
-
-        .page-header { padding: 150px 8% 60px; text-align: center; background: var(--soft-blue); }
-        .page-header h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 5vw, 3.5rem); margin-bottom: 20px; color: var(--brand-color); }
-
-        section { padding: 60px 8%; max-width: 1200px; margin: 0 auto; }
-
-        /* Grade de Serviços Melhorada */
-        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 40px; }
-        
-        .service-card { 
-            border: 2px solid #eee; padding: 25px; border-radius: 12px; cursor: pointer; 
-            transition: var(--transition); background: #fff; position: relative; text-align: center;
-        }
-        
-        .service-card i { font-size: 2rem; color: #ccc; margin-bottom: 15px; display: block; }
-        .service-card h4 { margin-bottom: 10px; color: var(--brand-color); text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px; }
-        .service-card p { font-size: 0.8rem; color: var(--sec); line-height: 1.4; }
-        
-        /* Checkbox escondido que será marcado via JS */
-        .service-card input { display: none; }
-
-        /* Estilo quando selecionado */
-        .service-card.active { border-color: var(--brand-color); background: #eef5ff; transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
-        .service-card.active i { color: var(--brand-color); }
-
-        .booking-container { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 60px; margin-top: 40px; }
-        .form-side { background: #fff; padding: 40px; border-radius: 8px; border: 1px solid #eee; }
-        
-        .input-group { margin-bottom: 20px; }
-        .input-group label { display: block; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; margin-bottom: 8px; color: var(--brand-color); }
-        .input-group input, .input-group textarea, .input-group select { 
-            width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px; font-family: inherit; 
-        }
-
-        .btn-submit { 
-            width: 100%; padding: 18px; background: var(--brand-color); color: #fff; border: none; 
-            border-radius: 50px; font-weight: 600; text-transform: uppercase; cursor: pointer; transition: 0.3s; 
-        }
-        .btn-submit:hover { background: #1a4466; transform: scale(1.02); }
-
-        @media (max-width: 850px) { .booking-container { grid-template-columns: 1fr; } }
-    </style>
-<noscript><style>.reveal,img[loading=lazy]{opacity:1!important;transform:none!important}.promo-bar{display:none}</style></noscript>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=20261201">
+<noscript><style>.reveal{opacity:1!important;transform:none!important}.promo-bar{display:none}</style></noscript>
 </head>
 <body>
 <a class="skip-link" href="#conteudo">Saltar para o conteúdo</a>
-
-    <nav>
-        <div class="logo"><a href="index.html"><img src="/BGI_logo.png?v=5" alt="BGI"></a></div>
-        <ul class="nav-links">
-            <li><a href="index.html">Início</a></li>
-            <li><a href="branding.html">Branding</a></li>
-            <li><a href="website.html">Web Design</a></li>
-            <li><a href="marketing.html">Marketing</a></li>
-        </ul>
-    </nav>
-
-    <header class="page-header" id="conteudo">
-        <h1>Sessão Estratégica</h1>
-        <p>Selecione abaixo os pilares que deseja fortalecer no seu negócio.</p>
-    </header>
-
-    <section>
-        <form action="https://formspree.io/f/xojjvvjk" method="POST" id="mainForm">
-            
-            <h3 style="margin-bottom: 30px; text-align: center; font-size: 1rem; color: var(--sec);">1. QUAIS SERVIÇOS PROCURA? (Clique para selecionar)</h3>
-            
-            <div class="services-grid">
-                <div class="service-card" onclick="selectService(this, 'branding')">
-                    <input type="checkbox" name="Serviço: Branding" id="branding">
-                    <i class="fa fa-gem"></i>
-                    <h4>Branding</h4>
-                    <p>Identidade visual de elite e posicionamento de mercado para marcas de luxo.</p>
-                </div>
-
-                <div class="service-card" onclick="selectService(this, 'web')">
-                    <input type="checkbox" name="Serviço: Web Design" id="web">
-                    <i class="fa fa-code"></i>
-                    <h4>Engenharia Web</h4>
-                    <p>Websites de alta performance focados em conversão e experiência do utilizador.</p>
-                </div>
-
-                <div class="service-card" onclick="selectService(this, 'mkt')">
-                    <input type="checkbox" name="Serviço: Marketing" id="mkt">
-                    <i class="fa fa-rocket"></i>
-                    <h4>Marketing</h4>
-                    <p>Estratégias de tráfego e conteúdo para escala de negócios high-ticket.</p>
-                </div>
-
-                <div class="service-card" onclick="selectService(this, 'cons')">
-                    <input type="checkbox" name="Serviço: Consultoria" id="cons">
-                    <i class="fa fa-lightbulb"></i>
-                    <h4>Consultoria</h4>
-                    <p>Análise 360º do seu ecossistema digital para identificar falhas de autoridade.</p>
-                </div>
-            </div>
-
-            <div class="booking-container">
-                <div class="form-side">
-                    <h3 style="margin-bottom: 25px; font-size: 1rem;">2. OS SEUS DADOS</h3>
-                    
-                    <div class="input-group">
-                        <label>Nome Completo</label>
-                        <input type="text" name="Nome" required placeholder="Ex: João Silva">
-                    </div>
-                    
-                    <div class="input-group">
-                        <label>WhatsApp / Telefone</label>
-                        <input type="tel" name="Contacto" required placeholder="+258 ...">
-                    </div>
-
-                    <div class="input-group">
-                        <label>O que mais gostou no nosso site?</label>
-                        <select name="O que mais gostou">
-                            <option value="Design/Estética">O Design e a Estética</option>
-                            <option value="Proposta de Valor">A Proposta de Autoridade</option>
-                            <option value="Portfólio/Serviços">A clareza dos Serviços</option>
-                            <option value="Outro">Outro detalhe</option>
-                        </select>
-                    </div>
-
-                    <div class="input-group">
-                        <label>Conte-nos sobre o seu projeto</label>
-                        <textarea name="Mensagem" rows="4" placeholder="Qual é o seu maior desafio hoje?"></textarea>
-                    </div>
-
-                    <button type="submit" class="btn-submit">Solicitar Agendamento</button>
-                </div>
-
-                <div class="info-side">
-                    <div style="padding: 20px; background: var(--soft-blue); border-radius: 8px;">
-                        <h4 style="margin-bottom: 15px; color: var(--brand-color);">Nota de Exclusividade</h4>
-                        <p style="font-size: 0.85rem; color: var(--sec);">A BGI não é uma agência de massa. Analisamos cada pedido individualmente para garantir que podemos entregar o nível de excelência que a sua marca exige.</p>
-                        <hr style="margin: 20px 0; border: 0; border-top: 1px solid #ddd;">
-                        <p style="font-size: 0.85rem;"><strong>Tempo de resposta:</strong> Até 24h úteis.</p>
-                    </div>
-                </div>
-            </div>
-        </form>
-    </section>
-
-    <script>
-        // Função para selecionar o serviço visualmente e marcar o checkbox real
-        function selectService(element, inputId) {
-            // Alterna a classe visual
-            element.classList.toggle('active');
-            
-            // Marca ou desmarca o checkbox escondido
-            const checkbox = document.getElementById(inputId);
-            checkbox.checked = !checkbox.checked;
-        }
-
-        // Impedir envio sem nenhum serviço selecionado (opcional mas recomendado)
-        document.getElementById('mainForm').onsubmit = function(e) {
-            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
-            let checked = false;
-            checkboxes.forEach(cb => { if(cb.checked) checked = true; });
-            
-            if(!checked) {
-                alert("Por favor, selecione pelo menos um serviço de interesse.");
-                e.preventDefault();
-            }
-        };
-    </script>
+<div class="progress-bar" id="myBar"></div>
+<div class="promo-bar" id="promo-bar" hidden><strong><span class="pb-l">Promoção de fim de ano</span><span class="pb-s">Promoção</span></strong><span class="pb-x">Preço de Cliente Fundador até 31 de dezembro</span><span class="pb-c" id="pb-c" role="timer" aria-label="Tempo restante da promoção">--</span><a href="/pedido.html">Pedir orçamento</a></div>
+<nav aria-label="Principal">
+    <div class="logo"><a href="/" aria-label="BGI Serviços, página inicial"><img src="/BGI_logo_branco.png" width="36" height="37" alt="BGI Serviços"></a></div>
+    <ul class="nav-links" id="navLinks">
+        <li><a href="/#servicos">Serviços</a></li>
+        <li><a href="/#projetos">Projetos</a></li>
+        <li><a href="/#precos">Preços</a></li>
+        <li><a href="/#perguntas">Perguntas</a></li>
+        <li><a href="/#quem-somos">Quem somos</a></li>
+    </ul>
+    <div class="nav-right">
+        <a href="/pedido.html" class="btn btn-nav" data-track="orcamento_cabecalho">Pedir orçamento</a>
+        <button type="button" class="menu-icon" onclick="toggleMenu()" aria-label="Abrir menu" aria-controls="navLinks" aria-expanded="false"><svg class="ic ic-bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg><svg class="ic ic-x" viewBox="0 0 24 24" aria-hidden="true"><path d="m5.7 4.3 6.3 6.3 6.3-6.3 1.4 1.4-6.3 6.3 6.3 6.3-1.4 1.4-6.3-6.3-6.3 6.3-1.4-1.4 6.3-6.3-6.3-6.3z"/></svg></button>
+    </div>
+</nav>
+<main id="conteudo" tabindex="-1"><div class="page on" id="p-agendar">
+<header class="page-header"><div class="hero-content">
+ <h1>Agendar reunião de 15 minutos</h1>
+ <p>Diga-nos quando lhe dá jeito. Ligamos ou escrevemos pelo WhatsApp e conversamos sobre o seu negócio. Não custa nada.</p>
+</div></header>
+<section class="sec"><div class="wrap offer">
+ <div>
+  <h2>Prefere falar já?</h2>
+  <p class="lead" style="margin-bottom:22px">Mande-nos uma mensagem e respondemos o mais depressa que pudermos, em dias úteis.</p>
+  <a class="btn btn-line" href="https://wa.me/258864400354?text=Ol%C3%A1%2C%20quero%20agendar%20uma%20conversa%20de%2015%20minutos%20com%20a%20BGI%20Servi%C3%A7os" target="_blank" rel="noopener" data-track="whatsapp_agendar">Falar agora no WhatsApp</a>
+ </div>
+ <div class="form-card">
+  <form id="ag-form" action="https://formspree.io/f/xojjvvjk" method="POST" novalidate>
+   <input type="hidden" name="_subject" value="Pedido de reunião (bgiservicos.com)">
+   <div class="hp" aria-hidden="true"><label>Não preencher<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+   <div class="fld"><label for="g-nome">O seu nome</label><input id="g-nome" name="nome" type="text" autocomplete="name" required></div>
+   <div class="fld"><label for="g-tel">O seu WhatsApp</label><input id="g-tel" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+258 84 000 0000"></div>
+   <div class="fld"><label for="g-tema">Sobre o que quer falar</label><select id="g-tema" name="assunto"><option>Um site</option><option>Um logótipo</option><option>Redes sociais</option><option>Ainda não sei</option></select></div>
+   <div class="fld"><label for="g-hora">Melhor dia e hora</label><input id="g-hora" name="melhor_hora" type="text" placeholder="Ex.: amanhã às 10h"></div>
+   <button class="btn btn-main" type="submit" style="width:100%" data-track="agendar_enviar">Agendar reunião</button>
+   <p class="form-err" id="ag-err" role="alert">Não conseguimos enviar. Confirme o nome e o WhatsApp, ou fale connosco pelo botão de WhatsApp.</p>
+  </form>
+  <div class="form-ok" id="ag-ok" role="status" tabindex="-1"><strong>Pedido recebido.</strong><br>Confirmamos a hora consigo pelo WhatsApp.</div>
+ </div>
+</div></section>
+</div></main>
+<a href="https://wa.me/258864400354?text=Ol%C3%A1%2C%20vi%20o%20site%20da%20BGI%20Servi%C3%A7os%20e%20quero%20saber%20mais" class="whatsapp-float" target="_blank" rel="noopener" data-track="whatsapp_flutuante" aria-label="Falar com a BGI Serviços no WhatsApp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23s8.23 3.69 8.23 8.23-3.69 8.24-8.23 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07s.89 2.4 1.01 2.56c.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg><span class="wf-t">WhatsApp</span></a>
+<footer>
+    <div class="footer-grid">
+        <div>
+            <img src="/BGI_logo_branco.png" width="52" height="54" alt="BGI Serviços" loading="lazy">
+            <p>BGI Serviços, de Lichinga.<br>Sites, logótipos e redes sociais para negócios em Moçambique.</p>
+        </div>
+        <div>
+            <h5>Páginas</h5>
+            <a href="/website.html" class="footer-link">Sites</a>
+            <a href="/branding.html" class="footer-link">Logótipos e marca</a>
+            <a href="/marketing.html" class="footer-link">Redes sociais</a>
+            <a href="/#projetos" class="footer-link">Projetos</a>
+            <a href="/#precos" class="footer-link">Preços</a>
+            <a href="/#perguntas" class="footer-link">Perguntas frequentes</a>
+        </div>
+        <div>
+            <h5>Contacto</h5>
+            <a class="f-ct" href="https://wa.me/258864400354?text=Ol%C3%A1%2C%20vi%20o%20site%20da%20BGI%20Servi%C3%A7os%20e%20quero%20saber%20mais" target="_blank" rel="noopener" data-track="whatsapp_rodape">WhatsApp</a>
+            <a class="f-ct" href="tel:+258864400354">+258 86 440 0354</a>
+            <a class="f-ct" href="/pedido.html">Pedir orçamento</a>
+            <a class="f-ct" href="/agendar.html">Agendar reunião</a>
+            <a class="footer-link" href="/termos.html">Termos e condições</a>
+        </div>
+    </div>
+    <p class="copy">&copy; 2026 BGI Serviços. bgiservicos.com</p>
+</footer>
+<script src="promo.js?v=20261201"></script>
+<script src="app.js?v=20261201"></script>
+<script>
+(function(){var f=document.getElementById('ag-form'),ok=document.getElementById('ag-ok'),er=document.getElementById('ag-err'),b=f.querySelector('button[type=submit]');
+f.addEventListener('submit',function(e){e.preventDefault();er.classList.remove('show');
+var n=f.nome.value.trim(),t=f.whatsapp.value.replace(/\D/g,'');
+if(n.length<2||t.length<9){er.classList.add('show');(n.length<2?f.nome:f.whatsapp).focus();return}
+b.disabled=true;var old=b.textContent;b.textContent='A enviar...';
+fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}}).then(function(r){if(!r.ok)throw 0;f.style.display='none';ok.classList.add('show');ok.focus();if(window.bgiTrack)bgiTrack('reuniao_enviada')}).catch(function(){er.classList.add('show');b.disabled=false;b.textContent=old})})})();
+</script>
 </body>
 </html>
