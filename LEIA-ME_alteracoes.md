@@ -21,3 +21,11 @@
 6. Não há email público. Se quiser um, crie um no domínio bgiservicos.com.
 7. Ortografia: mantive "projetos", como o site já usava, e não "projectos".
 8. Regra do laranja: cabeçalho, herói e WhatsApp flutuante pedem laranja ao mesmo tempo. Mantive como no pedido.
+
+## Segunda ronda: detalhe e conversa gratuita
+- Frase do herói: voltou "Presença digital que traz clientes." (provisória, à espera da sua escolha).
+- Novo ficheiro fx.js (luz laranja que segue o rato nos cartões, inclinação das molduras, linha no cabeçalho ao descer).
+- Herói com brilho laranja a respirar, duas molduras de navegador (Casa Windows e Residencial), selo giratório "feito em Lichinga" e nota manuscrita. Molduras também nos projetos.
+- Faixa lenta com os nomes dos projetos, linha que se desenha nos 3 passos, cartão Growth com borda de luz, contador em caixas, botões com brilho e varrimento de luz, WhatsApp flutuante com anel que pulsa.
+- Textura de grão muito leve em todo o site. Tudo pára com "reduzir movimento" activo no telemóvel.
+- "Agende uma conversa gratuita de 15 minutos" aparece 9 vezes na página inicial (herói, serviços, nichos, preços, análise, quem somos, FAQ, contactos, rodapé) e nas páginas de Site, Logótipo e Redes sociais. Sempre como ligação ou botão secundário, para manter um único laranja por ecrã. A página agendar.html passou a "Agendar conversa gratuita".
