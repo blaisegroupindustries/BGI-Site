@@ -25,7 +25,15 @@
 ## Segunda ronda: detalhe e conversa gratuita
 - Frase do herói: voltou "Presença digital que traz clientes." (provisória, à espera da sua escolha).
 - Novo ficheiro fx.js (luz laranja que segue o rato nos cartões, inclinação das molduras, linha no cabeçalho ao descer).
-- Herói com brilho laranja a respirar, duas molduras de navegador (Casa Windows e Residencial), selo giratório "feito em Lichinga" e nota manuscrita. Molduras também nos projetos.
+- Herói com brilho laranja a respirar, duas molduras de navegador (Casa Windows e Residencial), selo giratório "feito em Moçambique" e nota manuscrita. Molduras também nos projetos.
 - Faixa lenta com os nomes dos projetos, linha que se desenha nos 3 passos, cartão Growth com borda de luz, contador em caixas, botões com brilho e varrimento de luz, WhatsApp flutuante com anel que pulsa.
 - Textura de grão muito leve em todo o site. Tudo pára com "reduzir movimento" activo no telemóvel.
 - "Agende uma conversa gratuita de 15 minutos" aparece 9 vezes na página inicial (herói, serviços, nichos, preços, análise, quem somos, FAQ, contactos, rodapé) e nas páginas de Site, Logótipo e Redes sociais. Sempre como ligação ou botão secundário, para manter um único laranja por ecrã. A página agendar.html passou a "Agendar conversa gratuita".
+
+## Terceira ronda: tema duplo, cinzentos e correções
+- Tema escuro e claro automáticos, conforme o navegador (prefers-color-scheme). Logótipo preto no claro e branco no escuro. Secções de contraste invertem-se (claras no tema escuro, escuras no tema claro). Rodapé sempre escuro.
+- Cinzentos: os fundos passam do preto ao cinzento e voltam, em degradé, entre secções (variáveis --bg-soft e --bg-mid em style.css).
+- Laranja usado como texto escurece no tema claro (#B34700) para ser legível.
+- Retirado "Lichinga" e "Niassa" de todo o site (textos, metadados, selo, dados estruturados, imagem de partilha). Só Moçambique.
+- Auditoria automática nos 2 temas, telemóvel e computador, 8 páginas: contraste (WCAG AA), alvos de toque de 48 px, textos alternativos, scroll lateral e erros de JavaScript. Corrigidos: rodapé, logótipo, atalhos do herói e barra de promoção com alvos pequenos, e o verde de "poupa" no tema claro.
+- Testado: menu do telemóvel abre e fecha, âncoras não ficam tapadas pelo cabeçalho, FAQ, validação do formulário e contador.
