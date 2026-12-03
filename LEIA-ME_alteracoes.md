@@ -46,3 +46,9 @@
 - Retirado o que só repetia sem servir: pulso do WhatsApp, brilho a respirar no herói, balanço da moldura, selo a girar, borda a rodar no plano Growth, brilhos nos textos e varrimento de luz nos botões.
 - Mantido: faixa com nomes dos projetos, luz que segue o rato e inclinação das molduras (só com rato). Tudo respeita "reduzir movimento".
 - Pendente: nas páginas website, branding, marketing, agendar e pedido só testei o carregamento do CSS pelo mesmo ficheiro; vale abrir uma a uma no telemóvel.
+
+## Quinta ronda: botões em amarelo vivo com brilho
+- O dourado (#c0a561) parecia castanho pálido e saiu. Botões, pontos e detalhes de destaque usam agora o amarelo do anel do logótipo, #FCB426 (variável --yellow em style.css), com texto azul-marinho. Passagem do rato: #FFC94D.
+- Brilho que respira nos botões principais e no WhatsApp (animação "glow", 2,4 s). Com o rato por cima, o brilho pára e fica forte. Com "reduzir movimento" fica um brilho fixo, sem animar.
+- Em texto pequeno e linhas decorativas o amarelo só aparece sobre fundo escuro. No tema claro essas partes usam azul (--color-4), porque amarelo sobre branco não se lê.
+- Imagem de partilha (og-image.png) com o botão em amarelo.
