@@ -35,6 +35,7 @@
         <li><a href="/#precos">Preços</a></li>
         <li><a href="/#perguntas">Perguntas</a></li>
         <li><a href="/#quem-somos">Quem somos</a></li>
+        <li><a href="/conta.html" class="nav-conta">Área do cliente</a></li>
     </ul>
     <div class="nav-right">
         <a href="/pedido.html" class="btn btn-nav" data-track="orcamento_cabecalho">Pedir orçamento</a>
@@ -89,6 +90,7 @@
             <a class="f-ct" href="tel:+258864400354">+258 86 440 0354</a>
             <a class="f-ct" href="/pedido.html">Pedir orçamento</a>
             <a class="f-ct" href="/agendar.html">Agendar conversa gratuita</a>
+            <a class="footer-link" href="/conta.html">Área do cliente (acompanhar pedido)</a>
             <a class="footer-link" href="/termos.html">Termos e condições</a>
         </div>
     </div>
@@ -104,5 +106,6 @@ if(n.length<2||t.length<9){er.classList.add('show');(n.length<2?f.nome:f.whatsap
 b.disabled=true;var old=b.textContent;b.textContent='A enviar...';
 fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}}).then(function(r){if(!r.ok)throw 0;f.style.display='none';ok.classList.add('show');ok.focus();if(window.bgiTrack)bgiTrack('reuniao_enviada')}).catch(function(){er.classList.add('show');b.disabled=false;b.textContent=old})})})();
 </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script><script src="tracker.js"></script>
 </body>
 </html>
