@@ -52,3 +52,8 @@
 - Brilho que respira nos botões principais e no WhatsApp (animação "glow", 2,4 s). Com o rato por cima, o brilho pára e fica forte. Com "reduzir movimento" fica um brilho fixo, sem animar.
 - Em texto pequeno e linhas decorativas o amarelo só aparece sobre fundo escuro. No tema claro essas partes usam azul (--color-4), porque amarelo sobre branco não se lê.
 - Imagem de partilha (og-image.png) com o botão em amarelo.
+
+## Sexta ronda: amarelo igual ao do logótipo
+- Medi o anel do logótipo oficial: é um gradiente de #FCB729 (canto superior esquerdo) a #F5970A (canto inferior direito), média #F8A719. O amarelo plano da ronda anterior só correspondia à ponta clara.
+- Botões (Pedir orçamento, grandes, formulários, WhatsApp) usam agora esse mesmo gradiente a 135° (variáveis --y1 e --y2 em style.css). Pontos, linhas e textos de destaque usam a média (--yellow, #F8A719). O brilho segue a mesma cor.
+- og-image.png com o botão no mesmo gradiente.

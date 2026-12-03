@@ -2,16 +2,16 @@
 :root{
   color-scheme:dark light;
   /* paleta da marca: --color-1..7 (azul principal, dourado de apoio, cinzentos) */
-  --color-1:#133251; --color-2:#246392; --color-3:#414141; --color-4:#1b4e78; --color-5:#c0a561; --color-6:#9f8347; --color-7:#6a6b6a; --yellow:#FCB426; /* amarelo do anel do logótipo */
+  --color-1:#133251; --color-2:#246392; --color-3:#414141; --color-4:#1b4e78; --color-5:#c0a561; --color-6:#9f8347; --color-7:#6a6b6a; --y1:#FCB729; --y2:#F5970A; --yellow:#F8A719; /* amarelo do anel do logótipo: gradiente y1→y2, média --yellow */
   --bg:#0A1C2F; --bg-soft:#0E2740; --bg-mid:var(--color-1); --card:#112D49; --card2:#17395B;
   --line:#24476B; --line-strong:#3F6A92;
   --text:#FFFFFF; --sec:#B7C6D6; --pill-bg:#FFFFFF; --pill-ink:#0A1C2F;
-  --accent:var(--yellow); --accent-ink:#0A1C2F; --accent-text:var(--yellow); --accent-hover:#FFC94D; --acc-rgb:252,180,38; --glow-rgb:36,99,146;
+  --accent:var(--yellow); --accent-ink:#0A1C2F; --accent-text:var(--yellow); --accent-hover:#FFC94D; --acc-rgb:248,167,25; --glow-rgb:36,99,146;
   --ok:#6fcf97; --bad:#ff8a80; --hi:rgba(255,255,255,.07); --hi2:rgba(255,255,255,.04);
   --field-bg:#0A1C2F; --field-line:#6F8CA8;
   --frame-bg:#0B2036; --frame-line:#2A4F75; --bar1:#17395B; --bar2:#122F4D; --bar-url:#0C2239; --dot:#3A5F85;
   --tone-bg:#EEF3F8; --tone-ink:#0A1C2F; --tone-sec:#3C4F63; --tone-line:#C6D3E0; --tone-line2:#7D93AA; --tone-accent:var(--color-4); --tone-hi:rgba(10,28,47,.05); --tone-dot:#D3DEE9; --tone-ok:#17673A;
-  --tone-btn:var(--yellow); --tone-btn-ink:#0A1C2F; --tone-btn-hover:#FFC94D; --tone-rgb:252,180,38;
+  --tone-btn:var(--yellow); --tone-btn-ink:#0A1C2F; --tone-btn-hover:#FFC94D; --tone-rgb:248,167,25;
   --shadow:rgba(2,10,20,.85); --noise:.045;
   --brand-color:var(--accent-text); --soft-gray:var(--card);
   --f-title:'Bricolage Grotesque','Arial Narrow',Arial,sans-serif;
@@ -22,12 +22,12 @@
   --bg:#F3F6F9; --bg-soft:#E9EFF5; --bg-mid:#DCE6EF; --card:#FFFFFF; --card2:#EAF0F6;
   --line:#CBD7E3; --line-strong:#7D93AA;
   --text:#0A1C2F; --sec:#3C4F63; --pill-bg:var(--color-1); --pill-ink:#FFFFFF;
-  --accent:var(--yellow); --accent-ink:#0A1C2F; --accent-text:var(--color-4); --accent-hover:#FFC94D; --acc-rgb:252,180,38; --glow-rgb:36,99,146;
+  --accent:var(--yellow); --accent-ink:#0A1C2F; --accent-text:var(--color-4); --accent-hover:#FFC94D; --acc-rgb:248,167,25; --glow-rgb:36,99,146;
   --ok:#17673A; --bad:#B3261E; --hi:rgba(10,28,47,.05); --hi2:rgba(10,28,47,.04);
   --field-bg:#FFFFFF; --field-line:#6A7F95;
   --frame-bg:#fff; --frame-line:var(--line); --bar1:#EEF3F8; --bar2:#E1E9F1; --bar-url:#fff; --dot:#B5C4D3;
   --tone-bg:var(--color-1); --tone-ink:#FFFFFF; --tone-sec:#C3D1DF; --tone-line:#2C527A; --tone-line2:#5E86AD; --tone-accent:var(--yellow); --tone-hi:rgba(255,255,255,.06); --tone-dot:#1A3E63; --tone-ok:#6fcf97;
-  --tone-btn:var(--yellow); --tone-btn-ink:#0A1C2F; --tone-btn-hover:#FFC94D; --tone-rgb:252,180,38;
+  --tone-btn:var(--yellow); --tone-btn-ink:#0A1C2F; --tone-btn-hover:#FFC94D; --tone-rgb:248,167,25;
   --shadow:rgba(10,28,47,.28); --noise:.03;
 }}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -216,7 +216,7 @@ body.on-pedido .whatsapp-float{display:none}
 .contact-list a{display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:60px;text-decoration:none;font-size:1.1rem}
 .contact-list a span:last-child{color:var(--sec);font-size:.95rem}
 .contact-list a:hover span:first-child{color:var(--accent-text)}
-footer{--bg:#071524;--text:#fff;--sec:#B7C6D6;--line:#24476B;--line-strong:#3F6A92;--accent:#FCB426;--accent-ink:#0A1C2F;--accent-text:#FCB426;--accent-hover:#FFC94D;--acc-rgb:252,180,38;--glow-rgb:36,99,146;background:#071524;color:#fff;padding:44px 0 90px;border-top:1px solid #24476B}
+footer{--bg:#071524;--text:#fff;--sec:#B7C6D6;--line:#24476B;--line-strong:#3F6A92;--accent:#F8A719;--accent-ink:#0A1C2F;--accent-text:#F8A719;--accent-hover:#FFC94D;--acc-rgb:248,167,25;--glow-rgb:36,99,146;background:#071524;color:#fff;padding:44px 0 90px;border-top:1px solid #24476B}
 .footer-grid{box-sizing:content-box;max-width:var(--wrap);margin:0 auto;padding:0 var(--pad);display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:34px}
 .footer-grid img{height:54px;width:auto;margin-bottom:14px}
 .footer-grid p{color:var(--sec);font-size:.95rem}
@@ -686,3 +686,8 @@ main .page .hero .lead{margin-bottom:30px}
 @media(prefers-reduced-motion:reduce){
  .btn-main,.btn-nav,.btn-huge,.btn-web,.btn-mkt,.btn-submit,.ck-btn,.whatsapp-float{animation:none!important;box-shadow:0 0 18px 1px rgba(var(--acc-rgb),.5)}
 }
+
+
+/* Botões com o gradiente exato do anel do logótipo (#FCB729 → #F5970A, a 135°) */
+.btn-main,.btn-huge,.btn-web,.btn-mkt,.btn-submit,.ck-btn,.ck-btn.wa,.btn-nav,.whatsapp-float{background-color:var(--y2);background-image:linear-gradient(135deg,var(--y1),var(--y2));background-origin:border-box;border-color:transparent;color:var(--accent-ink)}
+.btn-main:hover,.btn-huge:hover,.btn-web:hover,.btn-mkt:hover,.btn-submit:hover,.ck-btn:hover,.ck-btn.wa:hover,.btn-nav:hover,.whatsapp-float:hover{background-color:#F9A413;background-image:linear-gradient(135deg,#FFC94D,#F9A413);border-color:transparent}
