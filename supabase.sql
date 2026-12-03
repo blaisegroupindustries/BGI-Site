@@ -1,4 +1,8 @@
 -- BGI: cole tudo no Supabase > SQL Editor > Run (ou: supabase db push). O email blairblaise70@gmail.com torna-se admin ao criar conta em conta.html.
+drop trigger if exists on_signup on auth.users;
+drop policy if exists f_sel on storage.objects;drop policy if exists f_ins on storage.objects;
+drop table if exists files,notifs,invites,experiments,messages,invoices,deliverables,processes,profiles,rec,events,sessions cascade;
+drop function if exists is_admin(),my_proc(uuid),new_user(),invoice_paid(),notif_ev(),notif_msg(),notif_inv(),notif_del(),review_deliverable(uuid,text,text),submit_payment(uuid,text) cascade;
 create table sessions(id uuid primary key,visitor_id text,started_at timestamptz default now(),landing text,referrer text,utm jsonb,device text,browser text,os text,screen text,lang text,country text,city text,tz text);
 create table events(id bigserial primary key,session_id uuid,visitor_id text,type text,page text,x int,y int,w int,h int,target text,data jsonb,t timestamptz default now());
 create table rec(id bigserial primary key,session_id uuid,seq int,data jsonb,created timestamptz default now());
@@ -8,11 +12,11 @@ create table invites(email text primary key,created timestamptz default now());
 insert into invites(email) values('blairblaise70@gmail.com');
 create table notifs(id bigserial primary key,type text,title text,body text,read boolean default false,created timestamptz default now());
 create table experiments(key text primary key,page text default '*',selector text,variant_b text,active boolean default true,created timestamptz default now());
-create table files(id uuid primary key default gen_random_uuid(),process_id uuid references processes on delete cascade,name text,path text,from_admin boolean default false,created timestamptz default now());
 create table processes(id uuid primary key default gen_random_uuid(),client_email text,title text,service text,stage text default 'Briefing',progress int default 0,notes text,created timestamptz default now());
 create table deliverables(id uuid primary key default gen_random_uuid(),process_id uuid references processes on delete cascade,title text,url text,status text default 'pendente',comment text,created timestamptz default now());
 create table invoices(id uuid primary key default gen_random_uuid(),process_id uuid references processes on delete cascade,amount numeric,currency text default 'MZN',due date,status text default 'pendente',ref text,paid_at timestamptz,created timestamptz default now());
 create table messages(id bigserial primary key,process_id uuid references processes on delete cascade,from_admin boolean default false,body text,created timestamptz default now());
+create table files(id uuid primary key default gen_random_uuid(),process_id uuid references processes on delete cascade,name text,path text,from_admin boolean default false,created timestamptz default now());
 create function is_admin() returns boolean language sql security definer stable as $$select exists(select 1 from profiles where id=auth.uid() and role='admin')$$;
 create function my_proc(p uuid) returns boolean language sql security definer stable as $$select exists(select 1 from processes where id=p and lower(client_email)=lower(auth.jwt()->>'email'))$$;
 create function new_user() returns trigger language plpgsql security definer as $$begin insert into profiles(id,email,role) values(new.id,new.email,case when exists(select 1 from invites where lower(email)=lower(new.email)) then 'admin' else 'client' end);return new;end$$;
