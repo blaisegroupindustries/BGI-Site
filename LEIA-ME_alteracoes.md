@@ -37,3 +37,12 @@
 - Retirado "Lichinga" e "Niassa" de todo o site (textos, metadados, selo, dados estruturados, imagem de partilha). Só Moçambique.
 - Auditoria automática nos 2 temas, telemóvel e computador, 8 páginas: contraste (WCAG AA), alvos de toque de 48 px, textos alternativos, scroll lateral e erros de JavaScript. Corrigidos: rodapé, logótipo, atalhos do herói e barra de promoção com alvos pequenos, e o verde de "poupa" no tema claro.
 - Testado: menu do telemóvel abre e fecha, âncoras não ficam tapadas pelo cabeçalho, FAQ, validação do formulário e contador.
+
+## Quarta ronda: paleta azul e movimento
+- Paleta da marca em style.css (--color-1 a --color-7): azul principal #133251 / #246392 / #1b4e78, dourado #c0a561 como destaque, cinzentos #414141 e #6a6b6a. Acabou o laranja.
+- Tema escuro: fundos em azul-marinho, botões principais em dourado com texto azul escuro. Tema claro: fundos azulados claros, botões principais em azul #133251. Secções invertidas trocam entre si (claras no escuro, azul-marinho no claro).
+- Logótipo azul (BGI_logo_azul.png) no tema claro e branco no escuro. BGI_logo.png (Google) passou a azul sobre branco. Favicons, ícones da app e og-image refeitos em azul-marinho. BGI_logo_preto.png removido.
+- Movimento (princípios de Emil Kowalski): botões encolhem ao carregar, uma só entrada do herói em cascata, revelação mais subtil ao descer, WhatsApp aparece uma vez, FAQ abre com altura suave, menu do telemóvel com links em cascata, elevação só com rato (sem "hover" preso no toque).
+- Retirado o que só repetia sem servir: pulso do WhatsApp, brilho a respirar no herói, balanço da moldura, selo a girar, borda a rodar no plano Growth, brilhos nos textos e varrimento de luz nos botões.
+- Mantido: faixa com nomes dos projetos, luz que segue o rato e inclinação das molduras (só com rato). Tudo respeita "reduzir movimento".
+- Pendente: nas páginas website, branding, marketing, agendar e pedido só testei o carregamento do CSS pelo mesmo ficheiro; vale abrir uma a uma no telemóvel.
