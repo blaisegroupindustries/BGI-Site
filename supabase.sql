@@ -17,9 +17,9 @@ create table deliverables(id uuid primary key default gen_random_uuid(),process_
 create table invoices(id uuid primary key default gen_random_uuid(),process_id uuid references processes on delete cascade,amount numeric,currency text default 'MZN',due date,status text default 'pendente',ref text,paid_at timestamptz,created timestamptz default now());
 create table messages(id bigserial primary key,process_id uuid references processes on delete cascade,from_admin boolean default false,body text,created timestamptz default now());
 create table files(id uuid primary key default gen_random_uuid(),process_id uuid references processes on delete cascade,name text,path text,from_admin boolean default false,created timestamptz default now());
-create function is_admin() returns boolean language sql security definer stable as $$select exists(select 1 from profiles where id=auth.uid() and role='admin')$$;
-create function my_proc(p uuid) returns boolean language sql security definer stable as $$select exists(select 1 from processes where id=p and lower(client_email)=lower(auth.jwt()->>'email'))$$;
-create function new_user() returns trigger language plpgsql security definer as $$begin insert into profiles(id,email,role) values(new.id,new.email,case when exists(select 1 from invites where lower(email)=lower(new.email)) then 'admin' else 'client' end);return new;end$$;
+create function is_admin() returns boolean language sql security definer stable set search_path=public as $$select exists(select 1 from profiles where id=auth.uid() and role='admin')$$;
+create function my_proc(p uuid) returns boolean language sql security definer stable set search_path=public as $$select exists(select 1 from processes where id=p and lower(client_email)=lower(auth.jwt()->>'email'))$$;
+create function new_user() returns trigger language plpgsql security definer set search_path=public as $$begin insert into profiles(id,email,role) values(new.id,new.email,case when exists(select 1 from invites where lower(email)=lower(new.email)) then 'admin' else 'client' end);return new;exception when others then raise warning 'new_user: %',sqlerrm;return new;end$$;
 create trigger on_signup after insert on auth.users for each row execute function new_user();
 alter table sessions enable row level security;alter table events enable row level security;alter table rec enable row level security;
 alter table profiles enable row level security;alter table processes enable row level security;alter table deliverables enable row level security;alter table invoices enable row level security;alter table messages enable row level security;
@@ -32,8 +32,8 @@ create policy adm on deliverables for all using(is_admin()) with check(is_admin(
 create policy adm on invoices for all using(is_admin()) with check(is_admin());create policy cli on invoices for select using(my_proc(process_id));
 create policy adm on messages for all using(is_admin()) with check(is_admin());create policy cli on messages for select using(my_proc(process_id));
 create policy cliw on messages for insert with check(not from_admin and my_proc(process_id));
-create function review_deliverable(d uuid,s text,c text) returns void language sql security definer as $$update deliverables set status=s,comment=c where id=d and s in('aprovado','alteracoes') and my_proc(process_id)$$;
-create function submit_payment(i uuid,r text) returns void language sql security definer as $$update invoices set status='em verificação',ref=r where id=i and status='pendente' and my_proc(process_id)$$;
+create function review_deliverable(d uuid,s text,c text) returns void language sql security definer set search_path=public as $$update deliverables set status=s,comment=c where id=d and s in('aprovado','alteracoes') and my_proc(process_id)$$;
+create function submit_payment(i uuid,r text) returns void language sql security definer set search_path=public as $$update invoices set status='em verificação',ref=r where id=i and status='pendente' and my_proc(process_id)$$;
 alter table invites enable row level security;alter table notifs enable row level security;alter table experiments enable row level security;alter table files enable row level security;
 create policy adm on invites for all using(is_admin()) with check(is_admin());
 create policy adm on notifs for all using(is_admin()) with check(is_admin());
@@ -42,15 +42,15 @@ create policy adm on experiments for all using(is_admin()) with check(is_admin()
 create policy adm on files for all using(is_admin()) with check(is_admin());create policy cli on files for select using(my_proc(process_id));create policy cliw on files for insert with check(not from_admin and my_proc(process_id));
 create or replace function invoice_paid() returns trigger language plpgsql as $$begin if new.status='pago' and old.status<>'pago' then new.paid_at=now();end if;return new;end$$;
 create trigger inv_paid before update on invoices for each row execute function invoice_paid();
-create function notif_ev() returns trigger language plpgsql security definer as $$begin
+create function notif_ev() returns trigger language plpgsql security definer set search_path=public as $$begin
 if new.type='contact_click' then insert into notifs(type,title,body) values('lead','Clique em contacto','Página '||new.page||' · '||coalesce(new.data->>'href',''));
 elsif new.type='form_submit' then insert into notifs(type,title,body) values('lead','Formulário enviado','Página '||new.page);end if;return new;end$$;
 create trigger ev_notif after insert on events for each row execute function notif_ev();
-create function notif_msg() returns trigger language plpgsql security definer as $$begin if not new.from_admin then insert into notifs(type,title,body) values('mensagem','Mensagem de cliente',left(new.body,120));end if;return new;end$$;
+create function notif_msg() returns trigger language plpgsql security definer set search_path=public as $$begin if not new.from_admin then insert into notifs(type,title,body) values('mensagem','Mensagem de cliente',left(new.body,120));end if;return new;end$$;
 create trigger msg_notif after insert on messages for each row execute function notif_msg();
-create function notif_inv() returns trigger language plpgsql security definer as $$begin if new.status='em verificação' and old.status<>'em verificação' then insert into notifs(type,title,body) values('pagamento','Pagamento a verificar',new.amount||' '||new.currency||' · ref '||coalesce(new.ref,''));end if;return new;end$$;
+create function notif_inv() returns trigger language plpgsql security definer set search_path=public as $$begin if new.status='em verificação' and old.status<>'em verificação' then insert into notifs(type,title,body) values('pagamento','Pagamento a verificar',new.amount||' '||new.currency||' · ref '||coalesce(new.ref,''));end if;return new;end$$;
 create trigger inv_notif after update on invoices for each row execute function notif_inv();
-create function notif_del() returns trigger language plpgsql security definer as $$begin if new.status<>old.status and new.status in('aprovado','alteracoes') then insert into notifs(type,title,body) values('entrega','Entrega '||new.status,new.title||' '||coalesce(new.comment,''));end if;return new;end$$;
+create function notif_del() returns trigger language plpgsql security definer set search_path=public as $$begin if new.status<>old.status and new.status in('aprovado','alteracoes') then insert into notifs(type,title,body) values('entrega','Entrega '||new.status,new.title||' '||coalesce(new.comment,''));end if;return new;end$$;
 create trigger del_notif after update on deliverables for each row execute function notif_del();
 insert into storage.buckets(id,name,public) values('files','files',false) on conflict do nothing;
 create policy f_sel on storage.objects for select to authenticated using(bucket_id='files' and (is_admin() or my_proc((storage.foldername(name))[1]::uuid)));
