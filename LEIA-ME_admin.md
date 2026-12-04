@@ -1,7 +1,7 @@
-# Admin + Área do cliente (BGI)
-1. config.js já aponta para o projeto Supabase yviorbyptfrbyyjgvtuh.
-2. Execute supabase.sql no SQL Editor (ou: supabase link --project-ref yviorbyptfrbyyjgvtuh && supabase db push — o ficheiro está em supabase/migrations).
-3. Abra conta.html, crie conta com blairblaise70@gmail.com — fica admin automaticamente. Depois use admin.html.
-4. Em Equipa pode convidar/promover outros admins.
-5. Auth > Providers > Email: se quiser entrar logo sem confirmar email, desative "Confirm email".
-6. Tracker só corre após consentimento e nunca grava texto digitado.
+# BGI · Admin, Área do cliente e Editor do site
+1. SQL Editor do Supabase: execute supabase.sql e depois supabase-editor.sql.
+2. Crie conta em conta.html com blairblaise70@gmail.com (fica admin). Painel: admin.html.
+3. Login com Google: Google Cloud Console > Credenciais > ID de cliente OAuth (Web) com o redirect
+   https://yviorbyptfrbyyjgvtuh.supabase.co/auth/v1/callback ; depois Supabase > Authentication > Providers > Google (cole Client ID e Secret).
+4. Supabase > Authentication > URL Configuration: Site URL = o seu domínio; em Redirect URLs adicione /conta.html e /admin.html do domínio.
+5. Editor do site: admin.html > Editor do site (clique no elemento) e Configurações.

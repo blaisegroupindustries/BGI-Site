@@ -106,6 +106,6 @@ if(n.length<2||t.length<9){er.classList.add('show');(n.length<2?f.nome:f.whatsap
 b.disabled=true;var old=b.textContent;b.textContent='A enviar...';
 fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}}).then(function(r){if(!r.ok)throw 0;f.style.display='none';ok.classList.add('show');ok.focus();if(window.bgiTrack)bgiTrack('reuniao_enviada')}).catch(function(){er.classList.add('show');b.disabled=false;b.textContent=old})})})();
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script><script src="tracker.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script><script src="tracker.js"></script><script src="edits.js"></script>
 </body>
 </html>

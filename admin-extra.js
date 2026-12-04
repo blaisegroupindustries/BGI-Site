@@ -45,4 +45,4 @@ if(a=='tinv')r=await db.from('invites').insert({email:$('#ti').value.trim().toLo
 if(a=='tirm')r=await db.from('invites').delete().eq('email',id);
 if(a=='trole')r=await db.from('profiles').update({role:v}).eq('id',id);
 if(r?.error)alert(r.error.message);load()}
-var V={ov,an,heat,ses,cli,leads,ab,alr,team};init();
+var V={ov,an,heat,ses,cli,leads,ab,alr,team};
