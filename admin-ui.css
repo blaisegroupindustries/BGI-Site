@@ -1,0 +1,24 @@
+/* BGI admin · camada visual (carrega por último) */
+:root{--bg:#07111E;--c:#0D1E34;--c2:#12294A;--b:#1D3655;--a:#4A9BE0;--g:#FCB729;--y2:#F5970A}
+body{background:radial-gradient(900px 500px at 100% -10%,rgba(252,183,41,.07),transparent 60%),var(--bg)}
+button.p,.btn-y{background:linear-gradient(135deg,#FCB729,#F5970A)!important;color:#0B1F36!important;border:0;font-weight:800;box-shadow:0 10px 22px -12px rgba(245,151,10,.8)}button.p:hover{filter:brightness(1.07)}
+button:active{transform:scale(.97)}
+#sb{background:linear-gradient(180deg,#0A1B30,#07111E)}.brand img{height:46px}.brand b{font-size:17px}
+#tabs button{min-height:42px}#tabs button.on{background:linear-gradient(90deg,rgba(252,183,41,.2),rgba(252,183,41,.03));box-shadow:inset 3px 0 0 #FCB729}
+.who{display:flex;gap:10px;align-items:center;padding:10px;border:1px solid var(--b);border-radius:14px;background:#0B1A2E;font-size:12.5px}.who i{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#FCB729,#F5970A);color:#0B1F36;display:grid;place-items:center;font:800 14px 'Bricolage Grotesque';font-style:normal;flex:none}.who span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}.who small{color:#FCB729;font-weight:700;display:block}
+.pghd{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--b)}.pghd h2{font-size:28px;margin:0}.pghd .m{margin-top:2px}
+.k{position:relative;overflow:hidden}.k:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(#FCB729,#F5970A)}
+.cd{transition:border-color .15s}.cd:hover{border-color:#2A4A72}
+table tr:hover td{background:rgba(255,255,255,.02)}
+.s.ok{background:rgba(34,197,94,.18);color:#6EE7A0}.s.y{background:rgba(252,183,41,.2);color:#FCB729}.s.r{background:rgba(239,68,68,.2);color:#FF9A9A}
+/* login */
+#login{place-items:stretch!important;padding:0;display:grid;grid-template-columns:1.1fr 1fr;background:var(--bg)}#login .lside{padding:48px 56px;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(600px 400px at 90% 0,rgba(252,183,41,.2),transparent 60%),linear-gradient(160deg,#0B1F36,#0E2C4B);position:relative;overflow:hidden}#login .lside:after{content:"";position:absolute;width:520px;height:520px;border-radius:50%;right:-200px;bottom:-180px;border:42px solid rgba(252,183,41,.12)}#login .lside img{height:96px;width:auto;justify-self:auto}#login .lside h2{font-size:clamp(28px,3vw,42px);line-height:1.08;max-width:440px;margin:30px 0 14px}#login .lside p{color:#B9CCE3;max-width:420px;margin:0}
+#login .lmain{display:grid;place-items:center;padding:24px}#login .lb{max-width:400px;border-radius:24px}#login .lb img{display:none}#login .lb h2{font-size:26px}
+.lb .row2{display:flex;gap:8px;flex-wrap:wrap}.lb .row2 a{flex:1}.lb .row2 button{width:100%}
+.lb .alert{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.4);border-radius:14px;padding:12px 14px;font-size:13.5px;color:#FFB4B4;line-height:1.5}.lb .alert code{background:#0A1A2E;padding:1px 6px;border-radius:6px;color:#fff}
+.pr{display:flex;gap:6px;align-items:center;margin:8px 0}.pr i{flex:1;height:6px;border-radius:3px;background:#16365a;position:relative;overflow:hidden}.pr i b{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#4A9BE0,#FCB729)}
+.stg{display:flex;gap:4px;flex-wrap:wrap;margin:8px 0}.stg button{font-size:12px;padding:5px 11px}.stg button.on{background:linear-gradient(135deg,#FCB729,#F5970A);color:#0B1F36;border:0;font-weight:800}
+.sec{margin-top:12px;padding-top:10px;border-top:1px dashed var(--b)}.sec h4{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--m)}
+.it{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid #12263f}.it:last-child{border:0}.it>span.t{flex:1;min-width:140px}.it button{padding:5px 12px;font-size:12.5px}
+.fm label{font-size:13px}.fm select{width:100%}
+@media(max-width:860px){#login{grid-template-columns:1fr}#login .lside{display:none}#login .lb img{display:block;height:64px!important}}

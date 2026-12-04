@@ -57,3 +57,10 @@
 - Medi o anel do logótipo oficial: é um gradiente de #FCB729 (canto superior esquerdo) a #F5970A (canto inferior direito), média #F8A719. O amarelo plano da ronda anterior só correspondia à ponta clara.
 - Botões (Pedir orçamento, grandes, formulários, WhatsApp) usam agora esse mesmo gradiente a 135° (variáveis --y1 e --y2 em style.css). Pontos, linhas e textos de destaque usam a média (--yellow, #F8A719). O brilho segue a mesma cor.
 - og-image.png com o botão no mesmo gradiente.
+
+## Sétima ronda: logótipo novo, área do cliente e painel admin
+- Logótipo novo (anel + BGI, sem "Engenharia de Marcas") em todo o site: BGI_logo_azul.png (tema claro), BGI_logo_branco.png (tema escuro), BGI_logo.png e todos os favicons/ícones refeitos. og-image.png refeita com o logótipo novo.
+- Correção do admin: executar supabase-admin.sql no Supabase. O site chama sync_admin() ao entrar, por isso um email convidado passa a admin mesmo que o perfil já existisse como cliente. Se a conta não for admin, o painel mostra com que email entrou e o que fazer.
+- conta.html redesenhada: ecrã de entrada em duas colunas, passos 1/2/3, botões Voltar ao site e Contactar a BGI (WhatsApp) sempre visíveis, "Próximo passo" no topo do portal, separador Resumo com histórico, estado vazio com ações, atalhos (orçamento, agendar, WhatsApp, termos).
+- admin.html: novo login, título e subtítulo por secção, projetos com etapas, progresso, entregas, faturas, ficheiros e conversa, janelas em vez de caixas de texto, separador Contas (nome, telemóvel, empresa, WhatsApp). Ficheiros novos: admin-ui.css e admin-ui.js.
+- Admin, abas novas: Pedidos (pagamentos a verificar, mensagens por responder, alterações pedidas, entregas à espera, contactos do site), Documentos (todos os ficheiros e entregas) e Relatórios (receita por mês, projetos por etapa e serviço).
