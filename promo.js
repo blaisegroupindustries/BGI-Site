@@ -54,17 +54,12 @@ P.sync=function(){
 function pad(x){return x<10?'0'+x:x}
 function tick(){var d=P.end-P.now();if(d<=0){location.reload();return}
 var s=Math.floor(d/1000),dd=Math.floor(s/86400),hh=Math.floor(s%86400/3600),mm=Math.floor(s%3600/60);
-var t=dd+'d '+pad(hh)+'h '+pad(mm)+'m';var c=document.getElementById('pb-c');if(c)c.textContent=t;
-var v=[dd,pad(hh),pad(mm),pad(s%60)],lb=['dias','horas','min','seg'];
-[].forEach.call(document.querySelectorAll('[data-cd]'),function(e){
- var b=e.querySelectorAll('.u b');
- if(b.length!==4){e.innerHTML=lb.map(function(l,i){return '<span class="u"><b>'+v[i]+'</b><small>'+l+'</small></span>'}).join('');return}
- for(var i=0;i<4;i++)if(b[i].textContent!==String(v[i]))b[i].textContent=v[i]})}
+var t=dd+'d '+pad(hh)+'h '+pad(mm)+'m '+pad(s%60)+'s';var c=document.getElementById('pb-c');if(c)c.textContent=t;[].forEach.call(document.querySelectorAll('[data-cd]'),function(e){e.innerHTML=[[dd,'dias'],[pad(hh),'horas'],[pad(mm),'min'],[pad(s%60),'seg']].map(function(u){return '<span class="u"><b>'+u[0]+'</b><small>'+u[1]+'</small></span>'}).join('')})}
 P.apply=function(){
  [].forEach.call(document.querySelectorAll('[data-p]'),function(e){e.innerHTML=P.price(e.getAttribute('data-p'),e.getAttribute('data-u'))});
  [].forEach.call(document.querySelectorAll('[data-ps]'),function(e){var k=e.getAttribute('data-ps');e.textContent='Promoção: poupa '+P.fm(P.reg(k)-P.PRECOS[k][0])+' MT até 31/12';e.hidden=!P.on()});
  document.body.classList.toggle('promo-off',!P.on());
- if(P.on()){var b=document.getElementById('promo-bar');if(b)b.hidden=false;document.body.classList.add('promo-on');tick();setInterval(tick,15000)}
+ if(P.on()){var b=document.getElementById('promo-bar');if(b)b.hidden=false;document.body.classList.add('promo-on');tick();setInterval(tick,1000)}
  P.sync()};
 document.addEventListener('DOMContentLoaded',P.apply);
 return P})();

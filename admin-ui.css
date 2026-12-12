@@ -22,16 +22,3 @@ table tr:hover td{background:rgba(255,255,255,.02)}
 .it{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid #12263f}.it:last-child{border:0}.it>span.t{flex:1;min-width:140px}.it button{padding:5px 12px;font-size:12.5px}
 .fm label{font-size:13px}.fm select{width:100%}
 @media(max-width:860px){#login{grid-template-columns:1fr}#login .lside{display:none}#login .lb img{display:block;height:64px!important}}
-
-/* ---------- entrada e saída de modais e avisos (curtas, ease-out) ---------- */
-.md{animation:mdf 160ms ease-out}.md>div{animation:mdp 220ms cubic-bezier(.23,1,.32,1)}
-.md.out{animation:mdo 140ms ease-out forwards;pointer-events:none}.md.out>div{animation:mdq 140ms ease-out forwards}
-.tt{animation:ttin 220ms cubic-bezier(.23,1,.32,1)}.tt.out{animation:tto 180ms ease-out forwards}
-@keyframes mdf{from{opacity:0}}@keyframes mdp{from{opacity:0;transform:scale(.96)}}@keyframes mdo{to{opacity:0}}@keyframes mdq{to{opacity:0;transform:scale(.97)}}
-@keyframes ttin{from{opacity:0;transform:translateY(8px)}}@keyframes tto{to{opacity:0;transform:translateY(4px)}}
-/* só com rato: o hover não deve ficar preso no toque */
-@media(hover:none){.cd:hover{border-color:inherit}table tr:hover td{background:none}}
-/* tabelas largas passam a deslizar no telemóvel, em vez de rebentar a página */
-@media(max-width:860px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}}
-/* movimento reduzido: só esbatimentos */
-@media(prefers-reduced-motion:reduce){.md>div{animation:mdf 160ms ease-out}.tt{animation:mdf 160ms ease-out}.tt.out,.md.out>div{animation-name:mdo}}
