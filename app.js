@@ -34,16 +34,14 @@ legacyRoute();
 window.addEventListener('hashchange',legacyRoute);
 
 function toggleMenu(){
- var nl=document.getElementById('navLinks'),ic=document.querySelector('.menu-icon i');
+ var nl=document.getElementById('navLinks');
  if(!nl)return;
  nl.classList.toggle('active');
  var mi0=document.querySelector('.menu-icon');if(mi0)mi0.setAttribute('aria-expanded',nl.classList.contains('active')?'true':'false');
- if(ic){ic.classList.toggle('fa-bars');ic.classList.toggle('fa-times')}
 }
 function closeMenu(){
  var nl=document.getElementById('navLinks');if(nl)nl.classList.remove('active');
  var mi0=document.querySelector('.menu-icon');if(mi0)mi0.setAttribute('aria-expanded','false');
- var ic=document.querySelector('.menu-icon i');if(ic){ic.classList.add('fa-bars');ic.classList.remove('fa-times')}
 }
 (function(){
  var mi=document.querySelector('.menu-icon');
@@ -55,7 +53,7 @@ function closeMenu(){
   if(!bar)return;
   var st=document.body.scrollTop||document.documentElement.scrollTop;
   var h=document.documentElement.scrollHeight-document.documentElement.clientHeight;
-  bar.style.width=(h>0?(st/h)*100:0)+'%';
+  bar.style.transform='scaleX('+(h>0?Math.min(1,st/h):0)+')';
  }
  window.addEventListener('scroll',prog,{passive:true});prog();
 
@@ -83,12 +81,6 @@ function closeMenu(){
   [].forEach.call(rv,function(el){o.observe(el)});
  }else [].forEach.call(rv,function(el){el.classList.add('visible','active')});
 
- // deslizar o pop-up com o dedo
- var sp=document.getElementById('sp');
- if(sp){var x0=null;
-  sp.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
-  sp.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;
-   if(Math.abs(dx)>40)document.getElementById(dx<0?'sp-next':'sp-prev').click()},{passive:true});}
  // Esc fecha o menu
  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu()});
 
@@ -98,19 +90,4 @@ function closeMenu(){
   if(im.complete)ok();else{im.addEventListener('load',ok);im.addEventListener('error',ok)}
  });
 
-})();
-
-// Atalho para o painel de administração: aparece só para quem já entrou como administrador neste navegador
-(function(){
- try{if(localStorage.getItem('bgi_admin')!=='1')return}catch(e){return}
- var I='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>';
- function add(){
-  var r=document.querySelector('.nav-right');
-  if(r&&!r.querySelector('.btn-admin')){var a=document.createElement('a');a.href='/admin.html';a.className='btn-client btn-admin';a.setAttribute('aria-label','Abrir o painel de administração');a.innerHTML=I+'<span>Painel admin</span>';r.insertBefore(a,r.firstChild)}
-  var l=document.getElementById('navLinks');
-  if(l&&!l.querySelector('.nav-admin')){var li=document.createElement('li');li.className='only-m';li.innerHTML='<a href="/admin.html" class="nav-conta nav-admin">'+I+' Painel admin</a>';l.appendChild(li)}
-  var m=document.querySelector('.mbar');
-  if(m&&!m.querySelector('.mb-adm')){var b=document.createElement('a');b.className='mb-a mb-adm';b.href='/admin.html';b.innerHTML=I+'<span>Admin</span>';m.insertBefore(b,m.children[1]||null);m.style.gridTemplateColumns='1fr 1fr 1.7fr 1fr'}
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add();
 })();

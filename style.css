@@ -40,16 +40,16 @@ h1,h2,h3,h4{font-family:var(--f-title);line-height:1.12;font-weight:700;letter-s
 .skip-link{position:absolute;left:12px;top:-60px;background:var(--pill-bg);color:var(--pill-ink);padding:12px 18px;z-index:5000;font-weight:700;border-radius:6px}
 .skip-link:focus{top:12px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.progress-bar{position:fixed;top:0;left:0;height:3px;background:var(--accent);width:0;z-index:3000}
+.progress-bar{position:fixed;top:0;left:0;height:3px;background:var(--accent);width:100%;transform:scaleX(0);transform-origin:left;z-index:3000}
 
 /* ---------- botões ---------- */
 .btn,.btn-huge,.btn-web,.btn-mkt,.btn-white,.btn-submit,.ck-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:var(--tap);padding:12px 28px;border-radius:8px;font-family:var(--f-body);font-weight:700;font-size:1rem;text-decoration:none;cursor:pointer;border:2px solid transparent;transition:transform .15s,background .2s,color .2s,border-color .2s;line-height:1.2;text-align:center}
 .btn-main,.btn-huge,.btn-web,.btn-mkt,.btn-submit,.ck-btn,.btn-nav{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.btn-main:hover,.btn-huge:hover,.btn-web:hover,.btn-mkt:hover,.btn-submit:hover,.ck-btn:hover,.btn-nav:hover{background:var(--accent-hover);border-color:var(--accent-hover);transform:translateY(-2px)}
+@media(hover:hover) and (pointer:fine){.btn-main:hover,.btn-huge:hover,.btn-web:hover,.btn-mkt:hover,.btn-submit:hover,.ck-btn:hover,.btn-nav:hover{background:var(--accent-hover);border-color:var(--accent-hover);transform:translateY(-2px)}}
 .btn-line,.btn-white,.ck-btn.ghost{background:transparent;color:var(--text);border-color:var(--text)}
-.btn-line:hover,.btn-white:hover,.ck-btn.ghost:hover{background:var(--text);color:var(--bg)}
+@media(hover:hover) and (pointer:fine){.btn-line:hover,.btn-white:hover,.ck-btn.ghost:hover{background:var(--text);color:var(--bg)}}
 .link-act{display:inline-flex;align-items:center;min-height:var(--tap);font-weight:700;color:var(--text);text-decoration:underline;text-decoration-color:var(--accent-text);text-decoration-thickness:3px;text-underline-offset:6px}
-.link-act:hover{color:var(--accent-text)}
+@media(hover:hover) and (pointer:fine){.link-act:hover{color:var(--accent-text)}}
 
 /* ---------- barra de promoção ---------- */
 .promo-bar{position:fixed;top:0;left:0;right:0;z-index:2200;height:44px;background:var(--card2);color:var(--text);display:flex;align-items:center;justify-content:center;gap:14px;font-size:.85rem;border-bottom:1px solid var(--line);padding:0 12px}
@@ -66,7 +66,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:2000;display:flex;align-items:ce
 .logo img{height:44px;width:auto}
 .nav-links{display:flex;list-style:none;gap:6px;align-items:center;margin:0 auto}
 .nav-links a{display:inline-flex;align-items:center;min-height:var(--tap);padding:0 14px;color:var(--sec);text-decoration:none;font-size:.95rem;font-weight:700;transition:color .2s}
-.nav-links a:hover,.nav-links a.cur{color:var(--text)}
+.nav-links a.cur{color:var(--text)}@media(hover:hover) and (pointer:fine){.nav-links a:hover{color:var(--text)}}
 .nav-cta{display:inline-flex}
 .menu-icon{display:none;width:var(--tap);height:var(--tap);align-items:center;justify-content:center;font-size:1.4rem;color:var(--text);cursor:pointer;border-radius:8px;border:1px solid var(--line-strong);background:transparent;font-family:inherit}
 .nav-right{display:flex;align-items:center;gap:10px}
@@ -76,7 +76,7 @@ main:focus{outline:none}
 /* ---------- WhatsApp flutuante e barra móvel ---------- */
 .whatsapp-float{position:fixed;right:18px;bottom:18px;z-index:2500;display:flex;align-items:center;gap:10px;min-height:56px;padding:0 20px 0 16px;background:var(--accent);color:var(--accent-ink);border-radius:999px;font-weight:700;font-size:.98rem;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.45);transition:transform .15s,background .2s}
 .whatsapp-float i{font-size:1.5rem}
-.whatsapp-float:hover{background:var(--accent-hover);transform:translateY(-2px)}
+@media(hover:hover) and (pointer:fine){.whatsapp-float:hover{background:var(--accent-hover);transform:translateY(-2px)}}
 .whatsapp-float .wf-t{display:none}
 .mbar{display:none}
 body.on-pedido .whatsapp-float{display:none}
@@ -101,10 +101,10 @@ body.on-pedido .whatsapp-float{display:none}
 .hero-act{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:26px}
 .shortcuts{display:flex;flex-wrap:wrap;gap:6px 22px;list-style:none}
 .shortcuts a{display:inline-flex;align-items:center;min-height:var(--tap);color:var(--sec);text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--line);font-size:.98rem}
-.shortcuts a:hover{color:var(--text);text-decoration-color:var(--accent-text)}
+@media(hover:hover) and (pointer:fine){.shortcuts a:hover{color:var(--text);text-decoration-color:var(--accent-text)}}
 .shortcuts span{color:var(--sec);font-size:.9rem;display:inline-flex;align-items:center;min-height:var(--tap)}
-.hero-shot{display:block;text-decoration:none;transform:rotate(1.2deg);transition:transform .3s}
-.hero-shot:hover{transform:rotate(0)}
+.hero-shot{display:block;text-decoration:none;transform:rotate(1.2deg);transition:transform 250ms var(--ease-out)}
+@media(hover:hover) and (pointer:fine){.hero-shot:hover{transform:rotate(0)}}
 .hero-shot img{border-radius:10px;border:1px solid var(--line);width:100%}
 .hero-shot figcaption{margin-top:12px;color:var(--sec);font-size:.9rem}
 
@@ -114,7 +114,7 @@ body.on-pedido .whatsapp-float{display:none}
 .proj:nth-child(1){grid-column:span 4}.proj:nth-child(2){grid-column:span 2;margin-top:48px}
 .proj:nth-child(3){grid-column:span 2}.proj:nth-child(4){grid-column:span 4;margin-top:48px}
 .proj img{border-radius:8px;width:100%;border:1px solid var(--line);transition:transform .3s,border-color .3s}
-.proj:hover img{transform:translateY(-4px);border-color:var(--line-strong)}
+@media(hover:hover) and (pointer:fine){.proj:hover img{transform:translateY(-4px);border-color:var(--line-strong)}}
 .proj h3{font-size:1.2rem;margin:14px 0 4px}
 .proj p{color:var(--sec);font-size:.95rem;max-width:46ch}
 .proj .cap{color:var(--text);font-size:.88rem;margin-top:8px;display:block;text-decoration:underline;text-decoration-color:var(--accent-text);text-underline-offset:4px;text-decoration-thickness:2px}
@@ -215,14 +215,14 @@ body.on-pedido .whatsapp-float{display:none}
 .contact-list li{border-bottom:1px solid var(--line)}
 .contact-list a{display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:60px;text-decoration:none;font-size:1.1rem}
 .contact-list a span:last-child{color:var(--sec);font-size:.95rem}
-.contact-list a:hover span:first-child{color:var(--accent-text)}
+@media(hover:hover) and (pointer:fine){.contact-list a:hover span:first-child{color:var(--accent-text)}}
 footer{--bg:#071524;--text:#fff;--sec:#B7C6D6;--line:#24476B;--line-strong:#3F6A92;--accent:#F2B134;--accent-ink:#0A1C2F;--accent-text:#F2B134;--accent-hover:#F7C45A;--acc-rgb:242,177,52;--glow-rgb:36,99,146;background:#071524;color:#fff;padding:44px 0 90px;border-top:1px solid #24476B}
 .footer-grid{box-sizing:content-box;max-width:var(--wrap);margin:0 auto;padding:0 var(--pad);display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:34px}
 .footer-grid img{height:54px;width:auto;margin-bottom:14px}
 .footer-grid p{color:var(--sec);font-size:.95rem}
 .footer-grid h5{font-family:var(--f-title);font-size:1rem;margin-bottom:8px;color:var(--text)}
 .footer-link,.f-ct{display:flex;align-items:center;min-height:40px;color:var(--sec);text-decoration:none;font-size:.95rem}
-.footer-link:hover,.f-ct:hover{color:var(--text);text-decoration:underline}
+@media(hover:hover) and (pointer:fine){.footer-link:hover,.f-ct:hover{color:var(--text);text-decoration:underline}}
 .copy{box-sizing:content-box;max-width:var(--wrap);margin:30px auto 0;padding:20px var(--pad) 0;border-top:1px solid var(--line);color:var(--sec);font-size:.85rem}
 .copy a{color:var(--sec)}
 
@@ -366,7 +366,6 @@ main .page p{color:var(--sec)}
   .whatsapp-float{bottom:16px;right:14px}
   body:not(.on-pedido) footer{padding-bottom:100px}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
 
 /* ---------- secções de contraste (tom) ---------- */
 .whatsapp-float .wf-t{display:inline}
@@ -400,20 +399,17 @@ nav{z-index:2000}.promo-bar{z-index:2200}.whatsapp-float{z-index:2500}.skip-link
 nav::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(var(--glow-rgb),.9),transparent);opacity:0;transition:opacity .4s}
 nav.scrolled::after{opacity:1}
 .nav-links a{position:relative}
-.nav-links a::after{content:"";position:absolute;left:14px;right:14px;bottom:10px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .3s}
-.nav-links a:hover::after{transform:scaleX(1)}
+.nav-links a::after{content:"";position:absolute;left:14px;right:14px;bottom:10px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform 200ms var(--ease-out)}
+@media(hover:hover) and (pointer:fine){.nav-links a:hover::after{transform:scaleX(1)}}
 @media(max-width:820px){.nav-links a::after{display:none}}
 
-/* botões: brilho e varrimento de luz */
 .btn-main,.btn-nav,.btn-huge,.btn-web,.btn-mkt,.btn-submit,.ck-btn{position:relative;overflow:hidden;box-shadow:0 10px 24px -12px rgba(var(--acc-rgb),.55)}
-.btn-main::after,.btn-nav::after,.btn-submit::after,.ck-btn::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .6s}
-.btn-main:hover::after,.btn-nav:hover::after,.btn-submit:hover::after,.ck-btn:hover::after{left:130%}
-.btn-main:hover,.btn-nav:hover,.btn-submit:hover,.ck-btn:hover{box-shadow:0 12px 26px -12px rgba(var(--acc-rgb),.5)}
+@media(hover:hover) and (pointer:fine){.btn-main:hover,.btn-nav:hover,.btn-submit:hover,.ck-btn:hover{box-shadow:0 12px 26px -12px rgba(var(--acc-rgb),.5)}}
 .btn-main:active,.btn-nav:active{transform:translateY(0) scale(.98)}
-.btn-line:hover{box-shadow:0 8px 24px -8px var(--shadow)}
-.btn-line.dark:hover{box-shadow:none}
-.link-act{background:linear-gradient(var(--accent),var(--accent)) 0 100%/0 3px no-repeat;text-decoration:none;padding-bottom:3px;transition:background-size .35s,color .2s;background-size:100% 3px}
-.link-act:hover{background-size:100% 100%;color:var(--accent-ink)}
+@media(hover:hover) and (pointer:fine){.btn-line:hover{box-shadow:0 8px 24px -8px var(--shadow)}}
+@media(hover:hover) and (pointer:fine){.btn-line.dark:hover{box-shadow:none}}
+.link-act{background:linear-gradient(var(--accent),var(--accent)) 0 100%/0 3px no-repeat;text-decoration:none;padding-bottom:3px;transition:background-size 250ms var(--ease-out),color 160ms ease;background-size:100% 3px}
+@media(hover:hover) and (pointer:fine){.link-act:hover{background-size:100% 100%;color:var(--accent-ink)}}
 
 /* WhatsApp: anel que pulsa de vez em quando */
 .whatsapp-float{box-shadow:0 8px 20px -6px rgba(0,0,0,.45)}
@@ -422,13 +418,10 @@ nav.scrolled::after{opacity:1}
 .hero{position:relative;overflow:hidden;isolation:isolate}
 .hero::before{content:"";position:absolute;z-index:-1;inset:-20% -10% auto 35%;height:120%;background:radial-gradient(closest-side,rgba(var(--glow-rgb),.30),rgba(var(--glow-rgb),.07) 55%,transparent 75%);}
 .hero::after{content:"";position:absolute;z-index:-1;inset:0;background-image:radial-gradient(var(--hi) 1px,transparent 1px);background-size:26px 26px;-webkit-mask-image:linear-gradient(90deg,transparent 30%,#000 100%);mask-image:linear-gradient(90deg,transparent 30%,#000 100%)}
-.in{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
-.in1{animation-delay:.05s}.in2{animation-delay:.18s}.in3{animation-delay:.3s}.in4{animation-delay:.42s}
-@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 .hero h1{letter-spacing:-.025em}
-.hero-visual{position:relative;padding:0 0 70px;animation:rise 1s cubic-bezier(.2,.7,.2,1) .25s both}
+.hero-visual{position:relative;padding:0 0 70px}
 .hv-glow{position:absolute;z-index:-1;inset:8% 0 12% 8%;background:radial-gradient(closest-side,rgba(var(--glow-rgb),.40),transparent 72%);filter:blur(24px)}
-.hero-visual .hero-shot{transform:rotate(1.4deg);margin:0;position:relative;z-index:2;transition:transform .35s ease-out}
+.hero-visual .hero-shot{transform:rotate(1.4deg);margin:0;position:relative;z-index:2;transition:transform 250ms var(--ease-out)}
 .hero-shot2{position:absolute;z-index:3;left:-6%;bottom:6px;width:46%;transform:rotate(-4deg);margin:0}
 .hv-cap{position:absolute;right:0;bottom:12px;max-width:44%;color:var(--sec);font-size:.88rem;text-align:right}
 .note{position:absolute;z-index:4;top:-34px;right:4%;font-family:'Caveat','Segoe Print',cursive;font-size:1.45rem;line-height:1;color:var(--text);transform:rotate(-5deg);display:flex;align-items:flex-end;gap:2px}
@@ -438,18 +431,18 @@ nav.scrolled::after{opacity:1}
 .hero-visual .badge{transform-origin:50% 50%}
 
 /* moldura de navegador */
-.frame{border:1px solid var(--frame-line);border-radius:12px;overflow:hidden;background:var(--frame-bg);box-shadow:0 40px 70px -35px var(--shadow),0 0 0 1px var(--hi2) inset;transition:transform .35s ease-out,box-shadow .35s,border-color .3s;will-change:transform}
+.frame{border:1px solid var(--frame-line);border-radius:12px;overflow:hidden;background:var(--frame-bg);box-shadow:0 40px 70px -35px var(--shadow),0 0 0 1px var(--hi2) inset;transition:transform 250ms var(--ease-out),box-shadow 250ms ease,border-color 200ms ease}
 .frame .bar{display:flex;align-items:center;gap:6px;padding:9px 12px;background:linear-gradient(var(--bar1),var(--bar2));border-bottom:1px solid var(--frame-line)}
 .frame .bar i{width:9px;height:9px;border-radius:50%;background:#4a4a4a;flex:none}
 .frame .bar i:first-child{background:var(--accent)}
 .frame .bar span{margin-left:8px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.76rem;color:var(--sec);background:var(--bar-url);border-radius:6px;padding:3px 10px}
-.frame img{width:100%;border:0!important;border-radius:0!important;transition:transform .8s ease-out}
-.proj:hover .frame{border-color:var(--line-strong);box-shadow:0 44px 80px -30px var(--shadow),0 0 60px -20px rgba(var(--glow-rgb),.55)}
-.proj:hover .frame img{transform:scale(1.04)}
-.proj:hover img,.proj img{transform:none}
+.frame img{width:100%;border:0!important;border-radius:0!important;transition:transform 240ms var(--ease-out)}
+@media(hover:hover) and (pointer:fine){.proj:hover .frame{border-color:var(--line-strong);box-shadow:0 44px 80px -30px var(--shadow),0 0 60px -20px rgba(var(--glow-rgb),.55)}}
+@media(hover:hover) and (pointer:fine){.proj:hover .frame img{transform:scale(1.04)}}
+.proj img{transform:none}@media(hover:hover) and (pointer:fine){.proj:hover img{transform:none}}
 .proj .frame img{transform:none}
-.proj:hover .frame img{transform:scale(1.04)}
-.proj h3{transition:color .2s}.proj:hover h3{color:var(--accent-text)}
+@media(hover:hover) and (pointer:fine){.proj:hover .frame img{transform:scale(1.04)}}
+.proj h3{transition:color .2s}@media(hover:hover) and (pointer:fine){.proj:hover h3{color:var(--accent-text)}}
 .niche .frame{box-shadow:none}
 
 /* faixa com os nomes dos projetos */
@@ -457,33 +450,32 @@ nav.scrolled::after{opacity:1}
 .mq-track{display:flex;gap:0;width:max-content;animation:mq 46s linear infinite}
 .mq-track span{font-family:var(--f-title);font-weight:800;font-size:clamp(1.3rem,3vw,1.9rem);color:transparent;-webkit-text-stroke:1px var(--line-strong);white-space:nowrap;display:flex;align-items:center}
 .mq-track span::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--accent-text);margin:0 34px}
-.marquee:hover .mq-track{animation-play-state:paused}
+@media(hover:hover) and (pointer:fine){.marquee:hover .mq-track{animation-play-state:paused}}
 @keyframes mq{to{transform:translateX(-50%)}}
 
 /* luz que segue o rato */
 .spot{position:relative;overflow:hidden;isolation:isolate}
 .spot::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .3s;pointer-events:none;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(var(--glow-rgb),.20),transparent 60%)}
-.spot:hover::before{opacity:1}
-.niche,.price-card,.form-card{box-shadow:inset 0 1px 0 var(--hi);transition:border-color .3s,transform .3s}
-.niche:hover,.price-card:hover{border-color:var(--line-strong);transform:translateY(-3px)}
+@media(hover:hover) and (pointer:fine){.spot:hover::before{opacity:1}}
+.niche,.price-card,.form-card{box-shadow:inset 0 1px 0 var(--hi);transition:border-color 200ms ease,transform 200ms var(--ease-out)}
+@media(hover:hover) and (pointer:fine){.niche:hover,.price-card:hover{border-color:var(--line-strong);transform:translateY(-3px)}}
 
 /* serviços (fundo claro) */
 .sec.light{background-image:radial-gradient(var(--tone-dot) 1px,transparent 1px);background-size:22px 22px}
-.svc{transition:padding-left .3s}
-.svc::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:2px;background:var(--accent-text);transform:scaleY(0);transition:transform .3s}
-.svc:hover{padding-left:20px}.svc:hover::before{transform:scaleY(1)}
+.svc>h3,.svc>div{transition:transform 200ms var(--ease-out)}
+.svc::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:2px;background:var(--accent-text);transform:scaleY(0);transition:transform 200ms var(--ease-out)}
+@media(hover:hover) and (pointer:fine){.svc:hover>h3,.svc:hover>div{transform:translateX(14px)}}@media(hover:hover) and (pointer:fine){.svc:hover::before{transform:scaleY(1)}}
 .svc.spot{overflow:visible}
 
 /* passos: linha que se desenha e números contornados */
 .steps{border-top:1px solid var(--line);position:relative}
 .steps::before{content:"";position:absolute;top:-2px;left:0;height:3px;width:100%;background:var(--accent-text);transform:scaleX(0);transform-origin:left;transition:transform 1.6s cubic-bezier(.2,.7,.2,1) .2s}
 .steps.visible::before{transform:scaleX(1)}
-.step b{font-size:3.4rem;font-weight:800;color:transparent;-webkit-text-stroke:1.5px var(--line-strong);transition:color .4s,-webkit-text-stroke-color .4s}
-.step:hover b{color:var(--accent-text);-webkit-text-stroke-color:var(--accent-text)}
+.step b{font-size:3.4rem;font-weight:800;color:transparent;-webkit-text-stroke:1.5px var(--line-strong);transition:color 200ms ease,-webkit-text-stroke-color 200ms ease}
+@media(hover:hover) and (pointer:fine){.step:hover b{color:var(--accent-text);-webkit-text-stroke-color:var(--accent-text)}}
 .pay-note{background:linear-gradient(90deg,rgba(var(--glow-rgb),.14),transparent 70%),var(--card)}
 
 /* preços: cartão em destaque com borda a rodar; contador em caixas */
-@property --ang{syntax:"<angle>";initial-value:0deg;inherits:false}
 .price-card.featured{position:relative;border-color:transparent;box-shadow:0 0 60px -22px rgba(var(--glow-rgb),.5),inset 0 1px 0 var(--hi)}
 .price-card.featured::after{content:"";position:absolute;inset:0;border-radius:12px;border:1.5px solid var(--accent-text);pointer-events:none}
 .price-amount{text-shadow:0 0 30px var(--hi)}
@@ -493,15 +485,14 @@ nav.scrolled::after{opacity:1}
 .founder-count .u{min-width:58px;padding:6px 8px 5px;text-align:center;background:var(--bg);border:1px solid var(--line-strong);border-radius:8px;line-height:1.1}
 .founder-count .u b{display:block;font-family:var(--f-title);font-size:1.5rem;color:var(--accent-text);font-variant-numeric:tabular-nums}
 .founder-count .u small{font-size:.72rem;color:var(--sec);font-weight:400}
-.compare tbody tr{transition:background .2s}.compare tbody tr:hover{background:var(--hi2)}
+.compare tbody tr{transition:background .2s}@media(hover:hover) and (pointer:fine){.compare tbody tr:hover{background:var(--hi2)}}
 
 /* FAQ */
-.faq-list summary{transition:padding-left .25s,color .2s}
-.faq-list summary:hover{padding-left:10px}
+.faq-list summary{transition:color 160ms ease}
+@media(hover:hover) and (pointer:fine){.faq-list summary:hover::after{color:var(--accent-text)}}
 .faq-list summary::after{transition:transform .3s,color .2s}
 .faq-list details[open] summary::after{transform:translateY(-50%) rotate(180deg);color:var(--accent-text)}
 .faq-list details[open]{background:linear-gradient(90deg,rgba(var(--glow-rgb),.10),transparent 60%)}
-.faq-list details p{animation:rise .4s ease both}
 
 /* formulário */
 .form-card{position:relative}
@@ -521,8 +512,8 @@ nav.scrolled::after{opacity:1}
 .hero .talk{margin-top:14px}
 
 /* contactos */
-.contact-list a{transition:padding .25s}
-.contact-list a:hover{padding-left:10px}
+.contact-list a span:first-child{transition:transform 200ms var(--ease-out),color 160ms ease}
+@media(hover:hover) and (pointer:fine){.contact-list a:hover span:first-child{transform:translateX(10px)}}
 footer{position:relative}
 footer::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(var(--glow-rgb),.7),transparent)}
 
@@ -540,7 +531,6 @@ footer::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;b
  .founder-count{margin-left:0;width:100%}
  .founder-count .u{flex:1}
 }
-@media(prefers-reduced-motion:reduce){.in,.hero-visual{animation:none!important}.mq-track{animation:none!important}.steps::before{transform:scaleX(1)}}
 
 /* largura dos contentores: conteúdo alinhado com o cabeçalho */
 .wrap,.footer-grid,.copy,main .page>section:not(.sec):not(.hero),main .page>.reveal{box-sizing:content-box;width:min(100% - 2*var(--pad),var(--wrap));max-width:none;margin-left:auto;margin-right:auto;padding-left:0;padding-right:0}
@@ -548,7 +538,7 @@ main .page>section[style*="background"]:not(.sec){width:auto;padding-left:var(--
 .ck-wrap{box-sizing:content-box;width:min(100% - 2*var(--pad),var(--wrap));max-width:none;padding-left:0;padding-right:0}
 main .page .hero .lead{margin-bottom:30px}
 .link-act{display:inline-flex;align-items:center;min-height:var(--tap);padding:0;background-position:0 calc(50% + 14px);background-size:100% 3px}
-.link-act:hover{background-size:100% 34px;background-position:0 50%}
+@media(hover:hover) and (pointer:fine){.link-act:hover{background-size:100% 34px;background-position:0 50%}}
 .hero-visual{padding-bottom:96px}
 .hv-cap{bottom:44px}
 .p-save{align-self:flex-start}
@@ -615,7 +605,6 @@ main .page .hero .lead{margin-bottom:30px}
 /* 1) Botões respondem ao toque: carregar encolhe um pouco (160 ms) */
 .btn-main,.btn-nav,.btn-huge,.btn-web,.btn-mkt,.btn-submit,.ck-btn,.btn-line,.whatsapp-float{transition:transform 160ms var(--ease-out),background-color 160ms ease,border-color 160ms ease,color 160ms ease,box-shadow 200ms ease}
 .btn-main:active,.btn-nav:active,.btn-huge:active,.btn-web:active,.btn-mkt:active,.btn-submit:active,.ck-btn:active,.btn-line:active,.whatsapp-float:active{transform:scale(.97)}
-.btn-main::after,.btn-nav::after,.btn-submit::after,.ck-btn::after{display:none}   /* sem varrimento de luz: era só decoração */
 
 /* 2) Entrada do herói: uma única sequência, curta e em cascata (60 ms entre elementos) */
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
@@ -627,15 +616,11 @@ main .page .hero .lead{margin-bottom:30px}
 .reveal{transform:translateY(10px);transition:opacity 500ms var(--ease-out),transform 500ms var(--ease-out)}
 .reveal.visible{transform:none}
 
-/* 4) Botão de WhatsApp: aparece uma vez, sem pulsar */
-@keyframes wa-in{from{opacity:0;transform:scale(.92) translateY(8px)}}
-.whatsapp-float{animation:wa-in 400ms var(--ease-out) 1.2s both}
 
 /* 5) Perguntas frequentes: abrir e fechar com altura suave (Chrome, Edge, Safari recente; nos outros abre direto) */
 .faq-list details{interpolate-size:allow-keywords}
 .faq-list details::details-content{block-size:0;overflow:clip;transition:block-size 260ms var(--ease-out),content-visibility 260ms allow-discrete}
 .faq-list details[open]::details-content{block-size:auto}
-.faq-list details p{animation:none}
 .faq-list summary::after{transition:transform 260ms var(--ease-out),color 160ms ease}
 
 /* 6) Menu do telemóvel: abre mais devagar do que fecha; links entram em cascata (30 ms) */
@@ -657,57 +642,34 @@ main .page .hero .lead{margin-bottom:30px}
 @media(hover:none){
  .btn-main:hover,.btn-nav:hover,.btn-huge:hover,.btn-web:hover,.btn-mkt:hover,.btn-submit:hover,.ck-btn:hover,.whatsapp-float:hover,.niche:hover,.price-card:hover{transform:none}
  .proj:hover .frame img{transform:none}
- .svc:hover{padding-left:0}.svc:hover::before{transform:scaleY(0)}
- .faq-list summary:hover{padding-left:0}.contact-list a:hover{padding-left:0}
-}
-
-/* 8) Movimento reduzido: sem deslocamentos, só mudanças de opacidade */
-@media(prefers-reduced-motion:reduce){
- .in,.hero-visual,.whatsapp-float{animation:none!important}
- .reveal{transform:none}
- .faq-list details::details-content{transition:none}
- .nav-links a{transform:none}
+ .svc:hover>h3,.svc:hover>div{transform:none}.svc:hover::before{transform:scaleY(0)}
+ .contact-list a:hover span:first-child{transform:none}
 }
 
 
-/* =========================================================
-   BOTÕES: amarelo vivo do logótipo, com brilho que respira
-   O brilho pára quando o rato está por cima (fica forte e fixo).
-   ========================================================= */
-@keyframes glow{
- from{box-shadow:0 6px 18px -10px rgba(var(--acc-rgb),.4)}
- to{box-shadow:0 10px 26px -10px rgba(var(--acc-rgb),.5)}
-}
-.btn-main,.btn-nav,.btn-huge,.btn-web,.btn-mkt,.btn-submit,.ck-btn{animation:glow 2.4s ease-in-out infinite alternate}
-.whatsapp-float{animation:wa-in 400ms var(--ease-out) 1.2s both,glow 2.4s ease-in-out 1.6s infinite alternate}
-@media(hover:hover) and (pointer:fine){
- .btn-main:hover,.btn-nav:hover,.btn-huge:hover,.btn-web:hover,.btn-mkt:hover,.btn-submit:hover,.ck-btn:hover,.whatsapp-float:hover{animation:none;box-shadow:0 14px 30px -12px rgba(var(--acc-rgb),.5)}
-}
-@media(prefers-reduced-motion:reduce){
- .btn-main,.btn-nav,.btn-huge,.btn-web,.btn-mkt,.btn-submit,.ck-btn,.whatsapp-float{animation:none!important;box-shadow:0 0 18px 1px rgba(var(--acc-rgb),.5)}
-}
+
 
 
 /* Botões com o gradiente exato do anel do logótipo (#F2B134 → #F2B134, a 135°) */
 .btn-main,.btn-huge,.btn-web,.btn-mkt,.btn-submit,.ck-btn,.ck-btn.wa,.btn-nav,.whatsapp-float{background-color:var(--y2);background-image:none;background-origin:border-box;border-color:transparent;color:var(--accent-ink)}
-.btn-main:hover,.btn-huge:hover,.btn-web:hover,.btn-mkt:hover,.btn-submit:hover,.ck-btn:hover,.ck-btn.wa:hover,.btn-nav:hover,.whatsapp-float:hover{background-color:#F9A413;background-image:linear-gradient(135deg,#F7C45A,#F9A413);border-color:transparent}
+@media(hover:hover) and (pointer:fine){.btn-main:hover,.btn-huge:hover,.btn-web:hover,.btn-mkt:hover,.btn-submit:hover,.ck-btn:hover,.ck-btn.wa:hover,.btn-nav:hover,.whatsapp-float:hover{background-color:#F9A413;background-image:linear-gradient(135deg,#F7C45A,#F9A413);border-color:transparent}}
 
 /* ===== Botões azul flash, cantos curvos, FAQ, área do cliente, mobile ===== */
 :root{--flash:#1565FF;--flash-h:#0E52D9;--flash-rgb:21,101,255}
 .btn,.btn-huge,.btn-web,.btn-mkt,.btn-white,.btn-submit,.ck-btn,.btn-line,.btn-nav,.btn-client,.btn-light,.whatsapp-float{border-radius:999px!important}
-.btn-main,.btn-huge,.btn-web,.btn-mkt,.btn-submit,.ck-btn,.ck-btn.wa,.btn-nav,.whatsapp-float{background:var(--flash)!important;background-color:var(--flash)!important;background-image:none!important;border-color:var(--flash)!important;color:#fff!important;box-shadow:0 12px 26px -12px rgba(var(--flash-rgb),.75)!important;animation:none!important}
-.btn-main:hover,.btn-huge:hover,.btn-web:hover,.btn-mkt:hover,.btn-submit:hover,.ck-btn:hover,.btn-nav:hover,.whatsapp-float:hover{background:var(--flash-h)!important;border-color:var(--flash-h)!important;box-shadow:0 16px 30px -12px rgba(var(--flash-rgb),.8)!important}
+.btn-main,.btn-huge,.btn-web,.btn-mkt,.btn-submit,.ck-btn,.ck-btn.wa,.btn-nav,.whatsapp-float{background:var(--flash)!important;background-color:var(--flash)!important;background-image:none!important;border-color:var(--flash)!important;color:#fff!important;box-shadow:0 12px 26px -12px rgba(var(--flash-rgb),.75)!important}
+@media(hover:hover) and (pointer:fine){.btn-main:hover,.btn-huge:hover,.btn-web:hover,.btn-mkt:hover,.btn-submit:hover,.ck-btn:hover,.btn-nav:hover,.whatsapp-float:hover{background:var(--flash-h)!important;border-color:var(--flash-h)!important;box-shadow:0 16px 30px -12px rgba(var(--flash-rgb),.8)!important}}
 .btn-main:focus-visible,.btn-nav:focus-visible,.btn-submit:focus-visible,.btn-client:focus-visible{outline:3px solid rgba(var(--flash-rgb),.45)!important;outline-offset:3px}
 .btn-line,.btn-white,.ck-btn.ghost{border-width:1.5px}
-.btn-light{background:#fff;color:#0A1C2F;border:1.5px solid #fff;font-weight:700}.btn-light:hover{background:#EAF1FF}
+.btn-light{background:#fff;color:#0A1C2F;border:1.5px solid #fff;font-weight:700}@media(hover:hover) and (pointer:fine){.btn-light:hover{background:#EAF1FF}}
 .niche,.price-card,.step{border-radius:18px}.hero-shot img{border-radius:18px}
 .btn-client{display:inline-flex;align-items:center;gap:8px;min-height:var(--tap);padding:8px 16px;border:1.5px solid var(--flash);color:var(--text);font-weight:700;font-size:.95rem;text-decoration:none;white-space:nowrap;transition:background .15s,color .15s}
-.btn-client svg{color:var(--flash)}.btn-client:hover{background:var(--flash);color:#fff}.btn-client:hover svg{color:#fff}
+.btn-client svg{color:var(--flash)}@media(hover:hover) and (pointer:fine){.btn-client:hover{background:var(--flash);color:#fff}}@media(hover:hover) and (pointer:fine){.btn-client:hover svg{color:#fff}}
 .only-m{display:none}
 .faq-list summary::after{content:""!important;width:10px;height:10px;border:solid currentColor;border-width:0 2.5px 2.5px 0;font-size:0;right:10px;top:50%;transform:translateY(-70%) rotate(45deg)!important;transition:transform .25s,color .2s}
 .faq-list details[open] summary::after{content:""!important;transform:translateY(-30%) rotate(-135deg)!important;color:var(--flash)}
 .client-strip{background:linear-gradient(90deg,#0B2A52,#123C74);color:#fff;padding:16px 0}.client-strip .wrap{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}.client-strip p{margin:0}.client-strip small{display:block;opacity:.78;font-weight:400}
-.client-card{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,5vw,60px);align-items:center}.cl-eyebrow{display:inline-block;font-weight:700;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;color:var(--flash);margin-bottom:10px}.cl-list{list-style:none;padding:0;margin:16px 0 24px;display:grid;gap:10px}.cl-list li{padding-left:30px;position:relative}.cl-list li::after{content:"";position:absolute;left:8px;top:4px;width:5px;height:10px;border:solid var(--flash);border-width:0 2.2px 2.2px 0;transform:rotate(45deg)}.cl-list li::before{content:"";position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:rgba(var(--flash-rgb),.14);color:var(--flash);display:grid;place-items:center;font-size:.8rem;font-weight:800}
+.client-card{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,5vw,60px);align-items:center}.cl-eyebrow{display:inline-block;font-weight:700;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;color:var(--flash);margin-bottom:10px}.cl-list{list-style:none;padding:0;margin:16px 0 24px;display:grid;gap:10px}.cl-list li{padding-left:30px;position:relative}.cl-list li::before{content:"✓";position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:rgba(var(--flash-rgb),.14);color:var(--flash);display:grid;place-items:center;font-size:.8rem;font-weight:800}
 .cl-mock{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 24px 50px -24px rgba(0,0,0,.45);display:grid;gap:10px}.cl-top{display:flex;justify-content:space-between;align-items:center}.cl-tag{background:rgba(var(--flash-rgb),.14);color:var(--flash);padding:3px 11px;border-radius:99px;font-size:.8rem;font-weight:700}.cl-bar{height:9px;background:var(--line);border-radius:6px;overflow:hidden}.cl-bar i{display:block;height:100%;background:var(--flash);border-radius:6px}.cl-row{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;font-size:.92rem}.cl-row em{font-style:normal;font-weight:700;color:#B9770E}.cl-row em.ok{color:#17A25A}
 .mbar{display:none}
 @media(max-width:820px){.client-card{grid-template-columns:1fr}.only-m{display:block}.nav-links .only-m a{background:var(--flash);color:#fff;border-radius:999px;justify-content:center;gap:8px;margin-top:14px;border:0}.nav-right .btn-client{display:none}
@@ -718,6 +680,26 @@ main .page .hero .lead{margin-bottom:30px}
 }
 @media(max-width:700px){.niche-grid{display:grid!important;grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:84%;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:2px 2px 14px;-webkit-overflow-scrolling:touch;margin-inline:calc(var(--pad,16px)*-1);padding-inline:var(--pad,16px)}.niche-grid>*{scroll-snap-align:center}}
 
-/* Atalho para administradores */
-.btn-admin{border-color:rgba(var(--flash-rgb),.55)}
-.nav-links .nav-admin{display:inline-flex;align-items:center}
+/* ---------- ícones SVG (substituem o FontAwesome) ---------- */
+.ico{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-.2em}
+.ck-ic .ico{width:18px;height:18px}
+.ck-done .ok .ico{width:28px;height:28px;stroke-width:2.6}
+
+/* ---------- movimento reduzido ----------
+   Menos movimento, não zero: sem deslocamentos, rotações, zoom e animações contínuas.
+   Mantém mudanças de cor e opacidade, que ajudam a perceber o que mudou. */
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .in,.hero-visual,.whatsapp-float,.mq-track{animation:none!important}
+ .reveal{opacity:1;transform:none;transition:none}
+ .steps::before{transform:scaleX(1);transition:none}
+ .faq-list details::details-content{transition:none}
+ .frame,.hero-shot{transition:none}
+ .proj:hover .frame img,.niche:hover,.price-card:hover,.svc:hover>h3,.svc:hover>div,.contact-list a:hover span:first-child{transform:none!important}
+ .btn-main:hover,.btn-nav:hover,.btn-huge:hover,.btn-web:hover,.btn-mkt:hover,.btn-submit:hover,.ck-btn:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce) and (max-width:820px){
+ .nav-links{transform:none;opacity:0;transition:opacity 160ms ease,visibility 160ms}
+ .nav-links.active{opacity:1}
+ .nav-links a{opacity:1;transform:none;transition:color 160ms ease}
+}

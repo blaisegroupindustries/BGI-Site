@@ -7,26 +7,26 @@ var PLANS={
  help:{n:'Ainda não sei',p:0,d:'Conversa gratuita para escolhermos juntos.',inc:[]}};
 var PK=['start','growth','solo','help'],ALL=['start','growth','solo'];
 var COMP=[
- {id:'site5',n:'Site até 5 páginas',d:'Rápido e pensado para telemóvel.',ic:'fas fa-globe',pl:['start','solo'],g:'Website'},
- {id:'site10',n:'Páginas ilimitadas',d:'Todas as páginas que o seu negócio precisar.',ic:'fas fa-globe',pl:['growth'],g:'Website'},
- {id:'seo',n:'SEO básico',d:'Para aparecer nas pesquisas locais.',ic:'fas fa-magnifying-glass',pl:['start'],g:'Website'},
- {id:'seoa',n:'SEO avançado',d:'Mais visibilidade no Google.',ic:'fas fa-chart-line',pl:ALL,g:'Website',r:1},
- {id:'wa',n:'WhatsApp e Facebook Business',d:'Contacto direto a partir do site.',ic:'fab fa-whatsapp',pl:['start'],g:'Website'},
- {id:'wab',n:'WhatsApp Business configurado',d:'Contacto direto a partir do site.',ic:'fab fa-whatsapp',pl:['growth'],g:'Website'},
- {id:'login',n:'Login de clientes',d:'Área reservada com contas para os seus clientes.',ic:'fas fa-user-lock',pl:ALL,g:'Website',r:1},
- {id:'pages',n:'+3 páginas',d:'Mais espaço para os seus serviços.',ic:'fas fa-file-circle-plus',pl:['start','solo'],g:'Website',r:1},
- {id:'cat',n:'Catálogo de produtos',d:'Mostre o que vende, com encomenda fácil.',ic:'fas fa-store',pl:ALL,g:'Website',r:1},
- {id:'pay',n:'Pagamentos M-Pesa e E-Mola',d:'Receba do cliente no próprio site.',ic:'fas fa-mobile-screen',pl:ALL,g:'Website',r:1},
- {id:'ia',n:'Assistente com IA',d:'Responde a clientes a qualquer hora.',ic:'fas fa-robot',pl:ALL,g:'Website',r:1},
- {id:'book',n:'Reservas via WhatsApp',d:'Para hotéis, salões e serviços.',ic:'fas fa-calendar-check',pl:ALL,g:'Website',r:1},
- {id:'dom',n:'Domínio e alojamento (1 ano)',d:'O seu endereço próprio no ar.',ic:'fas fa-globe-africa',pl:ALL,g:'Website'},
- {id:'logo',n:'Logótipo e identidade visual',d:'Uma marca que transmite confiança.',ic:'fas fa-gem',pl:ALL,g:'Branding'},
- {id:'posts',n:'12 posts prontos',d:'Conteúdo para as redes sociais.',ic:'fas fa-images',pl:ALL,g:'Marketing'}
+ {id:'site5',n:'Site até 5 páginas',d:'Rápido e pensado para telemóvel.',ic:'globe',pl:['start','solo'],g:'Website'},
+ {id:'site10',n:'Páginas ilimitadas',d:'Todas as páginas que o seu negócio precisar.',ic:'globe',pl:['growth'],g:'Website'},
+ {id:'seo',n:'SEO básico',d:'Para aparecer nas pesquisas locais.',ic:'search',pl:['start'],g:'Website'},
+ {id:'seoa',n:'SEO avançado',d:'Mais visibilidade no Google.',ic:'chart',pl:ALL,g:'Website',r:1},
+ {id:'wa',n:'WhatsApp e Facebook Business',d:'Contacto direto a partir do site.',ic:'whatsapp',pl:['start'],g:'Website'},
+ {id:'wab',n:'WhatsApp Business configurado',d:'Contacto direto a partir do site.',ic:'whatsapp',pl:['growth'],g:'Website'},
+ {id:'login',n:'Login de clientes',d:'Área reservada com contas para os seus clientes.',ic:'lock',pl:ALL,g:'Website',r:1},
+ {id:'pages',n:'+3 páginas',d:'Mais espaço para os seus serviços.',ic:'fileplus',pl:['start','solo'],g:'Website',r:1},
+ {id:'cat',n:'Catálogo de produtos',d:'Mostre o que vende, com encomenda fácil.',ic:'store',pl:ALL,g:'Website',r:1},
+ {id:'pay',n:'Pagamentos M-Pesa e E-Mola',d:'Receba do cliente no próprio site.',ic:'phone',pl:ALL,g:'Website',r:1},
+ {id:'ia',n:'Assistente com IA',d:'Responde a clientes a qualquer hora.',ic:'bot',pl:ALL,g:'Website',r:1},
+ {id:'book',n:'Reservas via WhatsApp',d:'Para hotéis, salões e serviços.',ic:'calcheck',pl:ALL,g:'Website',r:1},
+ {id:'dom',n:'Domínio e alojamento (1 ano)',d:'O seu endereço próprio no ar.',ic:'globe',pl:ALL,g:'Website'},
+ {id:'logo',n:'Logótipo e identidade visual',d:'Uma marca que transmite confiança.',ic:'gem',pl:ALL,g:'Branding'},
+ {id:'posts',n:'12 posts prontos',d:'Conteúdo para as redes sociais.',ic:'images',pl:ALL,g:'Marketing'}
 ];
 var MON=[
- {id:'care',n:'Acompanhamento mensal',d:'Gestão do site, 12 a 16 posts por mês, relatório mensal e suporte prioritário.',ic:'fas fa-screwdriver-wrench'},
- {id:'ads',n:'Gestão de anúncios',d:'Google e Meta, com resultados medidos.',ic:'fas fa-bullhorn',need:'care'},
- {id:'more',n:'+8 posts por mês',d:'Mais conteúdo para as redes.',ic:'fas fa-plus',need:'care'}
+ {id:'care',n:'Acompanhamento mensal',d:'Gestão do site, 12 a 16 posts por mês, relatório mensal e suporte prioritário.',ic:'wrench'},
+ {id:'ads',n:'Gestão de anúncios',d:'Google e Meta, com resultados medidos.',ic:'megaphone',need:'care'},
+ {id:'more',n:'+8 posts por mês',d:'Mais conteúdo para as redes.',ic:'plus',need:'care'}
 ];
 (function(){function n(o,k){if(PROMO.PRECOS[k]){o.p=PROMO.ep(k);o.r=PROMO.reg(k)}}for(var k in PLANS)n(PLANS[k],k);COMP.forEach(function(o){n(o,o.id)});MON.forEach(function(o){n(o,o.id)})})();
 var WA='258864400354',FORM='https://formspree.io/f/xojjvvjk';
@@ -43,7 +43,7 @@ function renderPlans(){
 }
 function row(c,inc,on,solo,mon){
  var tag=inc?'<span class="ck-ct">Incluído</span>':'<span class="ck-ct">'+(PROMO.on()?'<s class="p-old">'+mt(c.r)+'</s> ':'')+'+'+mt(c.p)+'<i>'+(mon?'por mês':'valor único')+'</i></span>';
- var body='<span class="ck-ic"><i class="'+c.ic+'" aria-hidden="true"></i></span><span><span class="ck-cn">'+c.n+'</span><span class="ck-cd" style="display:block">'+c.d+(solo&&c.r?' Precisa de site.':'')+'</span></span>'+tag;
+ var body='<span class="ck-ic"><svg class="ico" aria-hidden="true"><use href="#i-'+c.ic+'"/></svg></span><span><span class="ck-cn">'+c.n+'</span><span class="ck-cd" style="display:block">'+c.d+(solo&&c.r?' Precisa de site.':'')+'</span></span>'+tag;
  if(inc)return '<div class="inc"><span class="ck-cc">'+body+'</span></div>';
  return '<label><input type="checkbox" value="'+c.id+'"'+(on?' checked':'')+'><span class="ck-cc">'+body+'</span></label>'}
 function renderMonth(){
@@ -119,7 +119,7 @@ $('ck-form').addEventListener('submit',function(e){e.preventDefault();var r0=cal
  f.append('Plano',r.p.n);f.append('Extras',r.ex.map(function(c){return c.n}).join(', ')||'nenhum');f.append('Mensal',r.ml.map(function(c){return c.n}).join(', ')||'nenhum');f.append('Promocao',PROMO.on()?'Promoção de fim de ano (até 31/12)':'nao');f.append('Total',totTxt(r));
  f.append('Nome',$('ck-nome').value);f.append('WhatsApp',$('ck-tel').value);f.append('Negócio',$('ck-biz').value);f.append('Email',$('ck-mail').value);
  f.append('Mensagem',$('ck-msg').value);
- fetch(FORM,{method:'POST',body:f,headers:{Accept:'application/json'}}).then(function(x){done(x.ok,r)}).catch(function(){done(false,r)}).then(function(){btn.disabled=false;btn.innerHTML='<i class="fas fa-paper-plane"></i> Pedir orçamento'});
+ fetch(FORM,{method:'POST',body:f,headers:{Accept:'application/json'}}).then(function(x){done(x.ok,r)}).catch(function(){done(false,r)}).then(function(){btn.disabled=false;btn.innerHTML='<svg class="ico" aria-hidden="true"><use href="#i-send"/></svg> Pedir orçamento'});
 });
 $('ck-new').addEventListener('click',function(){$('ck-done').hidden=true;$('ck-main').hidden=false;window.scrollTo(0,0)});
 window.ckInit=function(plan,pre){if(plan&&PLANS[plan]&&plan!==st.plan){st.plan=plan;st.sel={}}if(pre&&plan===st.plan&&COMP.some(function(c){return c.id===pre}))st.sel[pre]=true;$('ck-done').hidden=true;$('ck-main').hidden=false;render()};
