@@ -34,7 +34,7 @@ ${p.invoices.map(i=>`<div><svg class=bi><use href=#i-wallet></use></svg> ${i.amo
 ${p.messages.sort((a,b)=>a.id-b.id).slice(-5).map(m=>`<div class=m>${m.from_admin?'BGI':'Cliente'}: ${esc(m.body)}</div>`).join('')}</div>`).join('')}`}
 async function A(a,id,v){if(['paid','rec','dl','upl'].includes(a))return AX(a,id,v);return A0(a,id,v)}
 async function AX(a,id,v){let r;const find=i=>{for(const p of P){const x=p.invoices.find(y=>y.id==i);if(x)return[x,p]}};
-if(a=='paid')r=await db.from('invoices').update({status:'pago'}).eq('id',id);
+if(a=='paid')r=await db.rpc('admin_confirm_payment',{invoice_id:id});
 if(a=='rec'){const[i,p]=find(id);return receipt(i,p)}
 if(a=='dl'){const x=await db.storage.from('files').createSignedUrl(id,300);return x.data?open(x.data.signedUrl):alert(x.error.message)}
 if(a=='upl'){const f=v.files[0];if(!f)return;const path=`${id}/${Date.now()}-${f.name.replace(/[^\w.-]/g,'_')}`,u=await db.storage.from('files').upload(path,f);if(u.error)return alert(u.error.message);r=await db.from('files').insert({process_id:id,name:f.name,path,from_admin:true});v.value=''}
@@ -43,6 +43,6 @@ if(a=='xtog')r=await db.from('experiments').update({active:v}).eq('key',id);if(a
 if(a=='nread')r=await db.from('notifs').update({read:true}).eq('read',false);
 if(a=='tinv')r=await db.from('invites').insert({email:$('#ti').value.trim().toLowerCase()});
 if(a=='tirm')r=await db.from('invites').delete().eq('email',id);
-if(a=='trole')r=await db.from('profiles').update({role:v}).eq('id',id);
+if(a=='trole')r=await db.rpc('admin_set_role',{target_id:id,new_role:v});
 if(r?.error)alert(r.error.message);load()}
 var V={ov,an,heat,ses,cli,leads,ab,alr,team};
