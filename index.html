@@ -35,17 +35,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css?v=20261205">
-<link rel="preload" as="image" href="CW_ex.webp" type="image/webp" fetchpriority="high">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://bgiservicos.com/#org","name":"BGI Serviços","alternateName":"BGI","url":"https://bgiservicos.com/","logo":{"@type":"ImageObject","url":"https://bgiservicos.com/BGI_logo.png","width":512,"height":512},"contactPoint":{"@type":"ContactPoint","contactType":"customer service","telephone":"+258864400354","areaServed":"MZ","availableLanguage":"pt"}},{"@type":"WebSite","@id":"https://bgiservicos.com/#website","url":"https://bgiservicos.com/","name":"BGI Serviços","inLanguage":"pt-MZ","publisher":{"@id":"https://bgiservicos.com/#org"}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Quanto tempo demora a fazer o site?","acceptedAnswer":{"@type":"Answer","text":"O pacote Start leva cerca de 7 a 10 dias e o Growth cerca de 12 a 15 dias. O prazo exato confirmamos consigo no orçamento."}},{"@type":"Question","name":"Como se paga?","acceptedAnswer":{"@type":"Answer","text":"Pagamos em duas partes: 50% de sinal para começarmos e 50% quando aprovar o trabalho final. Aceitamos M-Pesa, E-Mola, transferência bancária ou dinheiro, com encontro presencial."}},{"@type":"Question","name":"O que fica meu?","acceptedAnswer":{"@type":"Answer","text":"Depois de pagar tudo, ficam seus os direitos de uso comercial do que criámos, como logótipo, textos e imagens. O código do site continua a ser da BGI, mas fica com licença permanente para usar no seu projeto."}},{"@type":"Question","name":"O que acontece depois de o site estar no ar?","acceptedAnswer":{"@type":"Answer","text":"O site fica no ar e funciona. Se quiser, junta o acompanhamento mensal, em que a BGI cuida do site e das redes. Pedidos fora do que foi combinado são orçados à parte."}},{"@type":"Question","name":"Pedir orçamento já é um pagamento?","acceptedAnswer":{"@type":"Answer","text":"Não. É apenas um pedido. Respondemos em até 24 horas úteis com o orçamento final, e só avança se concordar."}},{"@type":"Question","name":"A conversa de 15 minutos custa alguma coisa?","acceptedAnswer":{"@type":"Answer","text":"Não. A conversa de 15 minutos é gratuita e sem compromisso. Ligamos ou escrevemos pelo WhatsApp, à hora que lhe der jeito."}},{"@type":"Question","name":"Em que moeda estão os preços e até quando vai a promoção?","acceptedAnswer":{"@type":"Answer","text":"Os preços estão em Meticais (MT). A promoção de fim de ano vale até 31 de dezembro, às 23:59, hora de Moçambique. Depois dessa data passam a valer os preços normais."}}]}</script>
 <noscript><style>.reveal{opacity:1!important;transform:none!important}.promo-bar{display:none}</style></noscript>
+<link rel="stylesheet" href="bgi-hero.css">
 </head>
 <body>
 <a class="skip-link" href="#conteudo">Saltar para o conteúdo</a>
 <div class="progress-bar" id="myBar"></div>
 <div class="promo-bar" id="promo-bar" hidden><strong><span class="pb-l">Promoção de fim de ano</span><span class="pb-s">Promoção</span></strong><span class="pb-x">Preço de Cliente Fundador até 31 de dezembro</span><span class="pb-c" id="pb-c" role="timer" aria-label="Tempo restante da promoção">--</span><a href="/pedido.html">Pedir orçamento</a></div>
 <nav aria-label="Principal">
-    <div class="logo"><a href="/" aria-label="BGI Serviços, página inicial"><picture><source srcset="/BGI_logo_azul.png" media="(prefers-color-scheme: light)"><img src="/BGI_logo_branco.png" width="36" height="37" alt="BGI Serviços"></picture></a></div>
+    <div class="logo"><a href="/" aria-label="BGI Serviços, página inicial"><img src="/BGI_logo_branco.png" width="36" height="37" alt="BGI Serviços"></a></div>
     <ul class="nav-links" id="navLinks">
         <li><a href="/#servicos">Serviços</a></li>
         <li><a href="/#projetos">Projetos</a></li>
@@ -56,44 +56,26 @@
     </ul>
     <div class="nav-right">
         <a href="/conta.html" class="btn-client" data-track="area_cliente_cabecalho"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5z"/></svg><span>Área do cliente</span></a>
-        <a href="/pedido.html" class="btn btn-nav" data-track="orcamento_cabecalho">Pedir orçamento</a>
+        <a href="/pedido.html" class="btn btn-nav" data-track="orcamento_cabecalho">Começar um projeto</a>
         <button type="button" class="menu-icon" onclick="toggleMenu()" aria-label="Abrir menu" aria-controls="navLinks" aria-expanded="false"><svg class="ic ic-bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg><svg class="ic ic-x" viewBox="0 0 24 24" aria-hidden="true"><path d="m5.7 4.3 6.3 6.3 6.3-6.3 1.4 1.4-6.3 6.3 6.3 6.3-1.4 1.4-6.3-6.3-6.3 6.3-1.4-1.4 6.3-6.3-6.3-6.3z"/></svg></button>
     </div>
 </nav>
 <main id="conteudo" tabindex="-1"><div class="page on" id="p-home">
 
 <!-- 1. HERÓI -->
-<section class="hero">
- <div class="wrap hero-grid">
-  <div class="hero-copy">
-   <h1 class="in in1">Presença digital que traz clientes.</h1>
-   <p class="lead in in2">Fazemos sites, logótipos e redes sociais para negócios de todo o Moçambique. Respondemos em até 24 horas úteis.</p>
-   <div class="hero-act in in3">
-    <a class="btn btn-main" href="pedido.html" data-track="orcamento_heroi">Pedir orçamento</a>
-    <a class="btn btn-line" href="#projetos">Ver projetos</a>
-   </div>
-   <ul class="shortcuts in in4" aria-label="Atalhos">
-    <li><span>Preciso de</span></li>
-    <li><a href="pedido.html#start" data-track="atalho_site">Site</a></li>
-    <li><a href="pedido.html#solo/logo" data-track="atalho_logotipo">Logótipo</a></li>
-    <li><a href="pedido.html#solo/posts" data-track="atalho_redes">Redes sociais</a></li>
-   </ul>
-   <p class="talk">Prefere falar primeiro? <a class="link-act" href="/agendar.html" data-track="conversa_heroi">Agende uma conversa gratuita de 15 minutos</a></p>
+<section class="bh">
+ <div class="bh-pin">
+  <div class="bh-arc" aria-hidden="true"></div>
+  <div class="bh-txt">
+   <h1><span>Presença digital</span><span style="animation-delay:.12s">que <b>traz clientes.</b></span></h1>
+   <p>Sites, logótipos e redes sociais para negócios em todo o país. Respondemos em até 24 horas úteis.</p>
+   <div class="bh-cta"><a class="bh-btn bh-y" href="pedido.html" data-track="orcamento_heroi">Começar o meu projeto</a><a class="bh-btn" href="#projetos">Ver projetos</a></div>
+   <p><a href="/agendar.html" data-track="conversa_heroi">Ou agende uma conversa gratuita de 15 minutos</a></p>
   </div>
-  <div class="hero-visual">
-   <div class="hv-glow" aria-hidden="true"></div>
-   <figure class="hero-shot frame tilt">
-    <div class="bar"><i></i><i></i><i></i><span>casawindows.online</span></div>
-    <img src="CW_ex.webp" width="1000" height="528" alt="Página inicial do site da Casa Windows, loja online com catálogo de produtos" fetchpriority="high" decoding="async">
-   </figure>
-   <figure class="hero-shot2 frame" aria-hidden="true">
-    <div class="bar"><i></i><i></i><i></i><span>Residencial Indelével</span></div>
-    <img src="REI_ex.webp" width="1000" height="605" alt="" loading="lazy" decoding="async">
-   </figure>
-   <p class="hv-cap">Feito para a Casa Windows, em Nampula.</p>
-   <p class="note" aria-hidden="true">site real, já no ar<svg viewBox="0 0 60 40" width="54" height="36"><path d="M3 6C22 2 40 10 52 32M52 32l-12-3M52 32l3-12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
-   <svg class="badge" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="bc" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs><circle cx="60" cy="60" r="58" fill="#0A1C2F" stroke="#24476B"/><text class="bt"><textPath href="#bc" textLength="272" lengthAdjust="spacing">feito em Moçambique · feito em Moçambique · </textPath></text><image href="BGI_logo_branco.png" x="42" y="42" width="36" height="37"/></svg>
-  </div>
+  <p class="bh-end" aria-hidden="true">O próximo projeto pode ser o seu.</p>
+  <div class="bh-stage"><figure class="bh-d bh-a"><img src="hero-laptop.webp" width="850" height="476" alt="AJ Serviços"><figcaption>AJ Serviços</figcaption></figure><figure class="bh-d bh-c"><img src="hero-phone.webp" width="290" height="540" alt="Casa Windows"><figcaption>Casa Windows</figcaption></figure><figure class="bh-d bh-t"><img src="hero-tablet.webp" width="517" height="407" alt="Zavanna Build"><figcaption>Zavanna Build</figcaption></figure></div>
+  <div class="bh-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+  <img class="bh-m" src="hero-mascot.webp" alt="">
  </div>
 </section>
 
@@ -356,6 +338,7 @@
 <script src="app.js?v=20261205"></script>
 <script src="home.js?v=20261205"></script>
 <script src="fx.js?v=20261205" defer></script>
-<div class="mbar" role="navigation" aria-label="Atalhos rápidos"><a class="mb-a" href="/conta.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5z"/></svg><span>Cliente</span></a><a class="mb-p" href="/pedido.html">Pedir orçamento</a><a class="mb-a" href="https://wa.me/258864400354" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg><span>WhatsApp</span></a></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script><script src="tracker.js"></script><script src="edits.js"></script>
+<div class="mbar" role="navigation" aria-label="Atalhos rápidos"><a class="mb-a" href="/conta.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5z"/></svg><span>Cliente</span></a><a class="mb-p" href="/pedido.html">Começar projeto</a><a class="mb-a" href="https://wa.me/258864400354" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg><span>WhatsApp</span></a></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script><script src="tracker.js"></script><script src="edits.js"></script>
+<script src="bgi-hero.js"></script>
 </body>
 </html>
