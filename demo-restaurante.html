@@ -1,0 +1,90 @@
+<!doctype html><html lang="pt-MZ"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Demo · Restaurante | BGI Serviços</title><meta name="robots" content="noindex"><link rel="canonical" href="https://bgiservicos.com/demo-restaurante"><link rel="icon" href="/favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet"><style>
+:root{--d:#2a1215;--r:#b92d1b;--y:#ffb238;--w:#fff8f5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--w);color:var(--d);font:400 17px/1.55 Figtree,system-ui,sans-serif}[hidden]{display:none!important}
+h1,h2,h3{font-family:"Young Serif",serif;font-weight:400;line-height:1.08;margin:0}h1{font-size:clamp(2.8rem,10vw,6rem);max-width:12ch}h2{font-size:clamp(2rem,6vw,3.4rem);margin-bottom:22px}
+a{color:inherit}img{display:block;width:100%;object-fit:cover;background:#e9cfc4}
+button,input,select,.btn{font:inherit;min-height:46px;border-radius:10px;border:0}button,.btn{cursor:pointer;padding:10px 18px;background:#2a121512;color:inherit;font-weight:600;text-decoration:none;display:inline-block}
+.p{background:var(--y);color:var(--d)}:focus-visible{outline:3px solid var(--r);outline-offset:2px}
+nav{position:sticky;top:0;z-index:5;background:var(--d);color:var(--w);display:flex;gap:18px;padding:14px 5vw;overflow-x:auto;white-space:nowrap}nav a{text-decoration:none}nav b{margin-right:auto;font-family:"Young Serif"}
+#hero{min-height:82svh;display:flex;flex-direction:column;justify-content:flex-end;gap:18px;padding:60px 5vw;color:var(--w);background:linear-gradient(#2a121511 20%,#2a1215ee),var(--d) url(https://images.unsplash.com/photo-1544025162-d76694265947?w=1600&q=75) center/cover}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+section:not(#hero){padding:72px 5vw;max-width:1200px;margin:auto}
+.g{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.c{background:#fff;border-radius:20px;overflow:hidden;display:flex;flex-direction:column}.c img{aspect-ratio:4/3}.c div{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}.c button{margin-top:auto}.off{opacity:.5}
+#prato{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:center;background:var(--r);color:var(--w);border-radius:28px;padding:24px}#prato img{border-radius:16px;aspect-ratio:4/3}
+[aria-pressed=true]{background:var(--d);color:var(--w)}
+input,select{width:100%;background:#2a12150d;padding:0 12px;color:var(--d)}label{display:block;margin:10px 0;font-weight:600}.f{max-width:520px}
+#gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}#gal img{aspect-ratio:1;border-radius:12px}
+details{background:#fff;border-radius:14px;padding:14px 18px;margin-bottom:8px}
+dialog{border:0;border-radius:20px;width:min(94vw,520px);max-height:88svh;padding:22px;background:var(--w);color:var(--d)}dialog::backdrop{background:#2a1215cc}
+#bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:6;max-width:520px;margin:auto}#bar button{width:100%}
+#admin article{background:#fff;border-radius:14px;padding:14px;margin-bottom:8px}
+footer{background:var(--d);color:var(--w);padding:44px 5vw 140px;display:flex;flex-direction:column;gap:8px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<nav><b class="nome"></b><a href="#menu">Menu</a><a href="#reserva">Reservar</a><a href="#eventos">Eventos</a><a href="#visite">Visite-nos</a></nav>
+<header id="hero"><h1>Comida e lugar confortáveis.</h1><p>Peixe do lago, grelhados e pratos moçambicanos em Lichinga.</p><div class="row"><a class="btn p" href="#menu">Fazer pedido</a><a class="btn p" style="background:var(--w)" href="#reserva">Reservar mesa</a></div><span id="estado"></span></header>
+<section><div id="prato"></div></section>
+<section id="menu"><h2>Menu</h2><input id="busca" type="search" placeholder="Procurar um prato" aria-label="Procurar um prato"><div class="row" id="cats" style="margin:14px 0 22px"></div><div class="g" id="lista"></div></section>
+<section id="reserva"><h2>Reservar mesa</h2><form class="f" id="fr"><label>Nome<input name="nome" required></label><label>Dia<input name="dia" type="date" required></label><label>Hora<select name="hora"></select></label><label>Pessoas<input name="n" type="number" min="1" max="20" value="2" required></label><label>Zona<select name="zona"><option>Sala</option><option>Esplanada</option><option>Sala privada</option></select></label><p id="vagas" aria-live="polite"></p><button class="p">Pedir reserva</button></form></section>
+<section id="eventos"><h2>Eventos e grupos</h2><p>Aniversários, almoços de empresa e casamentos pequenos, até 60 pessoas.</p><div id="gal"></div><p><a class="btn p wa" data-t="Olá, quero saber sobre um evento no restaurante." target="_blank" rel="noopener">Pedir proposta</a></p></section>
+<section id="visite"><h2>Visite-nos</h2><p><span id="morada"></span><br>Todos os dias, das 10h às 22h.</p><p><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Lichinga+Niassa">Abrir no mapa</a></p>
+<details><summary>Fazem entregas?</summary><p>Sim, na cidade de Lichinga. A taxa aparece no pedido.</p></details><details><summary>Como posso pagar?</summary><p>M-Pesa, e-Mola ou dinheiro.</p></details><details><summary>Há pratos sem carne?</summary><p>Sim, veja a categoria Vegetarianos.</p></details></section>
+<section id="admin" hidden><h2>Painel do dono</h2><p>Demonstração: os dados ficam só neste aparelho.</p><h3>Pedidos</h3><div id="aped"></div><h3>Reservas</h3><div id="ares"></div><h3>Menu, preços e prato do dia</h3><div id="amenu"></div><label>Nome do restaurante<input id="cn"></label><label>WhatsApp (ex.: 25884XXXXXXX)<input id="cw" inputmode="numeric"></label><div class="row"><button class="p" id="gravar">Guardar alterações</button><button id="repor">Repor demo</button></div></section>
+<footer><b class="nome"></b><span>Lichinga, Niassa. Restaurante de exemplo; fotografias ilustrativas.</span><a href="#admin">Painel do administrador</a><a href="/demos">Demo feita pela BGI. Ver mais demos</a></footer>
+<div id="bar" hidden><button class="p" id="ver"></button></div>
+<dialog id="dlg" aria-label="O seu pedido"><h3>O seu pedido</h3><div id="itens"></div><form id="fp"><label>Nome<input name="nome" required></label><label>Como quer receber?<select name="modo"><option>Entrega</option><option>Levantar no balcão</option><option>Comer na mesa</option></select></label><label>Endereço ou número da mesa<input name="local"></label><label>Pagamento<select name="pag"><option>M-Pesa</option><option>e-Mola</option><option>Dinheiro</option></select></label><p id="total" aria-live="polite"></p><div class="row"><button class="p">Enviar pelo WhatsApp</button><button type="button" id="fechar">Fechar</button></div></form></dialog>
+<script>
+const $=s=>document.querySelector(s),U=i=>`https://images.unsplash.com/photo-${i}?w=700&q=70`,MT=n=>n+" MT",esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const base={nome:"Sabor do Lago",wa:"",dia:0,pratos:[
+["Grelhados","Frango à zambeziana","Frango grelhado com coco e piripíri.",450,"1598103442097-8b74394b95c6"],
+["Grelhados","Espetadas mistas","Carne e legumes na brasa, com batata.",520,"1555939594-58d7cb561ad1"],
+["Grelhados","Bife da casa","Bife alto com molho de alho.",650,"1600891964092-4316c288032e"],
+["Peixe","Peixe grelhado","Peixe do dia com limão e arroz.",580,"1519708227418-c8fd9a32b7a2"],
+["Rápidos","Hambúrguer da casa","Carne, queijo, salada e batata frita.",350,"1568901346375-23c9450c58cd"],
+["Rápidos","Pizza da casa","Massa fina feita no dia.",480,"1565299624946-b28f40a0ae38"],
+["Vegetarianos","Taça de legumes","Legumes frescos, grãos e molho.",300,"1546069901-ba9599a7e63c"],
+["Sobremesas","Panquecas com fruta","Para partilhar ou não.",220,"1551024506-0bccd828d307"],
+["Bebidas","Sumo da época","Fruta fresca, sem açúcar adicionado.",120,"1497534446932-c925b458314e"]].map(([cat,n,d,p,img])=>({cat,n,d,p,img,on:true}))};
+let S={C:structuredClone(base),ped:[],res:[]},car={},cat="Tudo";
+try{S=JSON.parse(localStorage.getItem("demo-restaurante"))||S}catch(e){}
+const guardar=()=>{try{localStorage.setItem("demo-restaurante",JSON.stringify(S))}catch(e){alert("Não foi possível guardar neste aparelho.")}};
+const zap=t=>`https://wa.me/${S.C.wa}?text=${encodeURIComponent(t)}`;
+function menu(){const C=S.C,q=$("#busca").value.toLowerCase();
+document.querySelectorAll(".nome").forEach(e=>e.textContent=C.nome);
+$("#cats").innerHTML=["Tudo",...new Set(C.pratos.map(p=>p.cat))].map(c=>`<button data-cat="${c}" aria-pressed="${c===cat}">${c}</button>`).join("");
+$("#lista").innerHTML=C.pratos.map((p,i)=>(cat==="Tudo"||p.cat===cat)&&p.n.toLowerCase().includes(q)?`<article class="c ${p.on?"":"off"}"><img loading="lazy" src="${U(p.img)}" alt="${p.n}"><div><h3>${p.n}</h3><span>${p.d}</span><b>${MT(p.p)}</b><button class="p" data-add="${i}" ${p.on?"":"disabled"}>${p.on?"Adicionar":"Esgotado hoje"}</button></div></article>`:"").join("")||"<p>Nenhum prato encontrado. Experimente outro nome.</p>";
+const d=C.pratos[C.dia];$("#prato").innerHTML=`<img src="${U(d.img)}" alt="${d.n}"><div><p>Prato do dia</p><h2>${d.n}</h2><p>${d.d} ${MT(d.p)}</p>${d.on?`<button class="p" data-add="${C.dia}">Adicionar ao pedido</button>`:"<b>Esgotado hoje</b>"}</div>`}
+const soma=()=>Object.entries(car).reduce((t,[i,q])=>t+S.C.pratos[i].p*q,0),taxa=()=>$("#fp").modo.value==="Entrega"?100:0;
+function carrinho(){const n=Object.values(car).reduce((a,b)=>a+b,0);$("#bar").hidden=!n;$("#ver").textContent=`Ver pedido (${n}) · ${MT(soma())}`;
+$("#itens").innerHTML=Object.entries(car).map(([i,q])=>`<p class="row"><span style="flex:1">${S.C.pratos[i].n}</span><button data-q="${i},-1" aria-label="Menos um">−</button>${q}<button data-q="${i},1" aria-label="Mais um">+</button></p>`).join("");
+$("#total").textContent=`Total: ${MT(soma()+taxa())}${taxa()?" (inclui 100 MT de entrega)":""}`;if(!n)$("#dlg").close()}
+function vagas(){const f=$("#fr"),u=S.res.filter(r=>r.dia===f.dia.value&&r.hora===f.hora.value&&r.zona===f.zona.value).reduce((t,r)=>t+ +r.n,0),l={Sala:40,Esplanada:24,"Sala privada":12}[f.zona.value]-u;$("#vagas").textContent=f.dia.value?`${l} lugares livres nesta hora.`:"";return l}
+function painel(){const C=S.C;
+$("#aped").innerHTML=S.ped.map((p,i)=>`<article>${esc(p.t).replace(/\n/g,"<br>")}<br><button data-del="ped,${i}">Marcar como entregue</button></article>`).join("")||"<p>Ainda sem pedidos. Faça um no menu.</p>";
+$("#ares").innerHTML=S.res.map((r,i)=>`<article>${esc(r.nome)}, ${r.n} pessoas, ${r.dia} às ${r.hora}, ${r.zona}<br><button data-del="res,${i}">Remover reserva</button></article>`).join("")||"<p>Ainda sem reservas.</p>";
+$("#amenu").innerHTML=C.pratos.map((p,i)=>`<article class="row"><b style="flex:1">${p.n}</b><input type="number" min="0" data-p="${i}" value="${p.p}" style="width:100px" aria-label="Preço de ${p.n}"><label><input type="checkbox" data-on="${i}" ${p.on?"checked":""} style="width:auto"> Disponível</label><label><input type="radio" name="dia" value="${i}" ${C.dia===i?"checked":""} style="width:auto"> Prato do dia</label></article>`).join("");$("#cn").value=C.nome;$("#cw").value=C.wa}
+function rota(){const a=location.hash==="#admin";$("#admin").hidden=!a;if(a){painel();$("#admin").scrollIntoView()}}
+document.addEventListener("click",e=>{const b=e.target.closest("button,.wa");if(!b)return;const d=b.dataset;
+if(b.matches(".wa"))b.href=zap(d.t);
+if(d.cat){cat=d.cat;menu()}
+if(d.add){car[d.add]=(car[d.add]||0)+1;carrinho()}
+if(d.q){const[i,v]=d.q.split(",");car[i]+=+v;if(car[i]<1)delete car[i];carrinho()}
+if(b.id==="ver")$("#dlg").showModal();if(b.id==="fechar")$("#dlg").close();
+if(d.del){const[k,i]=d.del.split(",");S[k].splice(i,1);guardar();painel()}
+if(b.id==="gravar"){const C=S.C;document.querySelectorAll("[data-p]").forEach(i=>C.pratos[i.dataset.p].p=+i.value);document.querySelectorAll("[data-on]").forEach(i=>C.pratos[i.dataset.on].on=i.checked);C.dia=+($("[name=dia]:checked")?.value||0);C.nome=$("#cn").value.trim()||base.nome;C.wa=$("#cw").value.replace(/\D/g,"");car={};guardar();menu();carrinho();b.textContent="Alterações guardadas"}
+if(b.id==="repor"){S={C:structuredClone(base),ped:[],res:[]};car={};guardar();menu();carrinho();painel()}});
+$("#busca").oninput=menu;$("#fp").onchange=carrinho;$("#fr").oninput=vagas;
+$("#fp").onsubmit=e=>{e.preventDefault();const f=e.target;if(f.modo.value!=="Levantar no balcão"&&!f.local.value.trim()){f.local.setCustomValidity("Indique o endereço ou a mesa.");f.reportValidity();return}
+const t=`Pedido de ${f.nome.value}\n${Object.entries(car).map(([i,q])=>q+"x "+S.C.pratos[i].n).join("\n")}\n${f.modo.value}: ${f.local.value}\nPagamento: ${f.pag.value}\nTotal: ${MT(soma()+taxa())}`;S.ped.unshift({t});guardar();open(zap(t),"_blank");car={};carrinho()};
+$("#fp").local.oninput=e=>e.target.setCustomValidity("");
+$("#fr").onsubmit=e=>{e.preventDefault();const f=e.target,r=Object.fromEntries(new FormData(f));if(+r.n>vagas()){$("#vagas").textContent="Não há lugares suficientes. Escolha outra hora ou zona.";return}S.res.push(r);guardar();open(zap(`Reserva: ${r.nome}, ${r.n} pessoas, ${r.dia} às ${r.hora}, ${r.zona}.`),"_blank");vagas()};
+$("#fr").hora.innerHTML=["12:00","13:00","14:00","18:00","19:00","20:00","21:00"].map(h=>`<option>${h}</option>`).join("");
+const hoje=new Date();$("#fr").dia.min=hoje.toLocaleDateString("en-CA");
+const h=+new Intl.DateTimeFormat("en-GB",{hour:"2-digit",hourCycle:"h23",timeZone:"Africa/Maputo"}).format(hoje);$("#estado").textContent=h>=10&&h<22?"Aberto agora, até às 22h":"Fechado agora. Abrimos às 10h.";
+$("#morada").textContent="Centro da cidade de Lichinga, Niassa";
+$("#gal").innerHTML=["1414235077428-338989a2e8c0","1504674900247-0877df9cc836","1559339352-11d035aa65de","1544145945-f90425340c7e"].map(i=>`<img loading="lazy" src="${U(i)}" alt="Ambiente e pratos (imagem ilustrativa)">`).join("");
+addEventListener("hashchange",rota);menu();rota();
+</script></body></html>
