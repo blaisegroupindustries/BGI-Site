@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo · Residencial e eventos | BGI Serviços</title>
+<meta name="robots" content="noindex"><link rel="canonical" href="https://bgiservicos.com/demo-residencial"><link rel="icon" href="/favicon.ico" sizes="any">
+<meta name="description" content="Demonstração: quartos e casas. Salas para eventos e reuniões em Lichinga. Água quente, estacionamento dentro do portão.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+<style>
+:root{
+  --ink:#29251e;--paper:#f4efe5;--green:#29251e;--green-soft:#5b4a2a;--ok:#4d6a3a;
+  --gold:#8c6418;--gold-light:#d9c18c;--muted:#6f6657;--line:#d6cdb9;--surface:#e7dfcf;
+  --serif:"Zilla Slab",Georgia,"Times New Roman",serif;
+  --sans:"Rethink Sans",system-ui,"Segoe UI",Roboto,sans-serif;
+  --r:2px;--shadow:0 2px 6px rgba(31,42,36,.05),0 16px 40px rgba(31,42,36,.08);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:80px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;min-height:100dvh;background:var(--paper);color:var(--ink);font:1rem/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);line-height:1.15;margin:0 0 .6em;font-weight:600;color:var(--green);text-wrap:balance}
+h1{font-size:clamp(2.6rem,1.6rem + 4vw,4.2rem);letter-spacing:-.03em}
+h2{font-size:clamp(1.9rem,1.3rem + 2vw,2.8rem);letter-spacing:-.02em}
+h3{font-size:1.35rem}
+p{margin:0 0 1em;max-width:64ch}
+a{color:var(--green-soft);text-underline-offset:3px}
+a:hover{color:var(--ink)}
+img{max-width:100%;height:auto;display:block}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:2px}
+.skip{position:absolute;left:12px;top:-80px;background:var(--green);color:var(--paper);padding:10px 16px;border-radius:var(--r);z-index:99;font-weight:600;text-decoration:none}
+.skip:focus{top:10px}
+.wrap{width:min(100% - 40px,1120px);margin-inline:auto}
+.sec{padding-block:clamp(56px,7vw,96px)}
+.alt{background:var(--surface)}
+.muted{color:var(--muted)}
+.small{font-size:.875rem}
+.lead{font-size:1.125rem;max-width:62ch}
+.tag{display:inline-block;font-size:.75rem;background:var(--gold-light);color:var(--ink);padding:3px 10px;border-radius:2px;font-weight:600;letter-spacing:.02em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:2px;border:1px solid var(--green);background:var(--green);color:var(--paper);text-decoration:none;font-weight:600;cursor:pointer;transition:background .18s,color .18s,transform .12s;font-size:.9375rem}
+.btn:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:var(--green)}
+.btn.ghost:hover{background:var(--green);color:var(--paper)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.btn.gold:hover{background:var(--gold-light);border-color:var(--gold-light);color:var(--ink)}
+.btn.small{min-height:38px;padding:0 16px;font-size:.875rem}
+header{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:16px;min-height:72px}
+.logo{font:700 1.6rem var(--serif);color:var(--green);text-decoration:none;letter-spacing:-.02em;margin-right:auto;line-height:1}
+.logo small{display:block;font:400 .7rem var(--sans);color:var(--muted);margin-top:2px;letter-spacing:.1em;text-transform:uppercase}
+nav{display:flex;gap:2px}
+nav a{color:var(--ink);text-decoration:none;padding:10px 14px;border-radius:2px;min-height:44px;display:flex;align-items:center;font-size:.9375rem}
+nav a:hover,nav a[aria-current=page]{background:var(--surface);color:var(--green)}
+.hb{display:none;background:none;border:1px solid var(--line);border-radius:var(--r);width:44px;height:44px;color:var(--green);align-items:center;justify-content:center;cursor:pointer}
+@media(max-width:860px){.hb{display:inline-flex}nav{display:none;position:absolute;top:72px;left:0;right:0;background:var(--paper);flex-direction:column;padding:10px 20px 18px;border-bottom:1px solid var(--line)}nav.open{display:flex}.hide-s{display:none}}
+.hero{position:relative;min-height:min(86dvh,720px);background:linear-gradient(135deg,#1F3A2E 0%,#3D5F4E 100%);color:var(--paper);overflow:hidden;display:flex;align-items:end}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.65}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,42,34,.15) 0%,rgba(15,42,34,.55) 100%);pointer-events:none}
+.hero .wrap{position:relative;z-index:2;padding-block:clamp(80px,10vw,120px)}
+.hero h1{color:#fff;max-width:14ch;text-shadow:0 2px 20px rgba(0,0,0,.35)}
+.hero p{font-size:1.15rem;max-width:42ch;color:#F0EAD8;text-shadow:0 1px 12px rgba(0,0,0,.4)}
+.hero .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.search{position:relative;z-index:5;margin-top:-40px;background:var(--paper);border-radius:2px;box-shadow:none;border:1px solid var(--line);padding:20px;display:grid;grid-template-columns:repeat(4,1fr) auto;gap:14px;align-items:end}
+label{display:grid;gap:6px;font-size:.8125rem;color:var(--muted);font-weight:600}
+input,select,textarea{min-height:46px;border:1px solid var(--line);border-radius:var(--r);padding:0 12px;background:#fff;width:100%}
+textarea{min-height:90px;padding:12px;resize:vertical}
+input.err,textarea.err{border-color:#A33B2A}
+.fe{color:#A33B2A;font-size:.8rem;font-weight:500;min-height:0;grid-column:1/-1}
+@media(max-width:860px){.search{grid-template-columns:1fr 1fr}.search .btn{grid-column:1/-1}}
+.stay-grid{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.stay-card{background:#fff;border:1px solid var(--line);border-radius:2px;overflow:hidden;box-shadow:none;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.stay-card:hover{transform:translateY(-2px);box-shadow:0 4px 10px rgba(31,42,36,.08),0 20px 50px rgba(31,42,36,.12)}
+.stay-card img{width:100%;height:200px;object-fit:cover;background:#E7E0D2}
+.stay-card .body{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.stay-card h3{margin:0}
+.stay-card .meta{font-size:.875rem;color:var(--muted)}
+.stay-card .price{font-family:var(--serif);font-size:1.4rem;font-weight:700;color:var(--green);margin-top:auto}
+.stay-card .status{font-size:.8125rem;font-weight:600}
+.stay-card .status.ok{color:var(--ok)}
+.stay-card .status.no{color:#A33B2A}
+.stay-card .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.two{display:grid;grid-template-columns:1.35fr 1fr;gap:36px;align-items:start}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+.map{background:var(--surface);border-radius:2px;border:1px solid var(--line);padding:12px}
+.map svg{width:100%;height:auto}
+.hse{cursor:pointer}
+.hse:hover rect.w,.hse:focus-visible rect.w,.hse.sel rect.w{stroke:var(--gold);stroke-width:2.5}
+.hse.na{opacity:.4}
+.feature-list{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:16px}
+.feature-list li{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start}
+.feature-list svg{color:var(--green-soft);margin-top:2px}
+.feature-list strong{display:block;font-family:var(--serif);font-size:1.05rem;color:var(--green);margin-bottom:2px}
+.casas-fotos{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-top:28px}
+.casas-fotos img{border-radius:2px;height:140px;object-fit:cover;width:100%}
+.ev-specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:28px}
+.ev-spec{background:var(--paper);border:1px solid var(--line);border-radius:2px;padding:18px}
+.ev-spec h4{font-family:var(--serif);font-size:1rem;color:var(--green);margin:0 0 6px}
+.ev-spec p{font-size:.875rem;margin:0}
+.builder{background:#fff;border:1px solid var(--line);border-radius:2px;box-shadow:none;overflow:hidden}
+.builder-step{padding:22px 24px;border-bottom:1px solid var(--line)}
+.builder-step:last-child{border-bottom:0}
+.builder-step h3{margin:0 0 4px;font-size:1.1rem}
+.builder-step .step-desc{font-size:.875rem;color:var(--muted);margin:0 0 14px}
+.option-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.option-card{border:1px solid var(--line);border-radius:2px;padding:14px;cursor:pointer;background:var(--paper);transition:border-color .15s,background .15s;text-align:left}
+.option-card:hover{border-color:var(--gold)}
+.option-card[aria-pressed=true]{border-color:var(--green);background:var(--surface);box-shadow:0 0 0 1px var(--green) inset}
+.option-card strong{display:block;font-size:.9375rem;color:var(--green)}
+.option-card span{display:block;font-size:.8rem;color:var(--muted);margin-top:2px}
+.builder-summary{background:var(--paper);border-radius:2px;padding:18px;margin-top:16px}
+.builder-summary .ln{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:6px 0;font-size:.9rem}
+.builder-summary .tot{font-weight:700;font-size:1rem;color:var(--green);border-bottom:0}
+.sim{display:grid;grid-template-columns:1.3fr 1fr;gap:36px;align-items:start}
+@media(max-width:860px){.sim{grid-template-columns:1fr}}
+.room{background:var(--paper);border-radius:2px;overflow:hidden;height:460px;border:1px solid var(--line);position:relative}
+.room .v3d{position:absolute;inset:0;display:none}
+.room .v3d canvas{display:block;width:100%;height:100%}
+.room.on .v3d{display:block}
+.room .fallback{display:flex;align-items:center;justify-content:center;height:100%;color:var(--muted);font-size:.9375rem;padding:24px;text-align:center}
+.room.on .fallback{display:none}
+footer{background:var(--green);color:#D8D2C4;padding:48px 0 90px;margin-top:0}
+footer h3{color:var(--paper);margin-bottom:.4em}
+footer a{color:var(--gold-light)}
+footer a:hover{color:var(--paper)}
+footer .g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px}
+.wa{position:fixed;right:18px;bottom:18px;z-index:40;width:54px;height:54px;border-radius:50%;background:var(--green);color:var(--paper);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(31,42,36,.2);border:2px solid var(--gold-light)}
+.wa svg{width:26px;height:26px}
+dialog{border:0;border-radius:2px;padding:0;width:min(94vw,540px);box-shadow:0 24px 60px rgba(31,42,36,.3);background:var(--paper)}
+dialog::backdrop{background:rgba(31,42,36,.55)}
+.dl{padding:28px;display:grid;gap:14px}
+.ln{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:8px 0;font-size:.9375rem}
+.tot{font-weight:700;font-size:1.0625rem;color:var(--green)}
+.admin-wrap{max-width:1000px;margin:0 auto}
+.admin-card{background:#fff;border:1px solid var(--line);border-radius:2px;padding:20px;margin-bottom:16px}
+.req-item{border-bottom:1px solid var(--line);padding:14px 0;display:grid;gap:4px}
+.req-item:last-child{border-bottom:0}
+.req-meta{font-size:.8125rem;color:var(--muted)}
+.req-type{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:4px;background:var(--gold-light);color:var(--ink)}
+.req-type.event{background:#C9E0D0;color:var(--green)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* ===== ajustes ===== */
+.btn{border-radius:2px;letter-spacing:.01em}
+.btn.gold{color:#fff}.btn.gold:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.hero{display:block;min-height:0;background:none;color:var(--ink);overflow:visible}
+.hero::after{display:none}
+.hero__ph{position:relative;height:min(78dvh,680px);margin:0;overflow:hidden;background:#cdbf9f}
+.hero__ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1;animation:kb 30s ease-out both}
+@keyframes kb{from{transform:scale(1.14)}to{transform:scale(1)}}
+.hero .wrap{padding-block:clamp(40px,6vw,72px)}
+.hero h1{color:var(--ink);text-shadow:none;max-width:16ch}
+.hero p{color:var(--muted);text-shadow:none;max-width:52ch}
+.hero .kick{font:600 .75rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 16px}
+.search{margin-top:0;background:var(--surface);border-radius:0;border-width:1px 0;padding:22px max(20px,calc((100% - 1120px)/2))}
+.search-w{background:var(--surface);border-block:1px solid var(--line)}
+.search-w .search{border:0;background:none;width:min(100% - 40px,1120px);margin-inline:auto;padding:22px 0}
+.stay-card{border-radius:0;background:transparent;border-width:0 0 1px;border-color:var(--line)}
+.stay-card:hover{transform:none;box-shadow:none}
+.stay-card img{height:230px}
+.stay-card .body{padding:18px 0 22px}
+.builder{border-radius:0;background:var(--paper)}
+input,select,textarea{background:var(--paper)}
+.ev-spec{background:none;border-width:1px 0 0;border-radius:0;padding:16px 0 0}
+.casas-fotos img{border-radius:0}
+.map,.room{border-radius:0}
+footer{padding:56px 0 24px}
+.foot-credits{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:40px;padding-top:16px;border-top:1px solid rgba(244,239,229,.2);font-size:.8rem;color:#b9ae96}
+.wa{border-radius:2px}
+/* palavras que acendem */
+.stm{padding-block:clamp(72px,12vw,150px)}
+.stm__t{font:500 clamp(1.7rem,1rem + 3vw,3.1rem)/1.28 var(--serif);max-width:26ch;letter-spacing:-.01em;margin:0;color:var(--ink)}
+.stm .w{opacity:.2;transition:opacity .4s}.stm .w.lit{opacity:1}
+/* números */
+.cnt{border-block:1px solid var(--line)}
+.cnt .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.cnt .wrap>div{padding:34px 20px 30px 0}
+.cnt b{display:block;font:500 clamp(2.2rem,1.4rem + 2.6vw,3.6rem)/1 var(--serif);color:var(--gold);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.cnt .wrap>div>span{display:block;margin-top:8px;font-size:.875rem;color:var(--muted);max-width:20ch}
+@media(max-width:760px){.cnt .wrap{grid-template-columns:1fr 1fr}.cnt .wrap>div{padding:24px 12px 20px 0}}
+/* capítulos */
+.chp{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,5vw,72px);align-items:center;margin-bottom:clamp(56px,8vw,112px)}
+.chp:nth-child(even){grid-template-columns:1fr 1.25fr}.chp:nth-child(even) .chp__ph{order:2}
+.chp__ph{overflow:hidden;aspect-ratio:4/3;background:#cdbf9f}
+.chp__ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.18);will-change:transform}
+.chp__n{font:600 .8rem var(--sans);letter-spacing:.16em;color:var(--gold)}
+.chp h3{font-size:clamp(1.6rem,1.2rem + 1.4vw,2.3rem);margin:8px 0 14px}
+.chp p{color:var(--muted);font-size:1.05rem}
+@media(max-width:860px){.chp,.chp:nth-child(even){grid-template-columns:1fr}.chp:nth-child(even) .chp__ph{order:0}}
+/* revelar ao rolar */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s ease}.rv.in{opacity:1;transform:none}
+/* rota */
+.route svg{width:100%;height:auto;display:block}
+.route-path{fill:none;stroke:var(--gold);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.6s cubic-bezier(.5,0,.2,1)}
+.route.in .route-path{stroke-dashoffset:0}
+.route-dot{fill:var(--paper);stroke:var(--ink);stroke-width:2;opacity:0;transition:opacity .5s}
+.route.in .route-dot{opacity:1}.route.in .route-dot:nth-of-type(1){transition-delay:.1s}.route.in .route-dot:nth-of-type(2){transition-delay:1.3s}.route.in .route-dot:nth-of-type(3){transition-delay:2.5s}
+.route-t{font:600 13px var(--sans);fill:var(--ink)}.route-s{font:400 12px var(--sans);fill:var(--muted)}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.route-path{stroke-dashoffset:0}.route-dot{opacity:1}.hero__ph img{animation:none}.stm .w{opacity:1}}
+/* ===== Painel da gerência (demonstração) ===== */
+body.adm header,body.adm footer,body.adm .wa,body.adm .skip{display:none}
+.ad{display:grid;grid-template-columns:232px 1fr;min-height:100dvh;background:var(--paper)}
+.ad-sb{background:var(--ink);color:#e9e1cf;padding:22px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100dvh}
+.ad-br{font:700 1.4rem var(--serif);padding:0 10px 18px;color:#fff;line-height:1}.ad-br small{display:block;font:500 .68rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#b9ae96;margin-top:4px}
+.ad-nav{display:flex;flex-direction:column;gap:2px}
+.ad-nav button,.ad-sb .ad-out{display:flex;align-items:center;gap:10px;min-height:42px;padding:0 12px;background:none;border:0;border-radius:2px;color:inherit;font:500 .9375rem var(--sans);cursor:pointer;text-align:left;text-decoration:none}
+.ad-nav button:hover,.ad-sb .ad-out:hover{background:rgba(255,255,255,.08)}
+.ad-nav button[aria-current=page]{background:rgba(255,255,255,.14);color:#fff}
+.ad-nav .nb{margin-left:auto;background:var(--gold);color:#fff;font:700 .7rem var(--sans);padding:1px 7px;border-radius:2px}
+.ad-foot{margin-top:auto;display:grid;gap:2px}
+.ad-main{min-width:0}
+.ad-demo{background:var(--gold-light);color:var(--ink);font-size:.8125rem;padding:8px 24px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.ad-demo button{background:none;border:0;text-decoration:underline;cursor:pointer;font-size:inherit;padding:0}
+.ad-top{padding:26px 28px 6px}.ad-top h1{font-size:clamp(1.6rem,1.2rem + 1.2vw,2.2rem);margin:0;color:var(--ink);letter-spacing:-.01em}.ad-top p{margin:2px 0 0;color:var(--muted);font-size:.9rem}
+.ad-body{padding:18px 28px 48px;display:grid;gap:22px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line)}
+.kpi{padding:18px 18px 16px;border-right:1px solid var(--line)}.kpi:last-child{border-right:0}
+.kpi b{display:block;font:500 2rem/1 var(--serif);color:var(--ink);font-variant-numeric:tabular-nums}.kpi span{display:block;margin-top:6px;font-size:.8125rem;color:var(--muted)}
+.ad-card{border:1px solid var(--line);padding:18px 20px}.ad-card h2{font-size:1.1rem;margin:0 0 14px;color:var(--ink)}
+.ad-two{display:grid;grid-template-columns:1.2fr 1fr;gap:22px}
+.bars{display:grid;grid-template-columns:repeat(14,1fr);gap:6px;height:150px;align-items:end}
+.bars div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;font-size:.65rem;color:var(--muted);text-align:center}
+.bars i{display:block;background:var(--gold);min-height:3px}.bars .z i{background:var(--line)}
+.bars em{font-style:normal;margin-top:4px}
+.ad-list{list-style:none;margin:0;padding:0}
+.ad-list li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.ad-list li:last-child{border-bottom:0}.ad-list small{display:block;color:var(--muted);font-size:.78rem}
+.ad-tabs{display:flex;gap:0;border-bottom:1px solid var(--line);overflow-x:auto;max-width:100%}.ad-main{overflow-x:clip}
+.ad-tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:10px 16px;font:600 .875rem var(--sans);color:var(--muted);cursor:pointer;margin-bottom:-1px}
+.ad-tabs button[aria-pressed=true]{color:var(--ink);border-color:var(--gold)}
+.rq{border:1px solid var(--line);padding:16px 18px;display:grid;gap:8px;border-left:3px solid var(--gold)}
+.rq.confirmado{border-left-color:var(--ok)}.rq.recusado{border-left-color:var(--line);opacity:.7}
+.rq-h{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.rq-h small{margin-left:auto;color:var(--muted)}
+.pill{font:700 .68rem var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;background:var(--surface);color:var(--ink)}
+.pill.novo{background:var(--gold);color:#fff}.pill.confirmado{background:#dbe5cf;color:var(--ok)}
+.rq-a{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.rq-a .btn{min-height:38px;font-size:.84rem;padding:0 14px}
+.rq .err{color:#a33b2a;font-size:.84rem;margin:0}
+.cal{overflow-x:auto;border:1px solid var(--line)}
+.cal table{border-collapse:collapse;width:100%;min-width:760px;font-size:.78rem}
+.cal th,.cal td{border:1px solid var(--line);text-align:center;padding:0;height:34px}
+.cal th{font-weight:600;color:var(--muted);background:var(--surface)}.cal th.t{background:var(--gold-light);color:var(--ink)}
+.cal td.nm{text-align:left;padding:0 10px;white-space:nowrap;font-weight:600;background:var(--paper);position:sticky;left:0}
+.cal td.oc{background:var(--gold);}.cal td.bl{background:repeating-linear-gradient(45deg,var(--surface),var(--surface) 4px,var(--line) 4px,var(--line) 8px)}
+.ut{width:100%;border-collapse:collapse;font-size:.9rem}.ut th{text-align:left;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--line)}.ut td{padding:10px;border-bottom:1px solid var(--line)}
+.ut input[type=number]{width:110px;min-height:38px}.ut input[type=checkbox]{width:20px;min-height:20px}
+.ad-login{min-height:100dvh;display:grid;place-items:center;padding:24px}.ad-login form{width:min(100%,380px);display:grid;gap:14px}
+@media(max-width:860px){
+ .ad{grid-template-columns:1fr;padding-bottom:64px}
+ .ad-sb{position:fixed;inset:auto 0 0 0;height:auto;flex-direction:row;padding:0;z-index:60;border-top:1px solid #000}
+ .ad-br,.ad-foot{display:none}.ad-sb .ad-nav{display:flex;position:static;flex-direction:row;width:100%;padding:0;border:0;background:none}
+ .ad-nav button{flex:1;flex-direction:column;justify-content:center;gap:2px;font-size:.68rem;min-height:58px;padding:0 2px;text-align:center;position:relative}
+ .ad-nav .nb{position:absolute;top:6px;right:calc(50% - 22px);margin:0}
+ .ad-top,.ad-body{padding-inline:16px}.kpis{grid-template-columns:1fr 1fr}.kpi:nth-child(2){border-right:0}.kpi:nth-child(-n+2){border-bottom:1px solid var(--line)}
+ .ad-two{grid-template-columns:1fr}
+}
+
+
+/* ===== estilo comum às demos: Archivo, cantos redondos, foto a toda a largura, amarelo ===== */
+:root{--ink:#14261d;--paper:#f3f5f1;--green:#14261d;--green-soft:#1F6F54;--gold:#F2B705;--gold-light:#f9e09a;--muted:#55665c;--line:#d8ded6;--surface:#e8ece5;--serif:Archivo,system-ui,sans-serif;--sans:Archivo,system-ui,sans-serif}
+h1,h2,.hero h1{font-stretch:125%;font-weight:800;letter-spacing:-.02em;line-height:1}h3{font-weight:700}
+.btn,.hb,.chip,.tag,.pill,[data-unit]:is(button),.ad-nav .nb{border-radius:99px!important}
+.btn{min-height:50px}.btn.small{min-height:40px}.btn.gold{color:var(--ink)}.btn.gold:hover{color:#fff}
+.chip[aria-pressed=true]{background:var(--ink)!important;color:#fff}
+header{background:var(--ink);border:0}.logo,.logo small,header nav a,.hb{color:#fff}.hb{border-color:#ffffff40}
+header nav a:hover,header nav a[aria-current=page]{background:#ffffff1f;color:#fff}
+@media(max-width:860px){header nav{background:var(--ink)}}
+.hero{display:flex;align-items:flex-end;min-height:min(88svh,760px);color:#fff;overflow:hidden;position:relative;isolation:isolate;background:var(--ink)}
+.hero__ph{position:absolute;inset:0;height:auto;z-index:-2}
+.hero::after{display:block;z-index:-1;background:linear-gradient(#0b160f33,#0b160f55 40%,#0b160ff2 88%)}
+.hero .wrap{padding-block:80px 72px}.hero h1{color:#fff;font-size:clamp(2.5rem,9vw,5.5rem);max-width:14ch}.hero p{color:#e8eee9}.hero .kick{color:var(--gold)}
+.hero .btn.ghost{color:#fff;border-color:#ffffff30;background:#ffffff1f}
+input,select,textarea{border:0;border-radius:14px;background:#14261d0f}
+.search-w{border:0}.cnt b,.chp__n{color:var(--green-soft)}
+.stay-card{background:#fff;border:0;border-radius:28px;padding:12px}.stay-card img{border-radius:20px}.stay-card .body{padding:16px 8px 8px}
+.builder,.ev-spec,.ad-card,.rq,.admin-card{background:#fff;border-radius:24px;border-width:0}.ev-spec{padding:20px}.rq{border-left:4px solid var(--gold)}
+.option-card{border-radius:16px}.builder-summary,.kpis{border-radius:18px}
+.map,.room,.chp__ph,.casas-fotos img,.cal{border-radius:24px}
+dialog{border-radius:28px}
+.wa{border-radius:99px;background:#1F6F54;border:0;color:#fff}
+.pill.novo,.ad-nav .nb{color:var(--ink)}
+#demo-bgi{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:3;display:flex;align-items:center;gap:10px;background:#0A1C2Fee;color:#F7F4EE;text-decoration:none;font:600 .85rem/1.2 Archivo,system-ui,sans-serif;padding:10px 16px 10px 12px;border-radius:99px;box-shadow:0 8px 24px #0004;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);max-width:calc(100vw - 100px)}
+#demo-bgi b{background:#F2B134;color:#0A1C2F;border-radius:99px;padding:3px 9px;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase}
+#demo-bgi:hover{background:#0A1C2F}
+body.painel #demo-bgi,body:has(dialog[open]) #demo-bgi{display:none}
+@media(max-width:699px){#demo-bgi span{display:none}#demo-bgi{padding:10px 12px}#demo-bgi:after{content:"Voltar às demos"}}
+body.adm #demo-bgi{display:none}
+</style>
+</head>
+<body>
+<a class="skip" href="#app">Saltar para o conteúdo</a>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#inicio">Residencial<small>Quartos e eventos</small></a>
+    <button class="hb" id="hb" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav id="nav" aria-label="Principal">
+      <a href="#alojamento">Alojamento</a>
+      <a href="#casas">Casas</a>
+      <a href="#eventos">Eventos</a>
+      <a href="#chegar">Chegar</a>
+    </nav>
+    <a class="btn gold hide-s" href="#alojamento">Pedir reserva</a>
+  </div>
+</header>
+<main id="app" tabindex="-1"></main>
+<footer>
+  <div class="wrap g3">
+    <div><h3>Residencial e eventos</h3><p class="small">Quartos, casas e salas.<br>Lichinga, Niassa, Moçambique.</p></div>
+    <div><p class="small">+258 84 000 0000<br>Contacto de exemplo</p></div>
+    <div><p class="small"><a href="#alojamento">Alojamento</a><br><a href="#casas">Casas</a><br><a href="#eventos">Eventos</a><br><a href="#chegar">Chegar</a></p></div>
+  </div>
+  <div class="wrap foot-credits"><span>Versão de demonstração. Fotografias e logótipo provisórios.</span><a href="#gerencia">Entrada da equipa</a></div>
+</footer>
+<a id="demo-bgi" href="/demos"><b>Demo</b><span>Feito pela BGI · Ver mais demos</span></a>
+<a class="wa" href="https://wa.me/" aria-label="Falar por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9c0 3 3 6 6 6l1-2-2-1-1 .8c-1-.4-2-1.4-2.4-2.4L11.4 10l-1-2z"/></svg>
+</a>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+<script>
+(() => {
+"use strict";
+const DAY=864e5;
+const toMs=s=>{const[a,b,c]=s.split("-").map(Number);return Date.UTC(a,b-1,c)};
+const iso=ms=>new Date(ms).toISOString().slice(0,10);
+const now=new Date(),T0=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+const nights=(a,b)=>Math.round((toMs(b)-toMs(a))/DAY);
+const clash=(a,b)=>a.ci<b.co&&b.ci<a.co;
+const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LS=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}};
+const LSset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const RM_=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const money=n=>Math.round(n).toLocaleString("pt-PT")+" MT";
+
+const IMG={
+  hero:"https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1600&q=80",
+  r1:"https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&q=80",
+  r2:"https://images.unsplash.com/photo-1590490360182-c33d57733427?w=800&q=80",
+  r3:"https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=800&q=80",
+  v1:"https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=800&q=80",
+  v2:"https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=800&q=80",
+  v3:"https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=800&q=80",
+  v4:"https://images.unsplash.com/photo-1540518614846-7eded433c457?w=800&q=80",
+  v5:"https://images.unsplash.com/photo-1560185007-cde436f6a4d0?w=800&q=80",
+  ev:"https://images.unsplash.com/photo-1511578314322-379afb476865?w=1200&q=80",
+  vg1:"https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=600&q=80",
+  vg2:"https://images.unsplash.com/photo-1595576508898-0ad5c879a061?w=600&q=80",
+  vg3:"https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&q=80"
+};
+const U=[
+{id:"r1",n:"Quarto Standard",ne:"Standard Room",c:"res",ad:2,ch:0,p:2500,img:IMG.r1,am:["wifi","bed"]},
+{id:"r2",n:"Quarto Executivo",ne:"Executive Room",c:"res",ad:2,ch:1,p:3200,img:IMG.r2,am:["wifi","bed","coffee"]},
+{id:"r3",n:"Quarto Executivo Duplo",ne:"Executive Twin",c:"res",ad:3,ch:1,p:3600,img:IMG.r3,am:["wifi","bed","coffee"]},
+{id:"v1",n:"Casa T1 Jacarandá",ne:"1-bed House",c:"vil",ad:2,ch:1,p:3000,img:IMG.v1,am:["wifi","car","key"],x:70,y:80},
+{id:"v2",n:"Casa T1 Msasa",ne:"1-bed House",c:"vil",ad:2,ch:1,p:3000,img:IMG.v2,am:["wifi","car","key"],x:170,y:60},
+{id:"v3",n:"Casa T2 Pinhal",ne:"2-bed House",c:"vil",ad:4,ch:2,p:4000,img:IMG.v3,am:["wifi","car","key","coffee"],x:270,y:90},
+{id:"v4",n:"Casa T2 Planalto",ne:"2-bed House",c:"vil",ad:4,ch:2,p:4000,img:IMG.v4,am:["wifi","car","key","coffee"],x:110,y:160},
+{id:"v5",n:"Casa T3 Familiar",ne:"3-bed Family House",c:"vil",ad:6,ch:3,p:5000,img:IMG.v5,am:["wifi","car","key","coffee"],x:250,y:170}
+];
+const BK=[["r1",-2,2],["r1",5,9],["r2",1,4],["v1",0,3],["v1",6,12],["v3",2,9],["v5",-1,5],["v5",10,14],["v2",8,11],["v4",3,6]]
+.map(([u,a,b],i)=>({code:"DEM-2026-"+String(80+i).padStart(3,"0"),name:["Samuel Chale","Lúcia Mpuga","Jorge Nhamuave","Teresa Bila","Idrisse Omar","Marta Cuna","Fernando Mussa","Aida Rungo","Domingos Tivane","Carla Nhaca"][i],u,ci:iso(T0+a*DAY),co:iso(T0+b*DAY)}));
+const PR=LS("demo_res_prices",{});U.forEach(u=>{if(PR[u.id])u.p=PR[u.id]});
+let BL=LS("demo_res_blocked",[]);
+const BKall=()=>BK.concat(loadRequests().filter(r=>r.type==="room"&&r.status==="confirmado"&&r.u).map(r=>({u:r.u,ci:r.ci,co:r.co,code:"PED-"+String(r.id).slice(-4),name:r.name})));
+const free=(u,ci,co)=>!BL.includes(u.id)&&!BKall().some(b=>b.u===u.id&&clash(b,{ci,co}));
+const S={ci:iso(T0+7*DAY),co:iso(T0+10*DAY),ad:2,ch:0,cat:"all"};
+
+const IC={
+wifi:'<path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r=".8" fill="currentColor" stroke="none"/>',
+bed:'<path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.5"/>',
+car:'<path d="M5 16V11l2-5h10l2 5v5M3 16h18M7 19v-3M17 19v-3"/>',
+coffee:'<path d="M4 9h13v5a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM17 10h2a2 2 0 0 1 0 4h-2M8 3v3M12 3v3"/>',
+key:'<circle cx="8" cy="14" r="4"/><path d="M11 11l9-8M16 6l3 3"/>',
+check:'<path d="M5 12l4 4L19 7"/>',
+leaf:'<path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15zM5 19l8-8"/>',
+shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>'
+};
+const ic=(n,s=18)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]||""}</svg>`;
+
+/* ---------- pedidos ---------- */
+const REQUESTS_KEY="demo_res_requests";
+const loadRequests=()=>{try{return JSON.parse(localStorage.getItem(REQUESTS_KEY)||"[]")}catch{return[]}};
+const saveRequests=r=>{try{localStorage.setItem(REQUESTS_KEY,JSON.stringify(r))}catch{}};
+function addRequest(req){const r=loadRequests();r.unshift({status:"novo",...req,id:Date.now()+"-"+Math.random().toString(36).slice(2,7),timestamp:new Date().toISOString()});saveRequests(r)}
+function seedDemo(){if(LS("demo_res_seeded",0))return;const d=n=>iso(T0+n*DAY),t=n=>new Date(T0-n*DAY+36e5*9).toISOString();saveRequests([
+{id:"s1",type:"room",status:"novo",name:"Rui Matavele",phone:"84 120 3344",u:"v3",ci:d(14),co:d(17),details:"Casa T2 Pinhal · 3 noites · 3 hóspedes",timestamp:t(0)},
+{id:"s2",type:"room",status:"novo",name:"Ana Cossa",phone:"82 555 0101",u:"r2",ci:d(20),co:d(22),details:"Quarto Executivo · 2 noites · 2 hóspedes",timestamp:t(1)},
+{id:"s3",type:"event",status:"novo",name:"Helena Macie",phone:"86 410 7788",date:d(25),details:"Auditório principal · teatro · 45 pessoas · Coffee break reforçado",timestamp:t(1)},
+{id:"s4",type:"room",status:"confirmado",name:"Paulo Zimba",phone:"87 330 2210",u:"v5",ci:d(30),co:d(37),details:"Casa T3 Familiar · 7 noites · 5 hóspedes",timestamp:t(3)}
+].concat(loadRequests()));LSset("demo_res_seeded",1)}
+seedDemo();
+
+/* ---------- vistas ---------- */
+const V={
+hero:()=>`<section class="hero" id="inicio" aria-label="Início"><figure class="hero__ph"><img src="${IMG.hero}" alt="Fotografia de exemplo: floresta de miombo ao amanhecer" fetchpriority="high"></figure><div class="wrap"><p class="kick">Lichinga · Niassa · 1.360 m</p><h1>Há sítios onde se dorme e sítios onde se descansa.</h1><p>Lichinga fica a 1.360 metros. As noites são frias, o ar é fino e os pinhais abafam o ruído da cidade. Por isso quem vem por dois dias costuma ficar três.</p><div class="actions"><a class="btn gold" href="#alojamento">Ver quartos e casas</a><a class="btn ghost" href="#eventos">Salas para eventos</a></div></div></section>`,
+sb:()=>`<div class="search-w"><div class="wrap" style="width:min(100% - 40px,1120px)"><form class="search" id="sf" novalidate><label>Entrada<input type="date" id="ci" value="${S.ci}" min="${iso(T0)}"></label><label>Saída<input type="date" id="co" value="${S.co}" min="${iso(T0)}"></label><label>Adultos<input type="number" id="ad" min="1" max="8" value="${S.ad}"></label><label>Crianças<input type="number" id="ch" min="0" max="6" value="${S.ch}"></label><button class="btn" type="submit">Ver disponíveis</button><span class="fe" id="se" role="alert"></span></form></div></div>`,
+stm:()=>`<section class="stm" aria-label="Em poucas palavras"><div class="wrap"><p class="stm__t" id="stm">Em Julho, Lichinga acorda a dez graus. Aqui há água quente às sete da manhã, o carro fica dentro do portão e o pequeno-almoço serve-se à mesa. O resto é planalto, pinhal e silêncio a partir das dez.</p></div></section>`,
+cnt:()=>`<div class="cnt"><div class="wrap">${[[1360,"","metros de altitude, no planalto do Niassa"],[8,"","alojamentos: 3 quartos e 5 casas"],[60,"","lugares no auditório"],[50," km","até ao Lago Niassa"]].map(([n,u,t])=>`<div class="rv"><b><span class="cn" data-n="${n}">0</span>${u}</b><span>${t}</span></div>`).join("")}</div></div>`,
+ch:()=>{const big=x=>x.replace(/w=\d+/,"w=1600");return`<section class="sec" aria-label="Por dentro"><div class="wrap">${[["I","O planalto","A mil trezentos e sessenta metros o ar é seco e fino. De manhã há neblina nas valas, ao meio-dia o sol aperta, à noite a temperatura desce. Convém trazer casaco, mesmo nos dias de sol.",IMG.vg1,"Fotografia de exemplo: quarto com luz da manhã"],["II","A casa","Cada casa tem cozinha, entrada e portão próprios. Chega-se, faz-se o jantar, fecha-se a porta. Serve para uma semana de trabalho ou para uma estadia de família.",IMG.v2,"Fotografia de exemplo: sala de uma casa"],["III","A sala","O auditório recebe sessenta pessoas e a sala de reuniões vinte. Quem vem de fora para reunir dorme no mesmo recinto, a pé da sala.",IMG.ev,"Fotografia de exemplo: sala de conferências"]].map(([n,t,p,im,alt])=>`<article class="chp rv"><div class="chp__ph"><img class="pxi" src="${big(im)}" alt="${alt}" loading="lazy"></div><div><span class="chp__n">${n}</span><h3>${t}</h3><p>${p}</p></div></article>`).join("")}</div></section>`},
+stay:()=>`<section class="sec" id="alojamento"><div class="wrap"><h2>Quartos e casas</h2><p class="lead muted">Três quartos no Residencial, cinco casas independentes. Em todos há água quente, estacionamento dentro do portão e silêncio a partir das dez.</p><div class="chips" style="display:flex;gap:8px;flex-wrap:wrap;margin:28px 0" role="group" aria-label="Filtrar">${[["all","Tudo"],["res","Residencial"],["vil","Casas"]].map(([c,k])=>`<button class="chip" style="min-height:38px;padding:0 16px;border-radius:2px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:.875rem;font-weight:500" data-cat="${c}" aria-pressed="${S.cat===c}">${k}</button>`).join("")}</div><div class="stay-grid">${U.filter(u=>S.cat==="all"||u.c===S.cat).map(u=>{const ok=free(u,S.ci,S.co)&&u.ad>=S.ad&&u.ch>=S.ch;return`<article class="stay-card"><img src="${u.img}" alt="Fotografia de exemplo: ${u.n}" loading="lazy"><div class="body"><h3>${u.n}</h3><div class="meta">${u.ad} adulto${u.ad>1?"s":""}${u.ch?` · ${u.ch} criança${u.ch>1?"s":""}`:""} · ${u.c==="res"?"Residencial":"Casas"}</div><div class="meta" style="display:flex;gap:10px;color:var(--green-soft)">${u.am.map(a=>`<span title="${a}">${ic(a)}</span>`).join(" ")}</div><div class="price">${money(u.p)} <span class="muted" style="font-family:var(--sans);font-size:.8rem;font-weight:400">/ noite</span></div><div class="status ${ok?"ok":"no"}">${ok?"Disponível":"Ocupado"}</div><div class="actions"><button class="btn small ${ok?"":"ghost"}" data-book="${u.id}" ${ok?"":"disabled"}>Reservar</button></div></div></article>`}).join("")||`<p class="muted">Nenhuma unidade para estes filtros.</p>`}</div></div></section>`,
+vil:()=>`<section class="sec alt" id="casas"><div class="wrap"><h2>As casas</h2><p class="lead">Cinco casas, cada uma com cozinha, entrada e portão próprios. Para quem fica uma semana em Lichinga, por trabalho, projeto ou família, e prefere cozinhar o seu jantar a viver num corredor de hotel.</p><div class="two" style="margin-top:32px"><div class="map"><svg viewBox="0 0 400 240" role="group" aria-label="Mapa das casas"><rect width="400" height="240" rx="10" fill="#DDE5D5"/><path d="M0 130 Q100 112 200 126 T400 116" stroke="#F6F1E7" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M0 130 Q100 112 200 126 T400 116" stroke="#D8D2C4" stroke-width="1" fill="none" stroke-dasharray="4 6"/>${[[20,30],[340,40],[30,200],[350,190],[200,205],[330,120],[15,120]].map(([x,y])=>`<path d="M${x} ${y-24}L${x+10} ${y}H${x-10}Z" fill="#5E7A5A" opacity=".7"/>`).join("")}${U.filter(u=>u.c==="vil").map(u=>{const ok=free(u,S.ci,S.co);return`<g class="hse ${ok?"":"na"}" data-unit="${u.id}" tabindex="0" role="button" aria-label="${u.n}, ${ok?"disponível":"ocupada"}"><path d="M${u.x-5} ${u.y}L${u.x+22} ${u.y-22}L${u.x+49} ${u.y}Z" fill="#6B7A6B"/><rect class="w" x="${u.x}" y="${u.y}" width="44" height="30" fill="#F6F1E7" stroke="#C9C2B2" stroke-width="1"/><rect x="${u.x+18}" y="${u.y+12}" width="9" height="18" fill="#2F4A3A"/></g>`}).join("")}</svg></div><div id="sel" aria-live="polite"><h3>Escolha uma casa</h3><p class="muted">Toque numa casa do mapa para ver o que tem dentro e quanto custa nas suas datas. As cinzentas estão ocupadas.</p></div></div><div style="margin-top:40px;display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))"><div><h3>Por dentro</h3><ul class="feature-list"><li>${ic("key",22)}<div><strong>T1, T2 e T3.</strong> Uma a três camas, sala, cozinha equipada e casa de banho privativa. A T3 leva seis pessoas sem ninguém dormir na sala.</div></li><li>${ic("coffee",22)}<div><strong>Cozinha a sério.</strong> Placa, frigorífico, loiça. Para quem fica uma semana e não quer jantar fora todas as noites.</div></li><li>${ic("car",22)}<div><strong>Portão e estacionamento.</strong> Cada casa tem lugar à porta, dentro do recinto vedado.</div></li></ul></div><div><h3>O sítio</h3><ul class="feature-list"><li>${ic("leaf",22)}<div><strong>Bairro calmo.</strong> Zona semi-urbanizada, ruas calmas, a poucos minutos do centro de Lichinga. Os pinhais começam logo depois das últimas casas.</div></li><li>${ic("shield",22)}<div><strong>Frio tratado a sério.</strong> As casas têm aquecimento. Em Julho, a noite desce aos 10 °C — quem já passou uma noite em Lichinga sem aquecimento sabe o que isto vale.</div></li><li>${ic("check",22)}<div><strong>Também para encontros.</strong> Não é só alojamento: serve para encontros de trabalho. Há espaço para reunir e espaço para dormir.</div></li></ul></div></div><div class="casas-fotos"><img src="${IMG.vg1}" alt="Fotografia de exemplo: quarto" loading="lazy"><img src="${IMG.vg2}" alt="Fotografia de exemplo: sala" loading="lazy"><img src="${IMG.vg3}" alt="Fotografia de exemplo: quarto com cama de casal" loading="lazy"></div><p class="small muted" style="margin-top:28px">A 50 km do Lago Niassa, a 1.360 metros de altitude, no planalto do Niassa. A floresta à volta é miombo — Brachystegia, Julbernardia —, a mesma que cobre boa parte da província.</p></div></section>`,
+ev:()=>`<section class="sec" id="eventos"><div class="wrap"><h2>Eventos</h2><p class="lead">Lichinga recebe regularmente mesas-redondas, fóruns provinciais e reuniões de ONGs. Faltam salas com a logística certa. Aqui há duas, uma para sessenta pessoas e outra para vinte, e camas no mesmo recinto para quem vem de fora.</p><div class="ev-specs"><div class="ev-spec"><h4>Auditório</h4><p>Até 60 pessoas. Disposição em teatro, espinha de peixe ou mesa em U. Projetor, tela, flipchart e dois microfones sem fios.</p></div><div class="ev-spec"><h4>Sala de reuniões</h4><p>Até 20 pessoas. Mesa fechada para trabalho de grupo. Luz natural, parede para projeção e tomadas em toda a volta.</p></div><div class="ev-spec"><h4>Catering</h4><p>Coffee break simples ou reforçado, almoço executivo. Produtos locais: legumes, grãos e peixe do Niassa, quando a época deixa.</p></div><div class="ev-spec"><h4>Estadia combinada</h4><p>Quem vem de Maputo ou de Nampula pode dormir num quarto ou numa casa. Fatura única, em nome da empresa ou da ONG.</p></div></div><div class="sim" style="margin-top:48px"><div><div class="room" id="room"><div class="fallback" id="rfallback">A carregar o simulador 3D…</div><div class="v3d" id="r3"></div></div><p class="small muted" id="rstatus" style="margin-top:8px"></p></div><div><div class="builder" id="ev-builder"><div class="builder-step"><h3>Tipo de evento</h3><p class="step-desc">Escolha o formato. O espaço e o equipamento ajustam-se.</p><div class="option-grid" data-group="type"><button class="option-card" data-value="meeting" aria-pressed="false"><strong>Reunião</strong><span>Até 20 pessoas</span></button><button class="option-card" data-value="conference" aria-pressed="true"><strong>Conferência</strong><span>Até 60 pessoas</span></button><button class="option-card" data-value="workshop" aria-pressed="false"><strong>Workshop</strong><span>Grupos pequenos</span></button></div></div><div class="builder-step"><h3>Espaço</h3><div class="option-grid" data-group="space"><button class="option-card" data-value="a" aria-pressed="true"><strong>Auditório</strong><span>60 lugares</span></button><button class="option-card" data-value="m" aria-pressed="false"><strong>Sala de reuniões</strong><span>20 lugares</span></button></div></div><div class="builder-step"><h3>Disposição</h3><div class="option-grid" data-group="layout"><button class="option-card" data-value="theatre" aria-pressed="true"><strong>Teatro</strong><span>Cadeiras em fila</span></button><button class="option-card" data-value="herring" aria-pressed="false"><strong>Espinha de peixe</strong><span>Mesas laterais</span></button><button class="option-card" data-value="u" aria-pressed="false"><strong>Mesa em U</strong><span>Discussão aberta</span></button></div></div><div class="builder-step"><h3>Catering</h3><div class="option-grid" data-group="catering"><button class="option-card" data-value="0" aria-pressed="true"><strong>Sem catering</strong><span>Só sala</span></button><button class="option-card" data-value="1" aria-pressed="false"><strong>Coffee break simples</strong><span>150 MT / pessoa</span></button><button class="option-card" data-value="2" aria-pressed="false"><strong>Coffee break reforçado</strong><span>250 MT / pessoa</span></button><button class="option-card" data-value="3" aria-pressed="false"><strong>Almoço executivo</strong><span>450 MT / pessoa</span></button></div></div><div class="builder-step"><h3>Detalhes</h3><div style="display:grid;gap:14px;grid-template-columns:1fr 1fr"><label>Data<input type="date" id="ev_date" min="${iso(T0)}"></label><label>Pessoas<input type="number" id="ev_people" min="5" max="60" value="30"></label></div></div><div class="builder-step"><div class="builder-summary" id="ev-summary"></div><div style="display:grid;gap:10px;margin-top:14px"><label>Nome completo<input id="ev_name" autocomplete="name"><span class="fe" id="ev_name_err"></span></label><label>Telefone<input id="ev_phone" type="tel" inputmode="tel" placeholder="+258 8X XXX XXXX"><span class="fe" id="ev_phone_err"></span></label><button class="btn" type="button" id="ev-submit" style="width:100%">Enviar pedido de cotação</button><span class="fe" id="ev_msg" role="alert"></span></div></div></div></div></div></div></section>`,
+arr:()=>`<section class="sec alt" id="chegar"><div class="wrap"><h2>Chegar</h2><div class="two" style="margin-top:28px;align-items:center"><div><p class="lead">A LAM liga Nampula a Lichinga e o aeroporto fica a poucos minutos do centro. De carro, quem vem de Cuamba ou de Mandimba entra na cidade pelo lado da estação. As casas ficam num bairro calmo, perto do centro.</p><p class="small muted">Morada de exemplo, Lichinga, Moçambique · 1.360 m de altitude</p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Lichinga" rel="noopener">Abrir no Google Maps</a></div><div class="route rv" aria-label="Caminho de Nampula a Lichinga, passando por Cuamba"><svg viewBox="0 0 460 260" role="img" aria-label="Nampula, Cuamba, Lichinga"><path class="route-path" pathLength="1" d="M60 210 C 150 190, 170 120, 250 130 S 360 70, 400 40"/><circle class="route-dot" cx="60" cy="210" r="7"/><circle class="route-dot" cx="250" cy="130" r="7"/><circle class="route-dot" cx="400" cy="40" r="9" style="fill:var(--gold);stroke:var(--gold)"/><text class="route-t" x="60" y="240" text-anchor="start">Nampula</text><text class="route-t" x="250" y="158" text-anchor="middle">Cuamba</text><text class="route-t" x="400" y="20" text-anchor="end">Lichinga</text></svg></div></div></div></section>`,
+adm:()=>{
+const logged=sessionStorage.getItem("demo_res_adm")==="1";
+if(!logged)return`<div class="ad-login"><form id="login-form"><div><div class="ad-br" style="color:var(--ink);padding:0">Residencial<small style="color:var(--muted)">Gerência</small></div></div><p class="muted small" style="margin:0">Acesso reservado à equipa. Esta é uma versão de demonstração: qualquer entrada abre o painel de exemplo.</p><label>Email<input id="le" type="email" placeholder="nome@exemplo.co.mz" autocomplete="username"></label><label>Palavra-passe<input id="lp" type="password" autocomplete="current-password"></label><button class="btn" type="submit">Entrar (demonstração)</button><a class="small" href="#inicio">Voltar ao site</a></form></div>`;
+const all=BKall(),reqs=loadRequests(),novos=reqs.filter(r=>(r.status||"novo")==="novo");
+const fm=ms=>new Date(ms).toLocaleDateString("pt-PT",{day:"2-digit",month:"short",timeZone:"UTC"});
+const uname=id=>(U.find(u=>u.id===id)||{n:id}).n;
+const occ=d=>U.filter(u=>all.some(b=>b.u===u.id&&b.ci<=d&&d<b.co)).length;
+const today=iso(T0);
+const TITLES={resumo:["Resumo","Como está a casa hoje."],pedidos:["Pedidos","Pedidos de reserva e de eventos que chegaram pelo site."],calendario:["Calendário","Próximas duas semanas, por unidade."],unidades:["Unidades","Preços e bloqueios. As alterações aparecem logo no site."]};
+const ICN={resumo:'<path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/>',pedidos:'<path d="M22 12h-6l-2 3h-4l-2-3H2M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/>',calendario:'<rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/>',unidades:'<path d="M3 21V9l9-6 9 6v12zM9 21v-6h6v6"/>'};
+let view="";
+if(AV==="resumo"){
+ const w=all.filter(b=>b.ci>=today&&b.ci<iso(T0+7*DAY)).length;
+ const rev=all.reduce((t,b)=>{const u=U.find(x=>x.id===b.u);if(!u)return t;const n=Math.max(0,Math.min(toMs(b.co),T0+30*DAY)-Math.max(toMs(b.ci),T0))/DAY;return t+n*u.p},0);
+ const bars=[...Array(14)].map((_,i)=>{const d=iso(T0+i*DAY),n=occ(d);return`<div class="${n?"":"z"}" title="${n} de ${U.length}"><i style="height:${Math.round(n/U.length*100)}%"></i><em>${new Date(T0+i*DAY).getUTCDate()}</em></div>`}).join("");
+ const prox=all.filter(b=>b.ci>=today).sort((a,b)=>a.ci<b.ci?-1:1).slice(0,5);
+ view=`<div class="kpis"><div class="kpi"><b>${occ(today)}/${U.length}</b><span>unidades ocupadas hoje</span></div><div class="kpi"><b>${w}</b><span>chegadas nos próximos 7 dias</span></div><div class="kpi"><b>${novos.length}</b><span>pedidos por responder</span></div><div class="kpi"><b>${money(rev)}</b><span>previsto nos próximos 30 dias</span></div></div>
+ <div class="ad-two"><div class="ad-card"><h2>Ocupação, 14 dias</h2><div class="bars">${bars}</div></div><div class="ad-card"><h2>Próximas chegadas</h2><ul class="ad-list">${prox.map(b=>`<li><span>${esc(b.name||"Hóspede")}<small>${esc(uname(b.u))}</small></span><span>${fm(toMs(b.ci))}</span></li>`).join("")||"<li>Sem chegadas marcadas.</li>"}</ul></div></div>
+ <div class="ad-card"><h2>Pedidos por responder</h2><ul class="ad-list">${novos.slice(0,4).map(r=>`<li><span>${esc(r.name)}<small>${esc(r.details||"")}</small></span><button class="btn small ghost" data-av="pedidos">Abrir</button></li>`).join("")||"<li>Nada pendente.</li>"}</ul></div>`;
+}else if(AV==="pedidos"){
+ const L=reqs.filter(r=>AF==="todos"||(r.status||"novo")===AF);
+ const tabs=[["novo","Novos"],["confirmado","Confirmados"],["recusado","Recusados"],["todos","Todos"]];
+ view=`<div class="ad-tabs" role="group" aria-label="Filtrar pedidos">${tabs.map(([k,t])=>`<button data-af="${k}" aria-pressed="${AF===k}">${t}</button>`).join("")}</div>${L.map(r=>{const st=r.status||"novo",ph=String(r.phone||"").replace(/\D/g,""),wa=(ph.startsWith("258")?ph:"258"+ph);return`<div class="rq ${st}"><div class="rq-h"><span class="pill ${st}">${st}</span><span class="pill">${r.type==="room"?"Alojamento":"Evento"}</span><strong>${esc(r.name||"Sem nome")}</strong><small>${new Date(r.timestamp).toLocaleString("pt-PT",{dateStyle:"short",timeStyle:"short"})}</small></div><div>${esc(r.details||"")}</div><div class="muted small">${esc(r.phone||"sem telefone")}${r.ci?` · ${r.ci} a ${r.co}`:r.date?` · ${r.date}`:""}</div>${r.err?`<p class="err">${esc(r.err)}</p>`:""}<div class="rq-a">${st==="novo"?`<button class="btn small" data-act="ok" data-id="${esc(r.id)}">Confirmar</button><button class="btn small ghost" data-act="no" data-id="${esc(r.id)}">Recusar</button>`:""}<a class="btn small ghost" href="https://wa.me/${wa}?text=${encodeURIComponent("Olá "+(r.name||"").split(" ")[0]+", aqui é o Residencial. Sobre o seu pedido: "+(r.details||""))}" rel="noopener">WhatsApp</a><button class="btn small ghost" data-act="del" data-id="${esc(r.id)}">Eliminar</button></div></div>`}).join("")||`<p class="muted">Nenhum pedido nesta lista.</p>`}`;
+}else if(AV==="calendario"){
+ const days=[...Array(14)].map((_,i)=>i);
+ view=`<div class="cal"><table><thead><tr><th></th>${days.map(i=>{const dt=new Date(T0+i*DAY);return`<th class="${i?"":"t"}">${["D","S","T","Q","Q","S","S"][dt.getUTCDay()]}<br>${dt.getUTCDate()}</th>`}).join("")}</tr></thead><tbody>${U.map(u=>`<tr><td class="nm">${esc(u.n)}</td>${days.map(i=>{const d=iso(T0+i*DAY),b=all.find(x=>x.u===u.id&&x.ci<=d&&d<x.co);return`<td class="${BL.includes(u.id)?"bl":b?"oc":""}" title="${b?esc(b.name||"")+" · "+b.ci+" a "+b.co:BL.includes(u.id)?"Bloqueada":"Livre"}"></td>`}).join("")}</tr>`).join("")}</tbody></table></div><p class="muted small">Amarelo: ocupada. Riscado: bloqueada pela gerência.</p>`;
+}else{
+ view=`<div class="ad-card" style="padding:0;overflow-x:auto"><table class="ut"><thead><tr><th>Unidade</th><th>Tipo</th><th>Lotação</th><th>Preço / noite (MT)</th><th>Bloqueada</th></tr></thead><tbody>${U.map(u=>`<tr><td><strong>${esc(u.n)}</strong></td><td>${u.c==="res"?"Residencial":"Casas"}</td><td>${u.ad} + ${u.ch}</td><td><input type="number" min="0" step="100" value="${u.p}" data-price="${u.id}" aria-label="Preço de ${esc(u.n)}"></td><td><input type="checkbox" data-block="${u.id}" ${BL.includes(u.id)?"checked":""} aria-label="Bloquear ${esc(u.n)}"></td></tr>`).join("")}</tbody></table></div>`;
+}
+const nav=Object.keys(TITLES).map(k=>`<button data-av="${k}" ${AV===k?'aria-current="page"':""}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICN[k]}</svg>${TITLES[k][0]}${k==="pedidos"&&novos.length?`<span class="nb">${novos.length}</span>`:""}</button>`).join("");
+return`<div class="ad"><aside class="ad-sb"><div class="ad-br">Residencial<small>Gerência</small></div><nav class="ad-nav" aria-label="Painel">${nav}</nav><div class="ad-foot"><a class="ad-out" href="#inicio">← Voltar ao site</a><button class="ad-out" id="logout" style="background:none;border:0;color:inherit;cursor:pointer;font:inherit">Sair</button></div></aside><div class="ad-main"><div class="ad-demo"><b>Demonstração.</b> Dados de exemplo, guardados só neste navegador. <button id="adm-reset">Repor exemplo</button></div><header class="ad-top"><h1>${TITLES[AV][0]}</h1><p>${TITLES[AV][1]}</p></header><div class="ad-body">${view}</div></div></div>`}
+};
+let AV="resumo",AF="novo";
+const SECS=["hero","sb","stm","cnt","stay","ch","vil","ev","arr"];
+const SID=k=>({hero:"inicio",stay:"alojamento",vil:"casas",ev:"eventos",arr:"chegar"})[k]||"s-"+k;
+const app=document.getElementById("app");
+const mount=k=>{const el=document.getElementById(SID(k));if(el)el.innerHTML=V[k]()};
+function spy(){let cur="";for(const id of["alojamento","casas","eventos","chegar"]){const e=document.getElementById(id);if(e&&e.getBoundingClientRect().top<innerHeight*.4)cur=id}document.querySelectorAll("nav a").forEach(a=>a.getAttribute("href")==="#"+cur?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"))}
+function route(keepHero){const gerencia=location.hash==="#gerencia";document.body.classList.toggle("adm",gerencia);if(gerencia){disposeRoom();app.innerHTML=V.adm();return}if(!keepHero)app.innerHTML=SECS.map(k=>`<div id="${SID(k)}"></div>`).join("");SECS.forEach(k=>{if(!(keepHero&&k==="hero"))mount(k)});document.getElementById("nav").classList.remove("open");spy();after();if(!keepHero){const id=location.hash.slice(1),e=id&&document.getElementById(id);if(e)e.scrollIntoView();else window.scrollTo(0,0)}}
+const refresh=()=>{mount("stay");mount("vil");vilExtras()};
+/* ---------- efeitos ao rolar ---------- */
+let IO=null,fxBound=false;
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+$)/g,".");
+function countUp(el){const n=+el.dataset.n;if(RM_){el.textContent=fmt(n);return}const t0=performance.now(),d=1400;(function f(t){const p=Math.min(1,(t-t0)/d),e=1-Math.pow(1-p,3);el.textContent=fmt(Math.round(n*e));if(p<1)requestAnimationFrame(f)})(t0)}
+function fx(){
+  if(!IO)IO=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add("in");e.target.querySelectorAll(".cn").forEach(countUp);IO.unobserve(e.target)}),{threshold:.2});
+  document.querySelectorAll(".rv:not(.in),.route:not(.in)").forEach(el=>IO.observe(el));
+  const st=document.getElementById("stm");
+  if(st&&!st.dataset.s){st.dataset.s=1;st.innerHTML=st.textContent.trim().split(/\s+/).map(w=>`<span class="w">${w}</span>`).join(" ")}
+  if(!fxBound){fxBound=true;let tick=false;const run=()=>{tick=false;const st=document.getElementById("stm");if(st){const ws=st.querySelectorAll(".w"),r=st.getBoundingClientRect(),p=Math.max(0,Math.min(1,(innerHeight*.8-r.top)/(r.height+innerHeight*.25)));ws.forEach((w,i)=>w.classList.toggle("lit",RM_||i/ws.length<p*1.12))}if(!RM_)document.querySelectorAll(".pxi").forEach(im=>{const r=im.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const p=(r.top+r.height/2-innerHeight/2)/innerHeight;im.style.transform=`translate3d(0,${(p*-48).toFixed(1)}px,0) scale(1.18)`})};addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFrame(run)}},{passive:true});addEventListener("resize",run);run()}
+  else{const ev=new Event("scroll");dispatchEvent(ev)}
+}
+function after(){vilExtras();initEventSim();initBuilder();fx()}
+
+app.addEventListener("submit",e=>{
+if(e.target.id==="sf"){e.preventDefault();const ci=document.getElementById("ci").value,co=document.getElementById("co").value,err=document.getElementById("se");if(!ci||!co||nights(ci,co)<1){err.textContent="A saída tem de ser depois da entrada.";return}err.textContent="";Object.assign(S,{ci,co,ad:Math.max(1,+document.getElementById("ad").value||1),ch:Math.max(0,+document.getElementById("ch").value||0)});refresh();document.getElementById("alojamento").scrollIntoView()}
+if(e.target.id==="login-form"){e.preventDefault();try{sessionStorage.setItem("demo_res_adm","1")}catch{}route()}
+});
+app.addEventListener("click",e=>{
+const c=e.target.closest("[data-cat]");if(c){S.cat=c.dataset.cat;mount("stay");return}
+const b=e.target.closest("[data-book]");if(b)openBook(b.dataset.book);
+const h=e.target.closest("[data-unit]");if(h)pick(h);
+if(e.target.id==="logout"){sessionStorage.removeItem("demo_res_adm");route()}
+const av=e.target.closest("[data-av]");if(av){AV=av.dataset.av;route();scrollTo(0,0);return}
+const af=e.target.closest("[data-af]");if(af){AF=af.dataset.af;route();return}
+if(e.target.id==="adm-reset"){["demo_res_requests","demo_res_seeded","demo_res_prices","demo_res_blocked"].forEach(k=>{try{localStorage.removeItem(k)}catch{}});location.reload();return}
+const ac=e.target.closest("[data-act]");if(ac){const id=ac.dataset.id,act=ac.dataset.act;let L=loadRequests();const r=L.find(x=>String(x.id)===id);if(!r)return;if(act==="del")L=L.filter(x=>x!==r);else if(act==="no"){r.status="recusado";delete r.err}else if(act==="ok"){if(r.type==="room"&&r.u&&(!free(U.find(u=>u.id===r.u),r.ci,r.co))){r.err="Estas datas já estão ocupadas ou a unidade está bloqueada. Responda ao cliente com outra data."}else{r.status="confirmado";delete r.err}}saveRequests(L);route()}
+});
+app.addEventListener("change",e=>{const p=e.target.closest("[data-price]");if(p){const u=U.find(x=>x.id===p.dataset.price),v=Math.max(0,+p.value||0);u.p=v;PR[u.id]=v;LSset("demo_res_prices",PR);return}const b=e.target.closest("[data-block]");if(b){const id=b.dataset.block;BL=b.checked?BL.concat(id):BL.filter(x=>x!==id);LSset("demo_res_blocked",BL)}});
+app.addEventListener("keydown",e=>{const h=e.target.closest("[data-unit]");if(h&&(e.key==="Enter"||e.key===" ")){e.preventDefault();pick(h)}});
+
+function pick(h){const u=U.find(x=>x.id===h.dataset.unit),ok=free(u,S.ci,S.co);document.querySelectorAll(".hse").forEach(g=>g.classList.toggle("sel",g===h));document.getElementById("sel").innerHTML=`<h3>${u.n}</h3><div style="margin-bottom:8px">${u.am.map(a=>ic(a)).join(" ")}</div><p style="font-family:var(--serif);font-size:1.5rem;color:var(--green);margin-bottom:4px">${money(u.p)} <span class="muted" style="font-family:var(--sans);font-size:.8rem;font-weight:400">/ noite</span></p><p style="font-weight:600" class="${ok?"":"muted"}">${ok?"Disponível":"Ocupado"} <span class="muted small">(${S.ci} a ${S.co})</span></p><button class="btn" data-book="${u.id}" ${ok?"":"disabled"}>Reservar</button>`}
+
+const dlg=document.getElementById("dlg");
+function openBook(id){const u=U.find(x=>x.id===id);const render=bf=>{const n=nights(S.ci,S.co),ppl=S.ad+S.ch,sub=u.p*n,lines=[[`${n} noite${n>1?"s":""} × ${money(u.p)}`,sub]];let disc=0,ex=0;if(n>=7){disc=Math.round(sub*.15);lines.push(["Desconto estadia longa (15%)",-disc])}if(bf){ex=150*ppl*n;lines.push([`Pequeno-almoço (${ppl} pessoas)`,ex])}const total=sub-disc+ex,dep=Math.round(total/2),perk=n>=3;dlg.innerHTML=`<form class="dl" id="bf" novalidate><h3 id="dt">${u.n}</h3><p class="muted small" style="margin-top:-8px">${S.ci} → ${S.co}</p><div>${lines.map(l=>`<div class="ln"><span>${l[0]}</span><span>${money(l[1])}</span></div>`).join("")}<div class="ln tot"><span>Total</span><span>${money(total)}</span></div><div class="ln"><span>Sinal (50%)</span><span>${money(dep)}</span></div><div class="ln"><span>Saldo no check-in</span><span>${money(total-dep)}</span></div></div>${perk?`<p class="small" style="color:var(--ok);font-weight:600">Transfer do aeroporto grátis incluído.</p>`:""}<label style="display:flex;flex-direction:row;align-items:center;gap:10px;font-weight:500"><input type="checkbox" id="bfc" style="width:20px;min-height:20px" ${bf?"checked":""}> Adicionar pequeno-almoço</label><label>Nome completo<input id="gn" autocomplete="name"><span class="fe" id="en"></span></label><label>Telefone<input id="gp" type="tel" autocomplete="tel" inputmode="tel" placeholder="+258 8X XXX XXXX"><span class="fe" id="ep"></span></label><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="submit">Enviar pedido de reserva</button><button class="btn ghost" type="button" id="cl">Fechar</button></div></form>`;document.getElementById("bfc").onchange=ev=>{const n=document.getElementById("gn").value,p=document.getElementById("gp").value;render(ev.target.checked);document.getElementById("gn").value=n;document.getElementById("gp").value=p};document.getElementById("cl").onclick=()=>dlg.close();document.getElementById("bf").onsubmit=ev=>{ev.preventDefault();const gn=document.getElementById("gn"),gp=document.getElementById("gp");const okN=gn.value.trim().split(/\s+/).filter(Boolean).length>=2;const okP=/^(\+?258)?8[2-7]\d{7}$/.test(gp.value.replace(/\s/g,""));document.getElementById("en").textContent=okN?"":"Escreva o nome completo.";gn.classList.toggle("err",!okN);document.getElementById("ep").textContent=okP?"":"Use um número moçambicano, por exemplo 84 123 4567.";gp.classList.toggle("err",!okP);if(!okN||!okP)return;if(!free(u,S.ci,S.co))return;addRequest({type:"room",u:u.id,ci:S.ci,co:S.co,name:gn.value.trim(),phone:gp.value.trim(),details:`${u.n} · ${S.ci} a ${S.co} · ${S.ad+S.ch} hóspedes · Total ${money(total)} · Sinal ${money(dep)}${bf?" · com pequeno-almoço":""}`});dlg.innerHTML=`<div class="dl"><h3 id="dt">Pedido enviado</h3><p style="color:var(--green-soft);font-weight:600">Obrigado, ${gn.value.trim().split(" ")[0]}.</p><p>O seu pedido para <strong>${u.n}</strong> (${S.ci} a ${S.co}) ficou registado. A gerência liga para o número <strong>${gp.value.trim()}</strong> a confirmar a disponibilidade.</p><p class="muted small">O sinal acerta-se com a gerência quando confirmar as datas.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="https://wa.me/?text=${encodeURIComponent("Olá, fiz um pedido para "+u.n+" ("+S.ci+" a "+S.co+"). Nome: "+gn.value.trim())}" rel="noopener">Falar por WhatsApp</a><button class="btn ghost" id="cl">Fechar</button></div></div>`;document.getElementById("cl").onclick=()=>{dlg.close();refresh()}}};render(false);if(typeof dlg.showModal==="function")dlg.showModal();else dlg.setAttribute("open","")}
+
+function vilExtras(){const two=document.querySelector("#casas .two");if(!two)return;const old=document.getElementById("vlst");if(old)old.remove();const ul=document.createElement("ul");ul.id="vlst";ul.style.cssText="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;padding:0;list-style:none";ul.innerHTML=U.filter(u=>u.c==="vil").map(u=>`<li><button style="min-height:38px;padding:0 16px;border-radius:2px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:.875rem" data-unit="${u.id}">${u.n}</button></li>`).join("");two.parentNode.insertBefore(ul,two.nextSibling)}
+
+/* ---------- simulador 3D (com import map) ---------- */
+let THREE_PROMISE=null;
+function loadThree(){
+  if(THREE_PROMISE)return THREE_PROMISE;
+  let timeoutId;
+  const timeoutPromise=new Promise((_,rej)=>{timeoutId=setTimeout(()=>rej(new Error("Timeout ao carregar o Three.js")),25000)});
+  THREE_PROMISE=Promise.race([
+    Promise.all([
+      import("three"),
+      import("three/addons/controls/OrbitControls.js")
+    ]).then(([THREE,OC])=>({THREE,OrbitControls:OC.OrbitControls})),
+    timeoutPromise
+  ]).then(v=>{clearTimeout(timeoutId);return v})
+    .catch(err=>{clearTimeout(timeoutId);console.warn("[3D] Falha ao carregar Three.js:",err);THREE_PROMISE=null;return null});
+  return THREE_PROMISE;
+}
+
+const RM={a:{w:12,d:14,max:60,price:18000,n:"Auditório principal"},m:{w:7,d:8,max:20,price:7000,n:"Sala de reuniões"}};
+const CT=[["Sem catering",0],["Coffee break simples",150],["Coffee break reforçado",250],["Almoço executivo",450]];
+function layoutTheatre(n,r){const o=[],cols=Math.floor((r.w-1)/.6),rows=Math.floor((r.d-3)/.8);const ord=[...Array(cols).keys()].sort((a,b)=>Math.abs(a-(cols-1)/2)-Math.abs(b-(cols-1)/2));for(let j=0;j<rows;j++)for(const i of ord)o.push({x:(i-(cols-1)/2)*.6,z:-r.d/2+2.6+j*.8,rotY:0});return o.slice(0,n)}
+function layoutHerringbone(n,r){const o=[],cols=Math.floor((r.w/2-1.2)/.6),rows=Math.floor((r.d-3)/.9);for(let j=0;j<rows;j++)for(let i=0;i<cols;i++)for(const s of[-1,1])o.push({x:s*(.8+i*.6),z:-r.d/2+2.6+j*.9,rotY:-s*.5});return o.slice(0,n)}
+function layoutU(n,r){const o=[],z0=-r.d/2+2.6,len=r.d-4,xs=r.w/2-1.2;for(let z=z0;z<z0+len;z+=.6){o.push({x:-xs,z,rotY:Math.PI/2});o.push({x:xs,z,rotY:-Math.PI/2})}for(let x=-xs+.6;x<xs-.3;x+=.6)o.push({x,z:z0+len,rotY:Math.PI});return o.slice(0,n)}
+const LAY={theatre:layoutTheatre,herring:layoutHerringbone,u:layoutU};
+
+let roomState=null;
+function disposeRoom(){if(!roomState)return;roomState.dead=true;try{roomState.ro.disconnect()}catch{}if(roomState.renderer){try{roomState.renderer.dispose();roomState.renderer.forceContextLoss()}catch{}}if(roomState.host)roomState.host.innerHTML="";roomState=null}
+
+async function initEventSim(){
+  const room=document.getElementById("room");if(!room)return;
+  const host=document.getElementById("r3"),fb=document.getElementById("rfallback"),builder=document.getElementById("ev-builder");
+  if(!builder)return;
+  disposeRoom();
+  const load=await loadThree();
+  if(!load||!room.isConnected){fb.textContent="O simulador 3D não está disponível neste dispositivo. Pode ainda pedir cotação pelo formulário ao lado.";return}
+  const{THREE,OrbitControls}=load;
+  try{
+    const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});
+    renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+    renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+    host.appendChild(renderer.domElement);
+    const scene=new THREE.Scene();scene.background=new THREE.Color(0xE7DFCF);
+    const camera=new THREE.PerspectiveCamera(40,1,.1,200);
+    const controls=new OrbitControls(camera,renderer.domElement);
+    controls.enablePan=false;controls.minDistance=6;controls.maxDistance=28;controls.minPolarAngle=.4;controls.maxPolarAngle=1.35;controls.target.set(0,.8,0);
+    scene.add(new THREE.HemisphereLight(0xfff4e0,0x8a7a62,1.2));
+    const dir=new THREE.DirectionalLight(0xfff1dc,2.4);dir.position.set(7,13,8);dir.castShadow=true;dir.shadow.mapSize.set(1024,1024);
+    Object.assign(dir.shadow.camera,{left:-10,right:10,top:10,bottom:-10,near:1,far:40});dir.shadow.camera.updateProjectionMatrix();dir.shadow.bias=-.0005;scene.add(dir);
+    const wallMat=new THREE.MeshStandardMaterial({color:0xf1ece0,roughness:.9});
+    const floorMat=new THREE.MeshStandardMaterial({color:0xd8cbb6,roughness:.8});
+    const stageMat=new THREE.MeshStandardMaterial({color:0x6f5238,roughness:.7});
+    const fabMat=new THREE.MeshStandardMaterial({color:0x9A7A3A,roughness:.9});
+    const steelMat=new THREE.MeshStandardMaterial({color:0x2a2f2e,roughness:.4,metalness:.7});
+    const group=new THREE.Group();scene.add(group);
+    let seatMesh=null,backMesh=null,postMesh=null;const dummy=new THREE.Object3D();
+    function clearGroup(){while(group.children.length){const c=group.children.pop();if(c.geometry)try{c.geometry.dispose()}catch{}}}
+    function buildRoom(r){clearGroup();const hw=r.w/2,hd=r.d/2;const floor=new THREE.Mesh(new THREE.BoxGeometry(r.w,.12,r.d),floorMat);floor.position.y=-.06;floor.receiveShadow=true;group.add(floor);const back=new THREE.Mesh(new THREE.BoxGeometry(r.w+.28,1.8,.14),wallMat);back.position.set(0,.9,-hd);back.castShadow=back.receiveShadow=true;group.add(back);[-1,1].forEach(s=>{const side=new THREE.Mesh(new THREE.BoxGeometry(.14,1.8,r.d),wallMat);side.position.set(s*hw,.9,0);side.castShadow=side.receiveShadow=true;group.add(side)});const stage=new THREE.Mesh(new THREE.BoxGeometry(r.w*.6,.25,1.4),stageMat);stage.position.set(0,.125,-hd+.8);stage.receiveShadow=true;group.add(stage);const screen=new THREE.Mesh(new THREE.BoxGeometry(r.w*.36,1,.05),new THREE.MeshStandardMaterial({color:0x29251E,emissive:0x29251E,emissiveIntensity:.25}));screen.position.set(0,1.05,-hd+.1);group.add(screen);seatMesh=backMesh=postMesh=null}
+    function buildSeats(n){if(seatMesh){try{group.remove(seatMesh,backMesh,postMesh)}catch{}try{seatMesh.geometry.dispose();backMesh.geometry.dispose();postMesh.geometry.dispose()}catch{}}seatMesh=new THREE.InstancedMesh(new THREE.BoxGeometry(.42,.08,.42),fabMat,n);backMesh=new THREE.InstancedMesh(new THREE.BoxGeometry(.42,.42,.07),fabMat,n);postMesh=new THREE.InstancedMesh(new THREE.CylinderGeometry(.025,.03,.3,6),steelMat,n);[seatMesh,backMesh,postMesh].forEach(m=>{m.castShadow=m.receiveShadow=true;group.add(m)})}
+    function placeSeats(pts){pts.forEach((p,i)=>{dummy.rotation.set(0,p.rotY,0);dummy.position.set(p.x,.36,p.z);dummy.updateMatrix();seatMesh.setMatrixAt(i,dummy.matrix);dummy.position.set(p.x,.18,p.z);dummy.updateMatrix();postMesh.setMatrixAt(i,dummy.matrix);dummy.position.set(p.x+.2*Math.sin(p.rotY),.62,p.z+.2*Math.cos(p.rotY));dummy.updateMatrix();backMesh.setMatrixAt(i,dummy.matrix)});seatMesh.instanceMatrix.needsUpdate=backMesh.instanceMatrix.needsUpdate=postMesh.instanceMatrix.needsUpdate=true;renderer.render(scene,camera)}
+    function resize(){const w=room.clientWidth,h=room.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();renderer.render(scene,camera)}
+    const ro=new ResizeObserver(resize);ro.observe(room);
+    controls.autoRotate=true;controls.autoRotateSpeed=.8;controls.enableDamping=true;
+    const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let raf=0,vis=false,idleT=0;
+    function loop(){raf=0;if(!vis||document.hidden)return;controls.update();renderer.render(scene,camera);raf=requestAnimationFrame(loop)}
+    function go(){if(!raf&&vis&&!rm&&!document.hidden)raf=requestAnimationFrame(loop)}
+    controls.addEventListener("start",()=>{controls.autoRotate=false;clearTimeout(idleT)});
+    controls.addEventListener("end",()=>{clearTimeout(idleT);idleT=setTimeout(()=>{controls.autoRotate=true},4000)});
+    new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)go()},{threshold:.25}).observe(room);
+    document.addEventListener("visibilitychange",go);
+    let currentKey=null;
+    function updateScene(){
+      const spaceEl=builder.querySelector('[data-group="space"] [aria-pressed="true"]');
+      const layoutEl=builder.querySelector('[data-group="layout"] [aria-pressed="true"]');
+      if(!spaceEl||!layoutEl)return;
+      const space=spaceEl.dataset.value,layout=layoutEl.dataset.value;
+      const peopleEl=document.getElementById("ev_people");
+      const people=Math.max(5,Math.min(+(peopleEl&&peopleEl.value)||5,RM[space].max));
+      const r=Object.assign({key:space},RM[space]);
+      const pts=LAY[layout](people,r);
+      if(currentKey!==space){buildRoom(r);currentKey=space;camera.position.set(0,r.d*.85,r.d*.8);controls.target.set(0,.6,0);controls.update()}
+      buildSeats(pts.length);placeSeats(pts);
+      const st=document.getElementById("rstatus");if(st)st.textContent=`${RM[space].n} · ${layout==="theatre"?"teatro":layout==="herring"?"espinha de peixe":"mesa em U"} · ${pts.length} lugares`;
+      const f=document.getElementById("rfallback");if(f)f.style.display="none";
+      room.classList.add("on");
+    }
+    window.updateScene=updateScene;
+    updateScene();
+    resize();
+    roomState={renderer,host,ro,dead:false};
+  }catch(err){
+    console.warn("[3D] Erro ao inicializar:",err);
+    if(fb)fb.textContent="O simulador 3D encontrou um problema. Pode ainda pedir cotação pelo formulário ao lado.";
+  }
+}
+
+function initBuilder(){
+  const builder=document.getElementById("ev-builder");if(!builder)return;
+  function bindGroup(group){const cards=builder.querySelectorAll(`[data-group="${group}"] .option-card`);cards.forEach(c=>{c.onclick=()=>{cards.forEach(x=>x.setAttribute("aria-pressed","false"));c.setAttribute("aria-pressed","true");updateSummary();if(window.updateScene)window.updateScene()}})}
+  bindGroup("type");bindGroup("space");bindGroup("layout");bindGroup("catering");
+  const dateInput=document.getElementById("ev_date");
+  const peopleInput=document.getElementById("ev_people");
+  if(peopleInput)peopleInput.addEventListener("input",()=>{if(window.updateScene)window.updateScene();updateSummary()});
+  if(dateInput)dateInput.addEventListener("change",updateSummary);
+  function getSelection(){
+    const t=builder.querySelector('[data-group="type"] [aria-pressed="true"]');
+    const s=builder.querySelector('[data-group="space"] [aria-pressed="true"]');
+    const l=builder.querySelector('[data-group="layout"] [aria-pressed="true"]');
+    const c=builder.querySelector('[data-group="catering"] [aria-pressed="true"]');
+    return{type:t&&t.dataset.value,space:s&&s.dataset.value,layout:l&&l.dataset.value,catering:c?+c.dataset.value:0,date:dateInput?dateInput.value:"",people:Math.max(5,+(peopleInput&&peopleInput.value)||5)}
+  }
+  function updateSummary(){
+    const s=getSelection();if(!s.space)return;
+    const r=RM[s.space];const cat=CT[s.catering];const lines=[];
+    lines.push([r.n,r.price]);
+    if(cat[1])lines.push([`${cat[0]} (${s.people} pessoas)`,cat[1]*s.people]);
+    const total=lines.reduce((a,l)=>a+l[1],0);
+    const sum=document.getElementById("ev-summary");if(!sum)return;
+    sum.innerHTML=lines.map(l=>`<div class="ln"><span>${l[0]}</span><span>${money(l[1])}</span></div>`).join("")+`<div class="ln tot"><span>Total estimado</span><span>${money(total)}</span></div>`;
+  }
+  updateSummary();
+  const submitBtn=document.getElementById("ev-submit");
+  if(submitBtn)submitBtn.onclick=()=>{
+    const name=document.getElementById("ev_name"),phone=document.getElementById("ev_phone");
+    const okN=name.value.trim().split(/\s+/).filter(Boolean).length>=2;
+    const okP=/^(\+?258)?8[2-7]\d{7}$/.test(phone.value.replace(/\s/g,""));
+    document.getElementById("ev_name_err").textContent=okN?"":"Escreva o nome completo.";
+    name.classList.toggle("err",!okN);
+    document.getElementById("ev_phone_err").textContent=okP?"":"Use um número moçambicano, por exemplo 84 123 4567.";
+    phone.classList.toggle("err",!okP);
+    if(!okN||!okP)return;
+    const s=getSelection();
+    const details=`${RM[s.space].n} · layout ${s.layout} · ${s.people} pessoas · ${s.date||"data a combinar"} · ${CT[s.catering][0]}`;
+    addRequest({type:"event",date:s.date,name:name.value.trim(),phone:phone.value.trim(),details});
+    document.getElementById("ev_msg").textContent="Pedido enviado. A gerência responde com disponibilidade e preço final.";
+    document.getElementById("ev_msg").style.color="var(--ok)";
+    name.value="";phone.value="";
+  };
+}
+
+document.getElementById("nav").addEventListener("click",e=>{if(e.target.closest("a")){document.getElementById("nav").classList.remove("open");document.getElementById("hb").setAttribute("aria-expanded","false")}});
+document.getElementById("hb").onclick=e=>{const n=document.getElementById("nav");e.currentTarget.setAttribute("aria-expanded",n.classList.toggle("open"))};
+addEventListener("hashchange",()=>{disposeRoom();route()});
+route();
+})();
+</script>
+</body>
+</html>
